@@ -230,6 +230,18 @@
       .stats { grid-template-columns: 1fr 1fr } .grid2 { grid-template-columns: 1fr } .page { padding: 20px 16px 48px } .top { padding: 0 16px }
     }
     @media (max-width: 560px) { .row2, .opts.c2, .opts.c3 { grid-template-columns: 1fr } .stats { grid-template-columns: 1fr } }
+
+    /* ---- team & access ---- */
+    .inf { position: relative; display: inline-grid; place-items: center; color: var(--muted); cursor: help; outline: none; text-transform: none; letter-spacing: 0 } .inf:hover, .inf:focus-visible { color: var(--slate-d) }
+    .inf em { position: absolute; left: -8px; bottom: calc(100% + 8px); width: 270px; padding: 9px 11px; border-radius: 9px; background: var(--ink); color: var(--surface); font: 500 12px/1.5 inherit; font-style: normal; white-space: pre-line; text-align: left; opacity: 0; pointer-events: none; transition: .15s; z-index: 20; box-shadow: 0 6px 18px rgba(0,0,0,.25) } .inf:hover em, .inf:focus-visible em { opacity: 1 }
+    .ro { border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 8px 11px; cursor: default } .ro b { display: block; font-size: 13px; color: var(--ink) } .ro span { display: block; font-size: 11.5px; line-height: 1.35; color: var(--muted); margin-top: 2px }
+    .rsel { appearance: none; -webkit-appearance: none; width: 150px; padding: 6px 30px 6px 10px; cursor: pointer; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center }
+    .rsel.sm { width: 130px; padding: 4px 28px 4px 9px; font-size: 12.5px }
+    .pvb { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 16px; border-radius: 12px; background: var(--amber-tint); color: var(--amber); font-size: 13px } .pvb span { flex: 1; min-width: 200px } .pvb b { font-weight: 700 }
+    .rm th.c, .rm td.c { text-align: center } .rm td b { display: block; font-size: 13.5px } .rm td small { color: var(--muted); font-size: 12px } .rm .yes { color: var(--ok); display: inline-flex } .rm .no { color: var(--faint) }
+    .pr { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line) } .pr b { display: block; font-size: 13.5px } .pr small { color: var(--muted); font-size: 12px }
+    .tl { display: grid; gap: 6px; margin-top: 8px; max-height: 190px; overflow-y: auto } .tli { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px } .tli .te { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .tli.bad { border-color: var(--danger); background: var(--danger-tint) } .tli.bad small { color: var(--danger); font-weight: 600; flex: none }
+    textarea.in { font: inherit; resize: vertical; min-height: 78px }
   </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
@@ -251,6 +263,8 @@
       clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
       doc: I('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'),
       dollar: I('<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.8-1.3-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.9 0 3 5 1.4 5 4.2 0 1.1-1 1.9-2.5 1.9-1.2 0-2.1-.5-2.6-1.3M12 6v2M12 16v2"/>'),
+      info: I('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', 15),
+      shield: I('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
       plus: I('<path d="M12 5v14M5 12h14"/>', 16), out: I('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>', 16),
       eye: I('<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="2.7"/>', 14),
       eyeoff: I('<path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A9.6 9.6 0 0112 5c6 0 9.5 7 9.5 7a15 15 0 01-3 3.9M6.1 6.7C3.6 8.4 2.5 12 2.5 12S6 19 12 19c1.5 0 2.9-.4 4-1"/>', 14),
@@ -311,8 +325,109 @@
 
     const S = { view: 'dashboard', theme: document.documentElement.dataset.theme || 'light', filter: 'all', q: '', modal: null, menu: null, form: {}, err: {}, mpos: { r: 0, y: 0 }, toast: '', hideBanner: !FRESH, collapsed: false, avatar: '', pop: false, read: [], prefs: { accepted: 1, completed: 1, reminder: 1, digest: 0, tfa: 0 } };
     try { S.collapsed = localStorage.getItem('ccv_c') === '1'; S.avatar = localStorage.getItem('ccv_av') || ''; S.read = JSON.parse(localStorage.getItem('ccv_read') || '[]'); S.prefs = Object.assign(S.prefs, JSON.parse(localStorage.getItem('ccv_prefs') || '{}')) } catch (e) { }
-    const NAV = [['dashboard', 'Dashboard', IC.users], ['company', 'Company', IC.building]];
+    const NAV = [['dashboard', 'Dashboard', IC.users], ['company', 'Company', IC.building], ['team', 'Team', IC.shield]];
+    S.as = null; S.tf = { text: '', role: 'recruiter', roles: {}, err: '' };
     const SOON = [['Projects', IC.brief], ['Hours', IC.clock], ['Invoices', IC.doc], ['Payments', IC.dollar]];
+
+    /* ---------- team & access (first vendor sign-up = account admin) ---------- */
+    const PERMS = [
+      ['cons_view', 'View consultants', 'See the consultant roster and onboarding status'],
+      ['cons_edit', 'Invite & edit consultants', 'Send invitations, edit details and rate ranges'],
+      ['co_view', 'View company profile', 'See company, admin and delivery details'],
+      ['co_edit', 'Edit company profile', 'Change company, admin and delivery details'],
+      ['bank', 'Bank details', 'View and change payment details'],
+      ['team', 'Manage team & access', 'Invite teammates and change what they can access']
+    ];
+    const ALLP = PERMS.map(p => p[0]);
+    const ROLES = {
+      admin: { n: 'Admin', d: 'Full access, including bank details and team management.', p: ALLP.slice() },
+      recruiter: { n: 'Recruiter', d: 'Invites and manages consultants. Can view the company profile.', p: ['cons_view', 'cons_edit', 'co_view'] },
+      viewer: { n: 'Viewer', d: 'Read-only access to consultants and the company profile.', p: ['cons_view', 'co_view'] }
+    };
+    const TKEY = 'cc_vendor_team';
+    const SEEDT = [
+      { id: 'tm_1', name: 'Elena Rossi', email: 'elena.rossi@northstartp.com', perms: ROLES.recruiter.p.slice(), st: 'active', sent: day(-40), last: day(0) },
+      { id: 'tm_2', name: 'Marcus Hill', email: 'marcus.hill@northstartp.com', perms: ROLES.recruiter.p.slice(), st: 'active', sent: day(-18), last: day(-1) },
+      { id: 'tm_3', name: 'Tanya Brooks', email: 'tanya.brooks@northstartp.com', perms: ROLES.viewer.p.slice(), st: 'active', sent: day(-12), last: day(-6) },
+      { id: 'tm_4', name: 'Sam Ortiz', email: 'sam.ortiz@northstartp.com', perms: ROLES.recruiter.p.slice(), st: 'invited', sent: day(-1) }
+    ];
+    let TEAM = load(TKEY, null); if (!TEAM) TEAM = FRESH ? [] : SEEDT;
+    const persistT = () => save(TKEY, TEAM); persistT();
+    const OWNER = () => ({ id: 'owner', name: VENDOR.admin, email: VENDOR.email, perms: ALLP.slice(), st: 'owner' });
+    const members = () => [OWNER()].concat(TEAM.filter(m => m.st !== 'revoked'));
+    const roleKey = m => Object.keys(ROLES).find(k => ROLES[k].p.length === m.perms.length && ROLES[k].p.every(x => m.perms.includes(x))) || 'custom';
+    const roleName = m => roleKey(m) === 'custom' ? 'Custom' : ROLES[roleKey(m)].n;
+    const asM = () => S.as ? TEAM.find(m => m.id === S.as) : null;
+    const can = p => { const m = asM(); return m ? m.perms.includes(p) : true };
+    const NEED = { dashboard: 'cons_view', company: 'co_view', team: 'team' };
+    const allowed = v => !NEED[v] || can(NEED[v]);
+    const nameFromEmail = e => e.split('@')[0].split(/[._-]+/).map(x => x ? x[0].toUpperCase() + x.slice(1) : '').join(' ').trim();
+    const who = () => { const m = asM(); return m ? { name: m.name, email: m.email, ini: ini(m.name) } : { name: VENDOR.admin, email: VENDOR.email, ini: VENDOR.ini } };
+    function parseEm(t) {
+      const seen = new Set(), out = [];
+      t.split(/[\s,;]+/).map(x => x.trim()).filter(Boolean).forEach(e => {
+        const k = e.toLowerCase(); if (seen.has(k)) return; seen.add(k);
+        out.push({ e, k, st: !/^\S+@\S+\.\S+$/.test(e) ? 'bad' : members().some(m => m.email.toLowerCase() === k) ? 'dup' : 'ok' });
+      }); return out;
+    }
+    const pvb = () => { const m = asM(); if (m && S.xfer) return `<div class="pvb">${IC.shield}<span><b>Ownership transferred to ${esc(VENDOR.admin)}</b>. You now have ${roleName(m)} access.</span><button class="btn sm" data-a="txundo">Undo transfer (demo)</button></div>`; return m ? `<div class="pvb">${IC.eye}<span><b>Previewing as ${esc(m.name)}</b> · ${roleName(m)}. This is exactly what they can see and do.</span><button class="btn sm" data-a="tprevexit">Exit preview</button></div>` : '' };
+
+    function team() {
+      const ms = members(), pend = ms.filter(m => m.st === 'invited').length, adm = ms.filter(m => roleKey(m) === 'admin').length;
+      const row = m => {
+        const own = m.st === 'owner', pd = m.st === 'invited';
+        return `<tr><td><div class="cn"><span class="av">${esc(ini(m.name))}</span><div><b>${esc(m.name)}${own ? ` <span class="tag">${S.xfer ? 'Owner' : 'You · Owner'}</span>` : ''}</b><small>${esc(m.email)}</small></div></div></td>
+        <td>${own ? '<span class="tag">Admin</span><span class="sub">Account owner, can’t be changed</span>' : `<select class="in rsel" data-role="${m.id}" aria-label="Access level for ${esc(m.name)}">${Object.keys(ROLES).map(k => `<option value="${k}" ${roleKey(m) === k ? 'selected' : ''}>${ROLES[k].n}</option>`).join('')}${roleKey(m) === 'custom' ? '<option value="custom" selected>Custom</option>' : ''}</select>`}</td>
+        <td><span class="pill ${own ? 'active' : m.st}">${own ? 'Active' : STATUS[m.st]}</span>${pd ? `<span class="sub">Sent ${fmtD(m.sent)}</span>` : ''}</td>
+        <td>${own ? 'Today' : pd ? '—' : fmtD(m.last)}</td>
+        <td>${own ? '' : `<div class="acts">${pd ? `<button class="btn sm" data-a="tresend" data-v="${m.id}">Resend</button>` : ''}<button class="btn sm ghost" data-a="menu" data-v="${m.id}" aria-label="More actions for ${esc(m.name)}" aria-haspopup="true">${IC.dots}</button>
+        ${S.menu === m.id ? `<div class="menu" role="menu" style="position:fixed;right:${S.mpos.r}px;${S.mpos.up ? 'top:auto;bottom:' + S.mpos.y : 'bottom:auto;top:' + S.mpos.y}px"><button data-a="tedit" data-v="${m.id}">Edit access</button>${pd ? `<button data-a="tcopy" data-v="${m.id}">Copy invitation link</button><button data-a="tjoin" data-v="${m.id}">Mark as joined (demo)</button>` : `<button data-a="tprev" data-v="${m.id}">Preview as ${esc(m.name.split(' ')[0])}</button>`}${!pd && !S.as ? `<button data-a="txopen" data-v="${m.id}">Transfer ownership</button>` : ''}<button class="dng" data-a="tremove" data-v="${m.id}">${pd ? 'Revoke invitation' : 'Remove from team'}</button></div>` : ''}</div>`}</td></tr>`;
+      };
+      const ck = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+      return `<div class="ph"><div><h1>Team</h1><p>Invite your recruiters and choose what each person can access.</p></div><button class="btn primary" data-a="tinvite">${IC.plus} Invite teammates</button></div>
+      <div class="banner"><span style="color:var(--slate-d)">${IC.shield}</span><div><h4>${S.as ? 'Account owner: ' + esc(VENDOR.admin) : 'You’re the account admin'}</h4><p>${S.as ? 'The owner controls who joins and what each person can see.' : 'You manage this account. Invite teammates, set what each person can access, or transfer ownership.'}</p></div>${!S.as && TEAM.some(m => m.st === 'active') ? '<button class="btn sm" data-a="txopen" style="margin-left:auto;align-self:center;white-space:nowrap;flex:none">Transfer ownership</button>' : ''}</div>
+      <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Team members</small><b>${ms.length - pend}</b><span>Including you</span></div><div class="stat"><small>Invitations pending</small><b>${pend}</b><span>Waiting to sign up</span></div><div class="stat"><small>Admins</small><b>${adm}</b><span>Full access</span></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><div class="tw"><table><thead><tr><th>Member</th><th>Access level</th><th>Status</th><th>Last active</th><th></th></tr></thead><tbody>${ms.map(row).join('')}</tbody></table></div></div>`;
+    }
+
+    function tprev() {
+      const L = parseEm(S.tf.text); if (!L.length) return '';
+      return `<div class="tl">${L.map(x => `<div class="tli ${x.st === 'ok' ? '' : 'bad'}"><span class="te">${esc(x.e)}</span>${x.st === 'ok' ? `<select class="in rsel sm" data-trole="${esc(x.k)}" aria-label="Access level for ${esc(x.e)}">${Object.keys(ROLES).map(k => `<option value="${k}" ${(S.tf.roles[x.k] || S.tf.role) === k ? 'selected' : ''}>${ROLES[k].n}</option>`).join('')}</select>` : `<small>${x.st === 'bad' ? 'Not a valid email' : 'Already on your team'}</small>`}</div>`).join('')}</div>`;
+    }
+    const tCount = () => parseEm(S.tf.text).filter(x => x.st === 'ok').length;
+    const tLabel = () => { const n = tCount(); return n ? 'Send ' + n + ' invitation' + (n > 1 ? 's' : '') : 'Send invitations' };
+    function updateTI() {
+      const p = $('#t_prev'), b = $('#t_send'); if (p) p.innerHTML = tprev();
+      if (b) { b.textContent = tLabel(); b.disabled = !tCount() || tCount() > 5; const h = $('#t_hint'); if (h) { h.textContent = tCount() > 5 ? 'Remove ' + (tCount() - 5) + ' to send. You can invite up to 5 at a time.' : 'Separate with commas, spaces or new lines. Up to 5 at a time.'; h.style.color = tCount() > 5 ? 'var(--danger)' : '' } }
+    }
+    function teamModal() {
+      if (S.modal === 'ttransfer') {
+        const x = S.tx, A = TEAM.filter(m => m.st === 'active'), to = A.find(m => m.id === x.to) || A[0];
+        return `<div class="mov${ENTER}" data-a="closeBg"><div class="modal" role="dialog" aria-modal="true" aria-label="Transfer ownership"><div class="mh"><div><h2>Transfer ownership</h2><p>Hand this account over to someone on your team.</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+        <div class="mb"><div class="fld"><label for="x_to">New account owner<span class="req">*</span></label><select class="in rsel" style="width:100%" id="x_to" data-x="to">${A.map(m => `<option value="${m.id}" ${m.id === to.id ? 'selected' : ''}>${esc(m.name)} · ${esc(m.email)}</option>`).join('')}</select></div>
+        <div class="fld"><label for="x_keep">Your access afterwards<span class="req">*</span></label><select class="in rsel" style="width:100%" id="x_keep" data-x="keep">${Object.keys(ROLES).map(k => `<option value="${k}" ${x.keep === k ? 'selected' : ''}>${ROLES[k].n}</option>`).join('')}</select></div>
+        <div class="banner" style="margin:6px 0 4px"><span style="color:var(--amber)">${IC.shield}</span><div><h4>What happens</h4><p>${esc(to.name)} becomes the account owner with full access, including bank details and the team. You stay on the team with the access level above. They can transfer ownership back at any time.</p></div></div></div>
+        <div class="mf"><button class="btn" data-a="close">Cancel</button><button class="btn primary" data-a="txgo">Transfer ownership</button></div></div></div>`;
+      }
+      if (S.modal === 'tsent') {
+        const L = S.sent; return `<div class="mov${ENTER}" data-a="closeBg"><div class="modal" role="dialog" aria-modal="true" aria-label="Invitations sent"><div class="mb"><div class="ok-hero"><div class="bdg">${IC.checkL}</div><h2>${L.length} invitation${L.length > 1 ? 's' : ''} sent</h2><p style="color:var(--muted);margin:6px 0 0">Each person creates their own account and is linked to <b style="color:var(--ink)">${esc(VENDOR.legal)}</b> automatically.</p></div>
+        <div class="tl" style="max-height:200px;margin-top:14px">${L.map(m => `<div class="tli"><span class="te">${esc(m.email)}</span><span class="tag">${roleName(m)}</span></div>`).join('')}</div></div><div class="mf"><button class="btn primary" data-a="close">Done</button></div></div></div>`;
+      }
+      if (S.modal === 'taccess') {
+        const m = S.tm, cur = roleKey(m);
+        return `<div class="mov${ENTER}" data-a="closeBg"><div class="modal" role="dialog" aria-modal="true" aria-label="Edit access"><div class="mh"><div><h2>Edit access</h2><p>${esc(m.name)} · ${esc(m.email)}</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+        <div class="mb"><div class="sec">Access level</div><div class="opts c2">${Object.keys(ROLES).map(k => `<button type="button" class="opt ${cur === k ? 'on' : ''}" data-a="tmrole" data-v="${k}" aria-pressed="${cur === k}"><b>${ROLES[k].n}</b><span>${ROLES[k].d}</span></button>`).join('')}</div>
+        <div class="sec">Permissions${cur === 'custom' ? ' · <span style="color:var(--amber);text-transform:none;letter-spacing:0">Custom</span>' : ''}</div>${PERMS.map(([k, l, d]) => `<div class="pr"><div><b>${l}</b><small>${d}</small></div><button class="swt ${m.perms.includes(k) ? 'on' : ''}" role="switch" aria-checked="${m.perms.includes(k)}" aria-label="${l}" data-a="tperm" data-v="${k}"><i></i></button></div>`).join('')}</div>
+        <div class="mf"><button class="btn" data-a="close">Cancel</button><button class="btn primary" data-a="tsave">Save access</button></div></div></div>`;
+      }
+      const f = S.tf;
+      return `<div class="mov${ENTER}" data-a="closeBg"><div class="modal" role="dialog" aria-modal="true" aria-label="Invite teammates"><div class="mh"><div><h2>Invite teammates</h2><p>Add one email or paste a whole list. Everyone gets their own sign-up link.</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+      <div class="mb"><div class="fld ${f.err ? 'err' : ''}"><label for="t_emails">Email addresses<span class="req">*</span></label><textarea class="in" id="t_emails" rows="3" placeholder="recruiter1@yourcompany.com, recruiter2@yourcompany.com&#10;recruiter3@yourcompany.com">${esc(f.text)}</textarea>${f.err ? `<div class="em">${f.err}</div>` : '<div class="hint" id="t_hint">Separate with commas, spaces or new lines. Up to 5 at a time.</div>'}</div>
+      <div id="t_prev">${tprev()}</div>
+      <div class="sec">Access levels</div><div class="opts c3">${Object.keys(ROLES).map(k => `<div class="ro"><b>${ROLES[k].n}</b><span>${ROLES[k].d}</span></div>`).join('')}</div>
+      <div class="hint" style="margin:8px 0 4px">Pick each person’s level in the list above (Recruiter by default). You can change it later or fine-tune permissions one by one.</div></div>
+      <div class="mf"><button class="btn" data-a="close">Cancel</button><button class="btn primary" id="t_send" data-a="tsend" ${tCount() ? '' : 'disabled'}>${tLabel()}</button></div></div></div>`;
+    }
 
     /* ---------- views ---------- */
     function counts() { const c = { all: 0, invited: 0, onboarding: 0, active: 0 }; invites.filter(i => i.st !== 'revoked').forEach(i => { c.all++; c[i.st]++ }); return c }
@@ -322,14 +437,14 @@
       const c = counts();
       const rows = invites.filter(i => i.st !== 'revoked' && (S.filter === 'all' || i.st === S.filter) && (!S.q || (i.name + i.email).toLowerCase().includes(S.q.toLowerCase())));
       const banner = !S.hideBanner ? `<div class="banner"><span style="color:var(--slate-d)">${IC.mail}</span><div><h4>Welcome to Cloud Club, ${esc(VENDOR.admin.split(' ')[0])}.</h4><p>Invite your consultants to get started. Each one completes a short onboarding and is linked to ${esc(VENDOR.legal)} automatically. You can finish the rest of your company profile any time.</p></div><button class="x" data-a="hideBanner" aria-label="Dismiss">×</button></div>` : '';
-      return `<div class="ph"><div><h1>Consultants</h1><p>Invite your consultants and track their onboarding.</p></div><button class="btn primary" data-a="invite">${IC.plus} Invite consultant</button></div>
+      return `<div class="ph"><div><h1>Consultants</h1><p>Invite your consultants and track their onboarding.</p></div>${can('cons_edit') ? `<button class="btn primary" data-a="invite">${IC.plus} Invite consultant</button>` : ''}</div>
       ${banner}
       <div class="stats"><div class="stat"><small>Total on roster</small><b>${c.all}</b><span>Invited + active</span></div><div class="stat"><small>Awaiting response</small><b>${c.invited}</b><span>Invitation sent</span></div><div class="stat"><small>In onboarding</small><b>${c.onboarding}</b><span>Started, not finished</span></div><div class="stat"><small>Active</small><b>${c.active}</b><span>Linked &amp; ready to match</span></div></div>
       <div class="card" style="padding:0;overflow:hidden">
         <div class="tools"><div class="chips">${[['all', 'All'], ['invited', 'Invited'], ['onboarding', 'Onboarding'], ['active', 'Active']].map(([k, l]) => `<button class="chip ${S.filter === k ? 'on' : ''}" data-a="filter" data-v="${k}">${l}<em>${c[k]}</em></button>`).join('')}</div>
           <input class="search" data-search placeholder="Search name or email" value="${esc(S.q)}" aria-label="Search consultants"></div>
         ${rows.length ? `<div class="tw"><table><thead><tr><th>Consultant</th><th>Type</th><th>Work authorization</th><th>Target rate range</th><th>Rate visibility</th><th>Status</th><th></th></tr></thead><tbody>${rows.map((i, n) => row(i, n)).join('')}</tbody></table></div>`
-          : `<div class="empty"><b>${invites.length ? 'No consultants match' : 'No consultants yet'}</b>${invites.length ? 'Try a different filter or search.' : 'Invite your first consultant to get them onboarded and ready for project matching.'}${invites.length ? '' : `<div style="margin-top:14px"><button class="btn primary" data-a="invite">${IC.plus} Invite consultant</button></div>`}</div>`}
+          : `<div class="empty"><b>${invites.length ? 'No consultants match' : 'No consultants yet'}</b>${invites.length ? 'Try a different filter or search.' : 'Invite your first consultant to get them onboarded and ready for project matching.'}${invites.length || !can('cons_edit') ? '' : `<div style="margin-top:14px"><button class="btn primary" data-a="invite">${IC.plus} Invite consultant</button></div>`}</div>`}
       </div>`;
     }
     function row(i, n) {
@@ -338,8 +453,8 @@
         <td><span class="tag">${i.type}</span></td><td>${esc(i.auth)}${i.authtype ? `<span class="sub">${esc(i.authtype)}</span>` : ''}</td><td><b>${rate(i)}</b></td>
         <td><span class="vis">${i.vis === 'hidden' ? IC.eyeoff : IC.eye} ${VIS[i.vis][0]}</span></td>
         <td><span class="pill ${i.st}">${STATUS[i.st]}</span>${pend ? `<span class="sub">Sent ${fmtD(i.sent)}</span>` : ''}</td>
-        <td><div class="acts">${pend ? `<button class="btn sm" data-a="resend" data-v="${i.id}">Resend</button>` : ''}<button class="btn sm ghost" data-a="menu" data-v="${i.id}" aria-label="More actions for ${esc(i.name)}" aria-haspopup="true">${IC.dots}</button>
-        ${S.menu === i.id ? `<div class="menu" role="menu" style="position:fixed;right:${S.mpos.r}px;${S.mpos.up ? 'top:auto;bottom:' + S.mpos.y : 'bottom:auto;top:' + S.mpos.y}px"><button data-a="edit" data-v="${i.id}">Edit details &amp; rate range</button>${pend || i.st === 'onboarding' ? `<button data-a="preview" data-v="${i.id}">Preview consultant onboarding</button><button data-a="copy" data-v="${i.id}">Copy invitation link</button>` : ''}${pend ? `<button class="dng" data-a="revoke" data-v="${i.id}">Revoke invitation</button>` : ''}</div>` : ''}</div></td></tr>`;
+        <td>${!can('cons_edit') ? '' : `<div class="acts">${pend ? `<button class="btn sm" data-a="resend" data-v="${i.id}">Resend</button>` : ''}<button class="btn sm ghost" data-a="menu" data-v="${i.id}" aria-label="More actions for ${esc(i.name)}" aria-haspopup="true">${IC.dots}</button>
+        ${S.menu === i.id ? `<div class="menu" role="menu" style="position:fixed;right:${S.mpos.r}px;${S.mpos.up ? 'top:auto;bottom:' + S.mpos.y : 'bottom:auto;top:' + S.mpos.y}px"><button data-a="edit" data-v="${i.id}">Edit details &amp; rate range</button>${pend || i.st === 'onboarding' ? `<button data-a="preview" data-v="${i.id}">Preview consultant onboarding</button><button data-a="copy" data-v="${i.id}">Copy invitation link</button>` : ''}${pend ? `<button class="dng" data-a="revoke" data-v="${i.id}">Revoke invitation</button>` : ''}</div>` : ''}</div>`}</td></tr>`;
     }
     const SOFTWARE = ['Salesforce', 'SAP', 'AWS', 'Microsoft Azure', 'Google Cloud (GCP)', 'Dynamics 365 & Power Platform', 'ServiceNow', 'Workday', 'Oracle', 'NetSuite', 'Snowflake', 'Databricks', 'MuleSoft', 'AI / Machine Learning', 'Cybersecurity', 'Other'];
     const CARDS = {
@@ -385,8 +500,9 @@
       return inp + sw;
     }
     function card(k, view) {
-      const title = CARDS[k][0], ed = S.edit === k && k !== 'bank';
-      const head = `<div class="chead"><h3>${title}</h3>${ed ? '' : `<button class="btn sm ${k === 'bank' && !VENDOR.bank ? 'primary' : ''}" data-a="editcard" data-v="${k}" ${S.edit ? 'disabled' : ''}>${k === 'bank' && !VENDOR.bank ? 'Add' : 'Edit'}</button>`}</div>`;
+      if (k === 'bank' && !can('bank')) return '';
+      const title = CARDS[k][0], ed = S.edit === k && k !== 'bank', canE = k === 'bank' ? can('bank') : can('co_edit');
+      const head = `<div class="chead"><h3>${title}</h3>${ed || !canE ? '' : `<button class="btn sm ${k === 'bank' && !VENDOR.bank ? 'primary' : ''}" data-a="editcard" data-v="${k}" ${S.edit ? 'disabled' : ''}>${k === 'bank' && !VENDOR.bank ? 'Add' : 'Edit'}</button>`}</div>`;
       if (!ed) return `<div class="card">${head}${view}</div>`;
       return `<div class="card">${head}${fieldsHtml(k)}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px"><button class="btn sm" data-a="cancelcard">Cancel</button><button class="btn sm primary" data-a="savecard" data-v="${k}">Save changes</button></div></div>`;
     }
@@ -394,7 +510,7 @@
       return `<div class="mov${ENTER}" data-a="closeBg"><div class="modal" role="dialog" aria-modal="true" aria-label="Bank details"><div class="mh"><div><h2>${VENDOR.bank ? 'Edit bank details' : 'Add bank details'}</h2><p>Where Cloud Club sends payments for your consultants’ work. Encrypted and visible only to your account admin.</p></div><button class="x" data-a="cancelcard" aria-label="Close">×</button></div><div class="mb">${fieldsHtml('bank')}</div><div class="mf"><button class="btn" data-a="cancelcard">Cancel</button><button class="btn primary" data-a="savecard" data-v="bank">Save bank details</button></div></div></div>`;
     }
     function company() {
-      const dl = rows => `<dl class="kv">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+      const dl = rows => `<dl class="kv">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b || '—')}</dd>`).join('')}</dl>`;
       return `<div class="ph"><div><h1>Company</h1><p>Your corporation and account admin details.</p></div></div>
       <div class="grid2 cgrid">${card('corp', dl([['Legal company name', VENDOR.legal], ['Company address', VENDOR.addr]]))}
       ${card('admin', dl([['Name', VENDOR.admin], ['Title', VENDOR.title], ['Email', VENDOR.email], ['Phone', VENDOR.phone]]))}
@@ -434,22 +550,23 @@
     function render() {
       ENTER = S.enter ? ' enter' : ''; S.enter = false;
       const ms = document.querySelector('.modal'), mt = ms ? ms.scrollTop : 0;
-      const T = { dashboard: 'Dashboard', company: 'Company', settings: 'Settings' };
+      if (!allowed(S.view)) S.view = ['dashboard', 'company', 'team'].find(allowed) || 'settings';
+      const T = { dashboard: 'Dashboard', company: 'Company', team: 'Team', settings: 'Settings' }, W = who();
       $('#app').innerHTML = `<aside class="side ${S.collapsed ? 'c' : ''}">
         <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${IC.chev}</button></div>
         <div class="vtag"><small>Vendor account</small><b title="${esc(VENDOR.legal)}">${esc(VENDOR.legal)}</b></div>
         <div class="lbl">Workspace</div>
-        <nav class="nav">${NAV.map(([k, l, i]) => `<button class="ni ${S.view === k ? 'on' : ''}" data-go="${k}" data-tip="${l}" ${S.view === k ? 'aria-current="page"' : ''}>${i}<span>${l}</span></button>`).join('')}
+        <nav class="nav">${NAV.filter(([k]) => allowed(k)).map(([k, l, i]) => `<button class="ni ${S.view === k ? 'on' : ''}" data-go="${k}" data-tip="${l}" ${S.view === k ? 'aria-current="page"' : ''}>${i}<span>${l}</span></button>`).join('')}
           ${SOON.map(([l, i]) => `<button class="ni" disabled data-tip="${l} (soon)" title="Coming soon">${i}<span>${l}</span><span class="soon">Soon</span></button>`).join('')}</nav>
         <div class="sp"></div>
         <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
         <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${S.pop}">${IC.bell}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
         <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
-        <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${esc(VENDOR.ini)}</span><span class="who"><b>${esc(VENDOR.admin)}</b><i>${esc(VENDOR.email)}</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${IC.out}</button></div>
+        <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${esc(W.ini)}</span><span class="who"><b>${esc(W.name)}</b><i>${esc(W.email)}</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${IC.out}</button></div>
       </aside>
       ${S.pop ? notifPop() : ''}
-      <main class="main"><div class="top">Vendor Portal&nbsp;/&nbsp;<b>${T[S.view]}</b></div><div class="page${ENTER}" id="page">${S.view === 'company' ? company() : S.view === 'settings' ? settings() : dashboard()}</div></main>
-      ${S.modal ? inviteModal() : ''}${S.edit === 'bank' ? bankModal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
+      <main class="main"><div class="top">Vendor Portal&nbsp;/&nbsp;<b>${T[S.view]}</b></div><div class="page${ENTER}" id="page">${pvb()}${S.view === 'team' ? team() : S.view === 'company' ? company() : S.view === 'settings' ? settings() : dashboard()}</div></main>
+      ${S.modal ? (/^t/.test(S.modal) ? teamModal() : inviteModal()) : ''}${S.edit === 'bank' ? bankModal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
       const m2 = document.querySelector('.modal'); if (m2 && mt) m2.scrollTop = mt;
       const si = $('[data-search]'); if (si && S._focusSearch) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); S._focusSearch = false }
     }
@@ -497,10 +614,42 @@
       else if (a === 'pick') { S.form[el.dataset.k] = v; delete S.err[el.dataset.k]; render() }
       else if (a === 'submit') submit();
       else if (a === 'filter') { S.filter = v; render() }
-      else if (a === 'menu') { ev.stopPropagation(); const r = el.getBoundingClientRect(), up = r.bottom + 200 > innerHeight; S.mpos = { r: Math.round(innerWidth - r.right), up, y: Math.round(up ? innerHeight - r.top + 4 : r.bottom + 4) }; S.menu = S.menu === v ? null : v; render() }
+      else if (a === 'menu') { ev.stopPropagation(); const r = el.getBoundingClientRect(), up = r.bottom + 250 > innerHeight; S.mpos = { r: Math.round(innerWidth - r.right), up, y: Math.round(up ? innerHeight - r.top + 4 : r.bottom + 4) }; S.menu = S.menu === v ? null : v; render() }
       else if (a === 'resend') { invites.find(x => x.id === v).sent = day(0); persist(); toast('Invitation resent') }
       else if (a === 'copy') { S.menu = null; const u = link(v); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Invitation link copied'), () => toast('Copy failed. Link: ' + u)) }
       else if (a === 'revoke') { const i = invites.find(x => x.id === v); i.st = 'revoked'; S.menu = null; persist(); toast('Invitation revoked for ' + i.name) }
+      else if (a === 'tinvite') { S.tf = { text: '', role: 'recruiter', roles: {}, err: '' }; S.modal = 'tinvite'; S.menu = null; S.enter = true; render(); setTimeout(() => $('#t_emails') && $('#t_emails').focus(), 30) }
+      else if (a === 'tdef') { S.tf.role = v; render() }
+      else if (a === 'tsend') {
+        const L = parseEm(S.tf.text), ok = L.filter(x => x.st === 'ok');
+        if (!L.length) S.tf.err = 'Add at least one email address';
+        else if (L.some(x => x.st === 'bad')) S.tf.err = 'Fix or remove the highlighted addresses';
+        else if (!ok.length) S.tf.err = 'Everyone listed is already on your team';
+        else if (ok.length > 5) S.tf.err = 'You can invite up to 5 people at a time';
+        if (S.tf.err) { render(); return }
+        S.sent = ok.map((x, n) => ({ id: 'tm_' + Date.now().toString(36) + n, name: nameFromEmail(x.e), email: x.e, perms: ROLES[S.tf.roles[x.k] || S.tf.role].p.slice(), st: 'invited', sent: day(0) }));
+        TEAM = S.sent.concat(TEAM); persistT(); S.modal = 'tsent'; S.enter = true; render() }
+      else if (a === 'txopen') { const A = TEAM.filter(m => m.st === 'active'); S.tx = { to: A.some(m => m.id === v) ? v : (A[0] || {}).id, keep: 'admin' }; S.modal = 'ttransfer'; S.menu = null; S.enter = true; render() }
+      else if (a === 'txgo') {
+        const nm = TEAM.find(m => m.id === S.tx.to); if (!nm) return;
+        S.xfer = { v: { admin: VENDOR.admin, title: VENDOR.title, email: VENDOR.email, phone: VENDOR.phone }, t: JSON.parse(JSON.stringify(TEAM)) };
+        const old = { id: 'tm_' + Date.now().toString(36), name: VENDOR.admin, email: VENDOR.email, perms: ROLES[S.tx.keep].p.slice(), st: 'active', sent: day(0), last: day(0) };
+        VENDOR.admin = nm.name; VENDOR.email = nm.email; VENDOR.title = ''; VENDOR.phone = ''; VENDOR.ini = ini(nm.name);
+        TEAM = [old].concat(TEAM.filter(m => m.id !== nm.id)); persistT(); const o = Object.assign({}, VENDOR); delete o.ini; save(KEYS.vendor, o);
+        S.as = old.id; S.modal = null; S.view = 'team'; S.enter = true; toast('Ownership transferred to ' + nm.name) }
+      else if (a === 'txundo') {
+        Object.assign(VENDOR, S.xfer.v); VENDOR.ini = ini(VENDOR.admin); TEAM = S.xfer.t; persistT(); const o = Object.assign({}, VENDOR); delete o.ini; save(KEYS.vendor, o);
+        S.as = null; S.xfer = null; S.view = 'team'; S.enter = true; toast('Ownership restored') }
+      else if (a === 'tedit') { const m = TEAM.find(x => x.id === v); S.tm = Object.assign({}, m, { perms: m.perms.slice() }); S.modal = 'taccess'; S.menu = null; S.enter = true; render() }
+      else if (a === 'tmrole') { S.tm.perms = ROLES[v].p.slice(); render() }
+      else if (a === 'tperm') { const L = S.tm.perms, n = L.indexOf(v); n > -1 ? L.splice(n, 1) : L.push(v); render() }
+      else if (a === 'tsave') { const m = TEAM.find(x => x.id === S.tm.id); m.perms = S.tm.perms.slice(); persistT(); S.modal = null; toast('Access updated for ' + m.name) }
+      else if (a === 'tresend') { TEAM.find(x => x.id === v).sent = day(0); persistT(); toast('Invitation resent') }
+      else if (a === 'tcopy') { S.menu = null; const u = location.href.replace(/[^/]*$/, '') + 'index.html?team_invite=' + v; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Invitation link copied'), () => toast('Copy failed. Link: ' + u)) }
+      else if (a === 'tjoin') { const m = TEAM.find(x => x.id === v); m.st = 'active'; m.last = day(0); S.menu = null; persistT(); toast(m.name + ' joined your team') }
+      else if (a === 'tremove') { const m = TEAM.find(x => x.id === v); m.st = 'revoked'; S.menu = null; persistT(); toast((m.sent && m.last === undefined ? 'Invitation revoked for ' : 'Removed ') + m.name) }
+      else if (a === 'tprev') { S.as = v; S.menu = null; S.view = 'dashboard'; S.enter = true; render() }
+      else if (a === 'tprevexit') { S.as = null; S.view = 'team'; S.enter = true; render() }
       else if (a === 'preview') preview(v);
       else if (a === 'editcard') { S.edit = v; S.enter = v === 'bank'; S.cerr = {}; S.draft = Object.assign({}, VENDOR, { software: (VENDOR.software || []).filter(x => SOFTWARE.includes(x)), other: (VENDOR.software || []).filter(x => !SOFTWARE.includes(x)).join(', '), acct: '', routing: '' }); if (S.draft.other) S.draft.software.push('Other'); render() }
       else if (a === 'cancelcard') { S.edit = null; render() }
@@ -527,12 +676,17 @@
       else if (a === 'signout') location.href = 'index.html';
     });
     document.addEventListener('change', ev => {
+      const t = ev.target;
+      if (t.dataset.role) { const m = TEAM.find(x => x.id === t.dataset.role); if (m && t.value !== 'custom') { m.perms = ROLES[t.value].p.slice(); persistT(); toast(m.name + ' is now ' + ROLES[t.value].n) } return }
+      if (t.dataset.x) { S.tx[t.dataset.x] = t.value; if (t.dataset.x === 'to') render(); return }
+      if (t.dataset.trole) { S.tf.roles[t.dataset.trole] = t.value; return }
       if (ev.target.id !== 'avfile') return; const f = ev.target.files[0]; if (!f) return;
       if (f.size > 2 * 1024 * 1024) { toast('Photo must be under 2 MB'); return }
       const r = new FileReader(); r.onload = () => { S.avatar = r.result; try { localStorage.setItem('ccv_av', S.avatar) } catch (e) { } render() }; r.readAsDataURL(f);
     });
     document.addEventListener('input', ev => {
       const t = ev.target;
+      if (t.id === 't_emails') { S.tf.text = t.value; if (S.tf.err) { S.tf.err = ''; const f = t.closest('.fld'); f.classList.remove('err'); const m = f.querySelector('.em'); if (m) m.outerHTML = '<div class="hint" id="t_hint">Separate with commas, spaces or new lines. Up to 5 at a time.</div>' } updateTI(); return }
       if (t.dataset.d && S.edit) { S.draft[t.dataset.d] = t.value; if (S.cerr && S.cerr[t.dataset.d]) { delete S.cerr[t.dataset.d]; const f = t.closest('.fld'); f.classList.remove('err'); const m = f.querySelector('.em'); if (m) m.remove() } return }
       if (t.matches('[data-search]')) { S.q = t.value; S._focusSearch = true; render(); return }
       if (t.dataset.k === 'phone' && S.modal === 'form') { t.value = fmtPhone(t.value) }
