@@ -303,6 +303,26 @@
     .tc { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 99px; background: var(--slate-tint); border: 1px solid var(--slate-tint-2); font-size: 13px }
     .tc i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--surface); color: var(--muted) } .tc b { color: var(--slate-d) } .tc u { text-decoration: none; color: var(--ok); font-size: 9px }
     .tc.t3 { background: var(--slate-d); border-color: var(--slate-d); color: #fff; font-weight: 600 } .tc.t3 i { background: rgba(255,255,255,.22); color: #fff } .tc.t3 b { color: #fff } .tc.t3 u { color: #fff }
+    .sh { grid-template-columns: minmax(0, 1fr) } .sh li { min-width: 0 }
+    .sh li.lk { display: flex; align-items: center; gap: 11px; cursor: pointer; transition: border-color .15s, background .15s } .sh li.lk:hover { border-color: var(--slate); background: var(--slate-tint) } .sh li.lk:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px }
+    .lk > div { flex: 1; min-width: 0 } .lk b, .lk small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .lk .av { width: 32px; height: 32px; font-size: 11.5px; background: var(--slate-tint-2); color: var(--slate-dd) }
+    .indep { border: 1.5px dashed var(--line-2); border-radius: 12px; padding: 11px 14px } .indep b { display: block; font-size: 13.5px } .indep span { color: var(--muted); font-size: 12.5px }
+    .tag.ind { background: var(--amber-tint); color: var(--amber) }
+    .pill.engaged { background: var(--ok-tint); color: var(--ok) } .pill.interviewing { background: var(--slate-tint-2); color: var(--slate-d) } .pill.shortlisted { background: var(--amber-tint); color: var(--amber) }
+    .trt { display: flex; gap: 10px; align-items: center }
+    .vt { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--slate-tint); margin-right: 6px } .vt button { border: 0; background: none; padding: 5px 12px; border-radius: 8px; font-weight: 600; font-size: 12.5px; color: var(--muted); cursor: pointer } .vt button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12) }
+    .nst { display: grid; gap: 12px; padding: 16px }
+    .ng { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; transition: border-color .15s } .ng.open { border-color: var(--line-2) }
+    .nh { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 0; background: none; text-align: left; cursor: pointer; color: inherit } .nh:hover { background: var(--slate-tint) }
+    .nch { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; color: var(--muted); flex: none; transition: transform .2s } .ng.open .nch { transform: rotate(90deg); color: var(--slate-d) }
+    .nt { flex: 1; min-width: 0; display: block } .nt b { display: block; font-size: 14px } .nt small { display: block; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+    .ns { color: var(--muted); font-size: 12.5px; white-space: nowrap } .ns b { color: var(--ink); font-size: 13px } .ns i { font-style: normal; margin: 0 6px; opacity: .6 }
+    .nb { position: relative; margin: 0 16px 14px 33px; padding-left: 18px; border-left: 2px solid var(--line-2); display: grid; gap: 6px }
+    .nc { position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2, var(--surface)); cursor: pointer; transition: border-color .15s, background .15s } .nc::before { content: ''; position: absolute; left: -20px; top: 50%; width: 18px; border-top: 2px solid var(--line-2) } .nc:hover { border-color: var(--slate); background: var(--slate-tint) } .nc:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px } .nc.pend { cursor: default; opacity: .85 } .nc.pend:hover { border-color: var(--line); background: var(--surface-2, var(--surface)) }
+    .nc .av, .nh .av { width: 32px; height: 32px; font-size: 11.5px; background: var(--slate-tint-2); color: var(--slate-dd) } .nc .nt { flex: 0 1 230px }
+    .ncl { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end }
+    .ch { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; border: 1px solid var(--line-2); color: var(--body) } .ch i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint) } .ch.engaged i { background: var(--ok) } .ch.interviewing i { background: var(--slate-d) } .ch.shortlisted i { background: var(--amber) } .ch.vend i { background: var(--slate-d) } .ch.indp i { background: var(--amber) }
+    @media (max-width: 960px) { .nc { flex-wrap: wrap } .ncl { justify-content: flex-start; flex-basis: 100% } .ns { display: none } }
     .fn.scroll { max-height: 290px; overflow-y: auto; padding-right: 10px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent } .fn.scroll:focus-visible { outline: 2px solid var(--slate); outline-offset: 4px; border-radius: 6px }
     .fn .pn .tr2 i { background: var(--amber) } .fn .pn span { color: var(--amber); font-weight: 600 }
     @media (max-width: 960px) { .chart { gap: 8px } .fn .r { grid-template-columns: 100px 1fr 32px } }
@@ -400,6 +420,21 @@
     CANDIDATES.forEach(p => { p.t = 'candidate'; Object.assign(p, X[p.id]) }); CLIENTS.forEach(p => { p.t = 'client'; Object.assign(p, X[p.id]) }); VENDORS.forEach(p => { p.t = 'vendor'; Object.assign(p, X[p.id]) });
     CANDIDATES.concat(CLIENTS, VENDORS).forEach(p => { if (p.st === 'onboarding') p.step = STEP[p.id] });
     const ALL = CANDIDATES.concat(CLIENTS, VENDORS);
+    /* ---------- relationships ----------
+       vendor 1 → many consultants · consultant many → 1 vendor (or independent)
+       client 1 → many consultants · consultant 1 → many clients (engaged, interviewing, shortlisted) */
+    const VENDOR_OF = { c2: 'v3', c3: 'v1', c5: 'v2', c6: 'v3', c7: 'v3' };
+    const PEND_CONS = { v1: ['Dev Patel'], v2: ['Omar Ali'] };
+    const ENG = [['k1', 'c2', 'engaged'], ['k1', 'c1', 'engaged'], ['k1', 'c5', 'interviewing'], ['k2', 'c3', 'engaged'], ['k3', 'c2', 'shortlisted'], ['k5', 'c5', 'engaged'], ['k5', 'c7', 'shortlisted']].map(([k, c, st]) => ({ k, c, st }));
+    const byId = id => ALL.find(x => x.id === id);
+    CANDIDATES.forEach(c => { c.vendor = VENDOR_OF[c.id] || null });
+    VENDORS.forEach(v => { v.cons = CANDIDATES.filter(c => c.vendor === v.id).map(c => [c.name, c.st, c.id]).concat((PEND_CONS[v.id] || []).map(n => [n, 'invited', null])) });
+    CLIENTS.forEach(k => { k.hires = ENG.filter(e => e.k === k.id && e.st === 'engaged').length });
+    const clientsOf = cid => ENG.filter(e => e.c === cid);
+    const consOf = kid => ENG.filter(e => e.k === kid);
+    const vClients = vid => { const m = {}; ENG.forEach(e => { if (byId(e.c).vendor === vid) (m[e.k] = m[e.k] || []).push(e) }); return Object.keys(m).map(k => ({ k, es: m[k] })) };
+    const vName = c => c.vendor ? byId(c.vendor).company : null;
+    const lk = (id, name, sub, right) => `<li class="lk" role="button" tabindex="0" data-a="open" data-v="${id}"><span class="av">${esc(ini(name))}</span><div><b>${esc(name)}</b><small>${esc(sub)}</small></div>${right || ''}</li>`;
     const SEED_INV = [
       { id: 'i1', type: 'Candidate', name: 'Noah Patel', email: 'noah.patel@gmail.com', co: '', st: 'invited', sent: day(-2) },
       { id: 'i2', type: 'Client', name: 'Claire Dubois', email: 'claire@northwindfoods.com', co: 'Northwind Foods', st: 'invited', sent: day(-5) },
@@ -409,16 +444,16 @@
       { id: 'i6', type: 'Vendor', name: 'Priya Nair', email: 'priya@northstartp.com', co: 'Northstar Technology Partners', st: 'signed', sent: day(-28) }
     ];
     let invites = load(KEY, null) || SEED_INV; save(KEY, invites);
-    const STATUS = { active: 'Active', onboarding: 'Onboarding', invited: 'Invited', signed: 'Signed up', revoked: 'Revoked', suspended: 'Suspended' };
+    const STATUS = { engaged: 'Engaged', interviewing: 'Interviewing', shortlisted: 'Shortlisted', active: 'Active', onboarding: 'Onboarding', invited: 'Invited', signed: 'Signed up', revoked: 'Revoked', suspended: 'Suspended' };
     const lastS = p => p.searches.length ? p.searches.slice().sort((a, b) => b.d.localeCompare(a.d))[0] : null;
     const ini = n => n.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
     const ADMIN = Object.assign({ name: 'Alex Morgan', email: 'admin@cloudclub.com' }, load('cca_admin', {}));
     const PREFS = Object.assign({ signup: 1, accept: 1, stalled: 1, digest: 0, invonly: 1, approve: 0, twofa: 1, expiry: '14' }, load('cca_prefs', {}));
     const MSGS = load('cca_msgs', {}), NOTES = load('cca_notes', {});
     const PORTAL = { candidate: 'consultant-portal.html', client: 'client-portal.html', vendor: 'vendor-portal.html' };
-    const KIND = { candidates: ['candidate', CANDIDATES, 'Candidates', 'Consultants who have signed up and what they’ve searched for.'], clients: ['client', CLIENTS, 'Clients', 'Hiring teams who have signed up and what they’ve searched for.'], vendors: ['vendor', VENDORS, 'Vendors', 'Companies supplying consultants, with their bench and the consultants they’ve invited.'] };
+    const KIND = { candidates: ['candidate', CANDIDATES, 'Candidates', 'Consultants who have signed up, which vendor represents them (or if they’re independent), and what they’ve searched for.'], clients: ['client', CLIENTS, 'Clients', 'Hiring teams who have signed up, the consultants linked to them, and what they’ve searched for.'], vendors: ['vendor', VENDORS, 'Vendors', 'Companies supplying consultants, with their bench and the consultants they’ve invited.'] };
 
-    const S = { view: 'overview', q: '', f: 'all', drawer: null, modal: null, form: null, msg: null, err: {}, toast: '', enter: true, collapsed: (() => { try { return localStorage.getItem('cca_c') === '1' } catch (e) { return false } })(), theme: document.documentElement.dataset.theme || 'light' };
+    const S = { view: 'overview', q: '', f: 'all', vv: 'nested', cv: 'nested', kv: 'nested', nopen: { v3: true, indep: true, k1: true }, drawer: null, modal: null, form: null, msg: null, err: {}, toast: '', enter: true, collapsed: (() => { try { return localStorage.getItem('cca_c') === '1' } catch (e) { return false } })(), theme: document.documentElement.dataset.theme || 'light' };
     try { const t = localStorage.getItem('cc_theme'); if (t === 'dark' || t === 'light') { S.theme = t; document.documentElement.dataset.theme = t } } catch (e) { }
     const NAV = [['overview', 'Overview', IC.grid], ['candidates', 'Candidates', IC.users], ['clients', 'Clients', IC.building], ['vendors', 'Vendors', IC.brief], ['invites', 'Invitations', IC.mail]];
     const link = i => location.href.replace(/[^/]*$/, '') + 'index.html' + (i.type === 'Vendor' ? '?vendor_invite=1' : i.type === 'Client' ? '?client_invite=' + i.id : '?candidate_invite=' + i.id);
@@ -462,20 +497,42 @@
     }
 
     /* ---------- people tables ---------- */
+    const stCell = p => pill(p.st) + `<span class="sub">Signed up ${fmtD(p.joined)}</span>`;
+    const srch = p => `<span class="num ${p.searches.length ? '' : 'zero'}">${p.searches.length}</span>`;
+    const lastC = p => { const l = lastS(p); return l ? `${esc(l.q)}<span class="sub">${ago(l.d)}</span>` : '<span class="zero">—</span>' };
     const COLS = {
-      candidate: [['Candidate', p => person(p)], ['Role', p => `${esc(p.role)}<span class="sub">${esc(p.loc)}</span>`], ['Signed up', p => fmtD(p.joined)], ['Status', p => pill(p.st)], ['Searches', p => `<span class="num ${p.searches.length ? '' : 'zero'}">${p.searches.length}</span>`], ['Last search', p => { const l = lastS(p); return l ? `${esc(l.q)}<span class="sub">${ago(l.d)}</span>` : '<span class="zero">—</span>' }]],
-      client: [['Contact', p => person(p)], ['Company', p => `${esc(p.company)}<span class="sub">${esc(p.role)}</span>`], ['Signed up', p => fmtD(p.joined)], ['Status', p => pill(p.st)], ['Searches', p => `<span class="num ${p.searches.length ? '' : 'zero'}">${p.searches.length}</span>`], ['Last search', p => { const l = lastS(p); return l ? `${esc(l.q)}<span class="sub">${ago(l.d)}</span>` : '<span class="zero">—</span>' }]],
-      vendor: [['Contact', p => person(p)], ['Company', p => `${esc(p.company)}<span class="sub">${esc(p.role)}</span>`], ['Signed up', p => fmtD(p.joined)], ['Status', p => pill(p.st)], ['Consultants', p => `<span class="num">${p.cons.length}</span><span class="sub">${p.cons.filter(c => c[1] === 'active').length} active</span>`], ['Bench', p => `<span class="num">${p.bench}</span>`], ['Technologies', p => tags(p.tech.slice(0, 2).concat(p.tech.length > 2 ? ['+' + (p.tech.length - 2)] : []))]]
+      candidate: [['Candidate', p => person(p)], ['Role', p => `${esc(p.role)}<span class="sub">${esc(p.loc)}</span>`], ['Vendor', p => vName(p) ? `${esc(vName(p))}<span class="sub">Represented</span>` : '<span class="tag ind">Independent</span>'], ['Clients', p => { const n = clientsOf(p.id).length; return `<span class="num ${n ? '' : 'zero'}">${n}</span>` }], ['Status', stCell], ['Searches', srch], ['Last search', lastC]],
+      client: [['Contact', p => person(p)], ['Company', p => `${esc(p.company)}<span class="sub">${esc(p.role)}</span>`], ['Consultants', p => { const e = consOf(p.id); return `<span class="num ${e.length ? '' : 'zero'}">${e.length}</span>${e.length ? `<span class="sub">${p.hires} engaged</span>` : ''}` }], ['Status', stCell], ['Searches', srch], ['Last search', lastC]],
+      vendor: [['Contact', p => person(p)], ['Company', p => `${esc(p.company)}<span class="sub">${esc(p.role)}</span>`], ['Status', stCell], ['Consultants', p => `<span class="num">${p.cons.length}</span><span class="sub">${p.cons.filter(c => c[1] === 'active').length} active</span>`], ['Clients', p => { const n = vClients(p.id).length; return `<span class="num ${n ? '' : 'zero'}">${n}</span>` }], ['Bench', p => `<span class="num">${p.bench}</span>`], ['Technologies', p => tags(p.tech.slice(0, 2).concat(p.tech.length > 2 ? ['+' + (p.tech.length - 2)] : []))]]
     };
+    const CH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+    function nested(rows, kind) {
+      const q = S.q.trim().toLowerCase();
+      const crow = c => { const ce = clientsOf(c.id); return `<div class="nc" role="button" tabindex="0" data-a="open" data-v="${c.id}"><span class="av">${esc(ini(c.name))}</span><div class="nt"><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(c.rate)}</small></div>${pill(c.st)}<div class="ncl">${ce.length ? ce.map(e => `<span class="ch ${e.st}" title="${esc(byId(e.k).company)} · ${STATUS[e.st]}"><i></i>${esc(byId(e.k).company)}</span>`).join('') : '<span class="zero">No clients yet</span>'}</div></div>` };
+      const grp = (id, av, title, sub, stats, kids, st) => { const o = q || S.nopen[id]; return `<div class="ng ${o ? 'open' : ''}"><button class="nh" data-a="ntog" data-v="${id}" aria-expanded="${!!o}"><span class="nch">${CH}</span><span class="av">${esc(av)}</span><span class="nt"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="ns">${stats}</span>${st || ''}</button>${o ? `<div class="nb">${kids}</div>` : ''}</div>` };
+      if (kind === 'candidate') {
+        const vg = VENDORS.filter(v => rows.some(c => c.vendor === v.id)).map(v => ({ v, L: rows.filter(c => c.vendor === v.id) })).sort((a, b) => b.L.length - a.L.length), ind = rows.filter(c => !c.vendor);
+        const cc = L => new Set(L.flatMap(c => clientsOf(c.id).map(e => e.k))).size;
+        return `<div class="nst">${vg.map(({ v, L }) => grp(v.id, ini(v.company), v.company, v.name + ' · ' + v.role, `<b>${L.length}</b> consultant${L.length === 1 ? '' : 's'}<i>·</i><b>${cc(L)}</b> client${cc(L) === 1 ? '' : 's'}`, L.map(crow).join(''), '<span class="tag">Vendor</span>')).join('')}${ind.length ? grp('indep', 'IN', 'Independent', 'Signed up directly, no vendor', `<b>${ind.length}</b> consultant${ind.length === 1 ? '' : 's'}<i>·</i><b>${cc(ind)}</b> client${cc(ind) === 1 ? '' : 's'}`, ind.map(crow).join(''), '<span class="tag ind">Independent</span>') : ''}${vg.length || ind.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div>`;
+      }
+      if (kind === 'client') {
+        const erow = e => { const c = byId(e.c), v = vName(c); return `<div class="nc" role="button" tabindex="0" data-a="open" data-v="${c.id}"><span class="av">${esc(ini(c.name))}</span><div class="nt"><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(c.rate)}</small></div>${pill(e.st)}<div class="ncl"><span class="ch ${v ? 'vend' : 'indp'}"><i></i>${v ? 'via ' + esc(v) : 'Independent'}</span></div></div>` };
+        const ks = rows.slice().sort((a, b) => consOf(b.id).length - consOf(a.id).length);
+        return `<div class="nst">${ks.map(k => { const E = consOf(k.id), g = E.filter(e => e.st === 'engaged').length; return grp(k.id, ini(k.company), k.company, k.name + ' · ' + k.role, `<b>${E.length}</b> consultant${E.length === 1 ? '' : 's'}<i>·</i><b>${g}</b> engaged`, E.length ? E.map(erow).join('') : '<div class="hint" style="padding:12px 4px">No consultants linked yet.</div>', pill(k.st)) }).join('')}${ks.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div>`;
+      }
+      const vs = rows.slice().sort((a, b) => b.cons.length - a.cons.length);
+      return `<div class="nst">${vs.map(v => { const vc = vClients(v.id).length; return grp(v.id, ini(v.company), v.company, v.name + ' · ' + v.role, `<b>${v.cons.length}</b> consultant${v.cons.length === 1 ? '' : 's'}<i>·</i><b>${vc}</b> client${vc === 1 ? '' : 's'}`, v.cons.length ? v.cons.map(c => c[2] ? crow(byId(c[2])) : `<div class="nc pend"><span class="av">${esc(ini(c[0]))}</span><div class="nt"><b>${esc(c[0])}</b><small>Invited, not signed up yet</small></div>${pill('invited')}</div>`).join('') : '<div class="hint" style="padding:12px 4px">No consultants invited yet.</div>', pill(v.st)) }).join('')}
+${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div>`;
+    }
     function people(view) {
       const [kind, L, title, sub] = KIND[view], q = S.q.trim().toLowerCase(), V = kind === 'vendor';
-      const F = V ? [['all', 'All', () => 1], ['active', 'Active', p => p.st === 'active'], ['onboarding', 'Onboarding', p => p.st === 'onboarding']] : [['all', 'All', () => 1], ['searched', 'Has searched', p => p.searches.length], ['none', 'No searches yet', p => !p.searches.length]];
+      const F = V ? [['all', 'All', () => 1], ['active', 'Active', p => p.st === 'active'], ['onboarding', 'Onboarding', p => p.st === 'onboarding'], ['placed', 'Placed with clients', p => vClients(p.id).length]] : kind === 'candidate' ? [['all', 'All', () => 1], ['vendor', 'With a vendor', p => p.vendor], ['indep', 'Independent', p => !p.vendor], ['searched', 'Has searched', p => p.searches.length]] : [['all', 'All', () => 1], ['has', 'Has consultants', p => consOf(p.id).length], ['nocons', 'No consultants yet', p => !consOf(p.id).length], ['searched', 'Has searched', p => p.searches.length]];
       const fn = (F.find(x => x[0] === S.f) || F[0])[2];
-      const rows = L.filter(p => fn(p) && (!q || [p.name, p.email, p.company, p.role].join(' ').toLowerCase().includes(q))).sort((a, b) => b.joined.localeCompare(a.joined));
-      const cols = COLS[kind], one = kind[0].toUpperCase() + kind.slice(1);
+      const rows = L.filter(p => fn(p) && (!q || [p.name, p.email, p.company, p.role, p.t === 'candidate' ? (vName(p) || 'independent') : p.t === 'vendor' ? p.cons.map(c => c[0]).join(' ') : ''].join(' ').toLowerCase().includes(q))).sort((a, b) => b.joined.localeCompare(a.joined));
+      const cols = COLS[kind], one = kind[0].toUpperCase() + kind.slice(1), HAS = true, NV = V ? S.vv : kind === 'candidate' ? S.cv : S.kv, KEYS = kind === 'client' ? CLIENTS.map(x => x.id) : (kind === 'candidate' ? ['indep'] : []).concat(VENDORS.map(x => x.id));
       return `<div class="ph"><div><h1>${title}</h1><p>${sub}</p></div><button class="btn primary" data-a="invite" data-v="${one}">${IC.plus}Invite ${kind}</button></div>
-      <div class="card" style="padding:0"><div class="tools"><div class="chips">${F.map(([k, l, f]) => `<button class="chip ${S.f === k ? 'on' : ''}" data-a="filter" data-v="${k}">${l}<em>${L.filter(f).length}</em></button>`).join('')}</div><input class="search" data-search placeholder="Search by name, email${kind === 'candidate' ? '' : ', company'}" value="${esc(S.q)}" aria-label="Search"></div>
-      <div class="tw"><table><thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(p => `<tr class="rw" tabindex="0" data-a="open" data-v="${p.id}">${cols.map(c => `<td>${c[1](p)}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div></div>`;
+      <div class="card" style="padding:0"><div class="tools"><div class="chips">${HAS ? `<span class="vt" role="group" aria-label="View"><button class="${NV === 'nested' ? 'on' : ''}" data-a="vv" data-v="nested">Nested</button><button class="${NV === 'list' ? 'on' : ''}" data-a="vv" data-v="list">List</button></span>` : ''}${F.map(([k, l, f]) => `<button class="chip ${S.f === k ? 'on' : ''}" data-a="filter" data-v="${k}">${l}<em>${L.filter(f).length}</em></button>`).join('')}</div><div class="trt">${NV === 'nested' ? `<button class="btn sm" data-a="nall">${KEYS.every(k => S.nopen[k]) ? 'Collapse all' : 'Expand all'}</button>` : ''}<input class="search" data-search placeholder="Search by name, email${kind === 'candidate' ? '' : ', company'}" value="${esc(S.q)}" aria-label="Search"></div></div>
+      ${NV === 'nested' ? nested(rows, kind) : `<div class="tw"><table><thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(p => `<tr class="rw" tabindex="0" data-a="open" data-v="${p.id}">${cols.map(c => `<td>${c[1](p)}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div>`}</div>`;
     }
 
     function invitesView() {
@@ -499,6 +556,21 @@
     }
 
     /* ---------- drawer & modals ---------- */
+    const ul = L => `<ul class="sh">${L.join('')}</ul>`;
+    function rel(p) {
+      if (p.t === 'candidate') {
+        const v = p.vendor && byId(p.vendor), ce = clientsOf(p.id);
+        return `<div class="sec">Vendor</div>${v ? ul([lk(v.id, v.company, v.name + ' · ' + v.email, '<span class="tag">Represented</span>')]) : '<div class="indep"><b>Independent</b><span>Signed up directly and isn’t represented by a vendor.</span></div>'}
+      <div class="sec">Clients (${ce.length})</div>${ce.length ? ul(ce.map(e => { const k = byId(e.k); return lk(k.id, k.company, k.name + ' · ' + k.role, pill(e.st)) })) : '<div class="hint">Not engaged or shortlisted by a client yet.</div>'}`;
+      }
+      if (p.t === 'client') {
+        const ce = consOf(p.id);
+        return `<div class="sec">Consultants (${ce.length})</div>${ce.length ? ul(ce.map(e => { const c = byId(e.c); return lk(c.id, c.name, c.role + ' · ' + (vName(c) ? 'via ' + vName(c) : 'Independent'), pill(e.st)) })) : '<div class="hint">No consultants linked to this client yet.</div>'}`;
+      }
+      const vc = vClients(p.id);
+      return `<div class="sec">Consultants (${p.cons.length})</div>${p.cons.length ? ul(p.cons.map(c => c[2] ? lk(c[2], c[0], byId(c[2]).role, pill(c[1])) : `<li><div class="row"><b>${esc(c[0])}</b>${pill(c[1])}</div><small>Invited, not signed up yet</small></li>`)) : '<div class="hint">No consultants invited yet.</div>'}
+      <div class="sec">Clients served (${vc.length})</div>${vc.length ? ul(vc.map(({ k, es }) => { const kk = byId(k); return lk(k, kk.company, es.map(e => byId(e.c).name).join(', '), `<span class="tag">${es.length} consultant${es.length > 1 ? 's' : ''}</span>`) })) : '<div class="hint">None of their consultants are placed with a client yet.</div>'}`;
+    }
     function drawer() {
       const p = ALL.find(x => x.id === S.drawer); if (!p) return '';
       const ss = p.searches.slice().sort((a, b) => b.d.localeCompare(a.d)), msgs = MSGS[p.id] || [];
@@ -511,7 +583,8 @@
       const sub = p.t === 'candidate' ? p.role : p.company, sus = p.st === 'suspended';
       return `<div class="dov${ENTER}" data-a="closeBg"><aside class="drawer" role="dialog" aria-label="${esc(p.name)}"><div class="dh"><span class="av">${esc(ini(p.name))}</span><div><h2>${esc(p.name)}</h2><p>${esc(sub)} · ${p.t[0].toUpperCase() + p.t.slice(1)}</p>${pill(p.st)}</div><button class="x" data-a="close" aria-label="Close">×</button></div>
       <div class="db"><dl class="kv">${kv(rows)}</dl>
-      ${p.t === 'vendor' ? `<div class="sec">Consultants (${p.cons.length})</div>${p.cons.length ? `<ul class="sh">${p.cons.map(c => `<li><div class="row"><b>${esc(c[0])}</b>${pill(c[1])}</div></li>`).join('')}</ul>` : '<div class="hint">No consultants invited yet.</div>'}` : `<div class="sec">Search history (${ss.length})</div>${ss.length ? `<ul class="sh">${ss.map(s => `<li><b>${esc(s.q)}</b><small>${fmtD(s.d)} · ${s.n} results</small></li>`).join('')}</ul>` : '<div class="hint">No searches yet.</div>'}`}
+      ${rel(p)}
+      ${p.t === 'vendor' ? '' : `<div class="sec">Search history (${ss.length})</div>${ss.length ? `<ul class="sh">${ss.map(s => `<li><b>${esc(s.q)}</b><small>${fmtD(s.d)} · ${s.n} results</small></li>`).join('')}</ul>` : '<div class="hint">No searches yet.</div>'}`}
       <div class="sec">Contact history</div>${msgs.length ? `<ul class="sh">${msgs.map(m => `<li><b>${esc(m.s)}</b><small>${fmtD(m.d)} · emailed by you</small><div style="margin-top:4px;color:var(--body);white-space:pre-wrap">${esc(m.b)}</div>${(m.f || []).length ? `<div class="tg" style="margin-top:8px">${m.f.map(n => `<span class="tag">📎 ${esc(n)}</span>`).join('')}</div>` : ''}</li>`).join('')}</ul>` : '<div class="hint">You haven’t emailed them yet.</div>'}
       <div class="sec">Admin notes</div><textarea class="in" data-n="${p.id}" placeholder="Private notes, only admins see these">${esc(NOTES[p.id] || '')}</textarea>
       <div class="sec">Account</div><button class="btn ${sus ? '' : 'dng'} sm" data-a="suspend" data-v="${p.id}">${sus ? 'Reactivate account' : 'Suspend account'}</button></div></aside></div>`;
@@ -586,6 +659,9 @@
       else if (a === 'attach') $('#m_file').click();
       else if (a === 'rmfile') { S.msg.files.splice(+v, 1); delete S.err.f; render() }
       else if (a === 'filter') { S.f = v; render() }
+      else if (a === 'vv') { S[S.view === 'vendors' ? 'vv' : S.view === 'candidates' ? 'cv' : 'kv'] = v; render() }
+      else if (a === 'ntog') { S.nopen[v] = !S.nopen[v]; render() }
+      else if (a === 'nall') { const K = S.view === 'clients' ? CLIENTS.map(x => x.id) : (S.view === 'candidates' ? ['indep'] : []).concat(VENDORS.map(x => x.id)), on = !K.every(k => S.nopen[k]); K.forEach(k => S.nopen[k] = on); render() }
       else if (a === 'open') { S.drawer = v; S.enter = true; render() }
       else if (a === 'suspend') { const p = ALL.find(x => x.id === v); if (p.st === 'suspended') p.st = p._st || 'active'; else { p._st = p.st; p.st = 'suspended' } toast(p.st === 'suspended' ? p.name + ' suspended' : p.name + ' reactivated') }
       else if (a === 'resend') { invites.find(x => x.id === v).sent = day(0); save(KEY, invites); toast('Invitation resent') }
@@ -616,7 +692,7 @@
     document.addEventListener('keydown', ev => {
       if (ev.key === 'Escape' && (S.modal || S.drawer)) { if (S.modal) { S.modal = null; render() } else closeAll() }
       if (ev.key === 'Enter' && S.modal === 'form' && ev.target.matches('input')) { ev.preventDefault(); send() }
-      if (ev.key === 'Enter' && ev.target.matches('tr.rw')) { S.drawer = ev.target.dataset.v; S.enter = true; render() }
+      if (ev.key === 'Enter' && ev.target.matches('tr.rw, li.lk, .nc[data-v]')) { S.drawer = ev.target.dataset.v; S.enter = true; render() }
     });
     render();
   </script>
