@@ -62,6 +62,7 @@
     :root[data-theme=dark] .brandlogo .lg-l { display: none }
     :root[data-theme=dark] .brandlogo .lg-d { display: block }
     .vtag { margin: 0 8px 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2) }
+    .vsw { margin-top: 8px; padding: 5px 28px 5px 8px; font-size: 12px; border-radius: 8px } .side.c .vsw { display: none }
     .vtag small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600 }
     .vtag b { display: block; font-family: Manrope, sans-serif; font-size: 14px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
     .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); font-weight: 600; margin: 4px 10px 6px }
@@ -246,6 +247,7 @@
     /* ---- projects · hours · invoices · payments (ported from the client portal) ---- */
     :root { --ease-out: cubic-bezier(.22, 1, .36, 1) }
     .pill.ok { background: var(--ok-tint); color: var(--ok) } .pill.am { background: var(--amber-tint); color: var(--amber) } .pill.dg { background: var(--danger-tint); color: var(--danger) } .pill.sm { padding: 2px 8px; font-size: 11px }
+    .hrt th.hl, .hrt td.hl { text-align: center; padding-left: 8px; padding-right: 8px } .hrt td.hl b { display: block } .hrt td.hl .pill { display: flex; justify-content: center; width: max-content; margin: 4px auto 0 } .hrt td.hl .pill { display: inline-flex } .hrw { cursor: pointer } .hrw:hover td { background: var(--slate-tint) } .hrw:focus-visible { outline: 2px solid var(--slate); outline-offset: -2px } .hrt-tot td { background: var(--slate-tint); border-top: 1px solid var(--line-2) }
     .pnote { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); margin-bottom: 14px } .pnote > div { flex: 1; min-width: 220px } .pnote b { display: block; font-size: 14.5px } .pnote small { display: block; color: var(--muted); margin-top: 2px; font-size: 12.5px } .pni { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-tint); color: var(--ok); flex: none }
 .stagger>* {
       animation: up .55s cubic-bezier(.2, .7, .2, 1) both
@@ -879,7 +881,10 @@
     };
 
     /* ---------- data (localStorage keeps the demo alive between onboarding → portal) ---------- */
-    const KEYS = { vendor: 'cc_vendor_profile', invites: 'cc_vendor_invites' };
+    /* Demo accounts: ?account=lumen opens a second, separate vendor (own profile, roster, team, projects, money).
+       Every saved key gets the account suffix, so it never touches the original Northstar account. */
+    const ACC = (new URLSearchParams(location.search).get('account') || '').replace(/[^a-z0-9]/gi, '').toLowerCase(), NS = ACC ? '_' + ACC : '';
+    const KEYS = { vendor: 'cc_vendor_profile' + NS, invites: 'cc_vendor_invites' + NS };
     const load = (k, d) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d } catch (e) { return d } };
     const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } };
     const params = new URLSearchParams(location.search);
@@ -888,9 +893,14 @@
     /* Whose portal is this? Whoever signed up in onboarding (saved in cc_vendor_profile).
        The Northstar / Priya Nair details are only a built-in demo, used when nobody has signed up. */
     const SAVED = load(KEYS.vendor, {});
-    const SIGNED_UP = !!(SAVED.legal || SAVED.admin);
+    const SIGNED_UP = !ACC && !!(SAVED.signedUp || (SAVED.legal && SAVED.legal !== 'Northstar Technology Partners LLC'));   /* edits to a demo account's profile don't make it a "signed-up" account */
     const DEMO = !SIGNED_UP && !FRESH;                 /* demo seed data (roster, team, projects, money) */
-    const DEMO_V = {
+    const DEMO_V = ACC === 'lumen' ? {
+      legal: 'Lumen IT Services Inc.', addr: '500 W 2nd St, Suite 1200, Austin, TX 78701',
+      admin: 'Sofia Marino', title: 'Director of Delivery', email: 'sofia@lumenit.com', phone: '+1 737 555 0173',
+      team: '28', bench: '4', software: ['MuleSoft', 'Snowflake', 'Microsoft Azure'],
+      bankname: 'Bank of America', acctname: 'Lumen IT Services Inc.', accttype: 'Checking', routing4: '0260', bank: '4412'
+    } : {
       legal: 'Northstar Technology Partners LLC', addr: '1200 Congress Ave, Suite 400, Austin, TX 78701',
       admin: 'Priya Nair', title: 'Delivery Director', email: 'priya@northstartp.com', phone: '+1 512 555 0142',
       team: '42', bench: '6', software: ['Salesforce', 'AWS', 'SAP'],
@@ -903,7 +913,12 @@
     VENDOR.ini = VENDOR.admin.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
 
     const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10) };
-    const SEED = [
+    const SEED = ACC === 'lumen' ? [
+      { id: 'inv_l1', name: 'Priyanka Rao', email: 'priyanka.rao@lumenit.com', phone: '+1 206 555 0132', type: 'FTE', auth: 'Green Card Holder', authtype: '', rmin: 95, rmax: 115, vis: 'view', st: 'active', sent: day(-60) },
+      { id: 'inv_l2', name: 'Tom Hartley', email: 'tom.hartley@lumenit.com', phone: '+1 404 555 0190', type: 'Contractor', auth: 'U.S. Citizen', authtype: '', rmin: 85, rmax: 105, vis: 'hidden', st: 'active', sent: day(-48) },
+      { id: 'inv_l3', name: 'Aisha Khan', email: 'aisha.khan@lumenit.com', phone: '', type: 'FTE', auth: 'Work Visa / EAD', authtype: 'OPT / STEM OPT', rmin: 105, rmax: 125, vis: 'hidden', st: 'onboarding', sent: day(-5) },
+      { id: 'inv_l4', name: 'Carlos Mendez', email: 'carlos.mendez@lumenit.com', phone: '', type: 'Contractor', auth: 'U.S. Citizen', authtype: '', rmin: 90, rmax: 110, vis: 'view', st: 'invited', sent: day(-2) }
+    ] : [
       { id: 'inv_seed1', name: 'Ramesh Kumar', email: 'ramesh.kumar@northstartp.com', phone: '', type: 'Contractor', auth: 'Work Visa / EAD', authtype: 'H-1B', rmin: 85, rmax: 105, vis: 'hidden', st: 'active', sent: day(-21) },
       { id: 'inv_seed2', name: 'Ana Souza', email: 'ana.souza@northstartp.com', phone: '+1 512 555 0188', type: 'FTE', auth: 'U.S. Citizen', authtype: '', rmin: 95, rmax: 120, vis: 'hidden', st: 'onboarding', sent: day(-4) },
       { id: 'inv_seed4', name: 'Daniel Okafor', email: 'daniel.okafor@northstartp.com', phone: '', type: 'FTE', auth: 'U.S. Citizen', authtype: '', rmin: 105, rmax: 130, vis: 'hidden', st: 'active', sent: day(-90) },
@@ -912,7 +927,7 @@
     ];
     let invites = load(KEYS.invites, null);
     if (!invites) invites = DEMO ? SEED : [];
-    if (DEMO) ['inv_seed4', 'inv_seed5'].forEach(id => { const x = SEED.find(y => y.id === id); if (x && !invites.some(y => y.id === id)) invites.push(x) });
+    if (DEMO && !ACC) ['inv_seed4', 'inv_seed5'].forEach(id => { const x = SEED.find(y => y.id === id); if (x && !invites.some(y => y.id === id)) invites.push(x) });
     const persist = () => save(KEYS.invites, invites);
     persist();
 
@@ -937,7 +952,7 @@
     const ini = n => n.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
 
     const S = { view: 'dashboard', theme: document.documentElement.dataset.theme || 'light', filter: 'all', q: '', modal: null, menu: null, form: {}, err: {}, mpos: { r: 0, y: 0 }, toast: '', hideBanner: DEMO || (SIGNED_UP && invites.length > 0), collapsed: false, avatar: '', pop: false, read: [], prefs: { accepted: 1, completed: 1, reminder: 1, digest: 0, tfa: 0 } };
-    try { S.collapsed = localStorage.getItem('ccv_c') === '1'; S.avatar = localStorage.getItem('ccv_av') || ''; S.read = JSON.parse(localStorage.getItem('ccv_read') || '[]'); S.prefs = Object.assign(S.prefs, JSON.parse(localStorage.getItem('ccv_prefs') || '{}')) } catch (e) { }
+    try { S.collapsed = localStorage.getItem('ccv_c' + NS) === '1'; S.avatar = localStorage.getItem('ccv_av' + NS) || ''; S.read = JSON.parse(localStorage.getItem('ccv_read' + NS) || '[]'); S.prefs = Object.assign(S.prefs, JSON.parse(localStorage.getItem('ccv_prefs' + NS) || '{}')) } catch (e) { }
     const NAV = [['company', 'Company', IC.building], ['dashboard', 'Dashboard', IC.users], ['projects', 'Projects', IC.brief], ['hours', 'Hours', IC.clock], ['invoices', 'Invoices', IC.doc], ['payments', 'Payments', IC.dollar], ['team', 'Team', IC.shield]];
     S.as = null; S.tf = { text: '', role: 'recruiter', roles: {}, err: '' };
 
@@ -958,8 +973,12 @@
       recruiter: { n: 'Recruiter', d: 'Invites and manages consultants. Can see projects, hours and the company profile.', p: ['cons_view', 'cons_edit', 'proj_view', 'co_view'] },
       viewer: { n: 'Viewer', d: 'Read-only access to consultants, projects, hours and the company profile. No money.', p: ['cons_view', 'proj_view', 'co_view'] }
     };
-    const TKEY = 'cc_vendor_team_v2' + (SIGNED_UP ? ':' + String(VENDOR.email || VENDOR.admin).toLowerCase() : '');
-    const SEEDT = [
+    const TKEY = 'cc_vendor_team_v2' + NS + (SIGNED_UP ? ':' + String(VENDOR.email || VENDOR.admin).toLowerCase() : '');
+    const SEEDT = ACC === 'lumen' ? [
+      { id: 'tm_l1', name: 'Marco Bellini', email: 'marco.bellini@lumenit.com', perms: ROLES.recruiter.p.slice(), st: 'active', sent: day(-45), last: day(0) },
+      { id: 'tm_l2', name: 'Jenna Ortiz', email: 'jenna.ortiz@lumenit.com', perms: ROLES.viewer.p.slice(), st: 'active', sent: day(-20), last: day(-3) },
+      { id: 'tm_l3', name: 'Ravi Shah', email: 'ravi.shah@lumenit.com', perms: ROLES.recruiter.p.slice(), st: 'invited', sent: day(-1) }
+    ] : [
       { id: 'tm_1', name: 'Elena Rossi', email: 'elena.rossi@northstartp.com', perms: ROLES.recruiter.p.slice(), st: 'active', sent: day(-40), last: day(0) },
       { id: 'tm_2', name: 'Marcus Hill', email: 'marcus.hill@northstartp.com', perms: ROLES.recruiter.p.slice(), st: 'active', sent: day(-18), last: day(-1) },
       { id: 'tm_3', name: 'Tanya Brooks', email: 'tanya.brooks@northstartp.com', perms: ROLES.viewer.p.slice(), st: 'active', sent: day(-12), last: day(-6) },
@@ -1088,7 +1107,7 @@
     }
     const avCss = () => S.avatar ? `style="background:url(${S.avatar}) center/cover;color:transparent"` : '';
     const unread = () => notifs().filter(n => !S.read.includes(n.id)).length;
-    const saveRead = () => { try { localStorage.setItem('ccv_read', JSON.stringify(S.read)) } catch (e) { } };
+    const saveRead = () => { try { localStorage.setItem('ccv_read' + NS, JSON.stringify(S.read)) } catch (e) { } };
     function notifPop() {
       const L = notifs();
       return `<div class="pop ${S.collapsed ? 'c' : ''}" role="dialog" aria-label="Notifications"><h4>Notifications<button data-a="notifall" ${unread() ? '' : 'disabled'}>Mark all as read</button></h4>${L.length ? L.map(n => `<button class="it" data-a="notif" data-v="${n.id}" data-f="${n.f}"><i class="${S.read.includes(n.id) ? 'rd' : ''}"></i><div><b>${esc(n.t)}</b><span>${esc(n.s)}</span><small>${n.w}</small></div></button>`).join('') : '<div class="none">No notifications yet. Invite a consultant to get started.</div>'}</div>`;
@@ -1183,14 +1202,22 @@
     const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x };
 
     /* the vendor's placed consultants, and what Cloud Club pays the vendor for each (never the client bill rate) */
-    const VCONS = !DEMO ? {} : { 'v-1': { n: 'Ramesh Kumar', pay: 92 }, 'v-2': { n: 'Daniel Okafor', pay: 108 }, 'v-3': { n: 'Lena Fischer', pay: 100 } };
+    const VCONS = !DEMO ? {} : ACC === 'lumen' ? { 'v-1': { n: 'Priyanka Rao', pay: 92 }, 'v-2': { n: 'Tom Hartley', pay: 78 } } : { 'v-1': { n: 'Ramesh Kumar', pay: 92 }, 'v-2': { n: 'Daniel Okafor', pay: 108 }, 'v-3': { n: 'Lena Fischer', pay: 100 } };
     const vcn = id => (VCONS[id] || {}).n || id;
-    const VPROJ = !DEMO ? [] : [
+    const VPROJ = !DEMO ? [] : ACC === 'lumen' ? [
+      { co: 'BrightPath Health', ind: 'Healthcare', items: [['Snowflake Data Engineer', 'CC-231', 14, 112, 1040]] },
+      { co: 'Cobalt Logistics', ind: 'Logistics', items: [['Integration Platform Build', 'CC-219', 46, 430, 930]] },
+      { co: 'Solara Energy', ind: 'Energy & Utilities', items: [['MuleSoft Retrofit', 'CC-204', 100, 640, 640, '', 'Completed']] }
+    ] : [
       { co: 'Meridian Bank', ind: 'Financial Services', items: [['SAP S/4HANA Finance Rollout', 'CC-201', 58, 612, 1040]] },
       { co: 'BrightPath Health', ind: 'Healthcare', items: [['Salesforce Health Cloud Build', 'CC-188', 72, 540, 760], ['Patient Portal Integration', 'CC-195', 30, 96, 320, 'am', 'At risk']] },
       { co: 'Solara Energy', ind: 'Energy & Utilities', items: [['Workday HCM Rollout', 'CC-176', 100, 480, 480, '', 'Completed']] }
     ];
-    const VPINFO = !DEMO ? {} : {
+    const VPINFO = !DEMO ? {} : ACC === 'lumen' ? {
+      'Snowflake Data Engineer': { co: 'BrightPath Health', cons: ['v-1'], start: day(-20), end: day(162), hpw: 40 },
+      'Integration Platform Build': { co: 'Cobalt Logistics', cons: ['v-2'], start: day(-75), end: day(90), hpw: 32 },
+      'MuleSoft Retrofit': { co: 'Solara Energy', cons: ['v-2'], start: day(-200), end: day(-80), hpw: 40 }
+    } : {
       'SAP S/4HANA Finance Rollout': { co: 'Meridian Bank', cons: ['v-2'], start: day(-84), end: day(120), hpw: 40 },
       'Salesforce Health Cloud Build': { co: 'BrightPath Health', cons: ['v-1'], start: day(-70), end: day(60), hpw: 40 },
       'Patient Portal Integration': { co: 'BrightPath Health', cons: ['v-3'], start: day(-35), end: day(90), hpw: 24 },
@@ -1243,32 +1270,56 @@
   </section>`}).join('')}</div>`
     }
 
-    /* ---------- Hours (read-only: the client approves, the vendor follows along) ---------- */
+    /* ---------- Hours (read-only: the client approves, the vendor follows along) ----------
+       Opens on ALL of the vendor's consultants for the month; pick a consultant or project to drill into one. */
+    const WK_LABEL = { approved: 'Approved', submitted: 'Submitted', draft: 'Draft' };
+    function hoursFor(title, cid, m) {
+      const info = pinfo(title), mdate = new Date(today0().getFullYear(), today0().getMonth() + m, 1);
+      const data = tsWeeks(m).map(w => { let tot = 0, mon2 = 0; for (let d = new Date(w.mon), i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) { const h = tsHours(info, cid, d); tot += h; if (d >= w.first && d <= w.last) mon2 += h } return { ...w, tot, mon2, st: tsStatus(tot, w.mon) } });
+      let wd = 0; for (let d = new Date(mdate); d.getMonth() === mdate.getMonth(); d.setDate(d.getDate() + 1)) { const k = lid(d); if (d.getDay() % 6 && k >= info.start && k <= info.end) wd++ }
+      return { info, data, mt: data.reduce((a, x) => a + x.mon2, 0), exp: Math.round(wd * info.hpw / 5) };
+    }
     function vHours() {
-      const projs = VPROJ.flatMap(g => g.items).map(p => p[0]);
-      if (!projs.length) return `<div class="ph"><div><h1>Hours</h1><p>Hours submitted by your consultants.</p></div></div>
- <div class="card"><div class="empty"><b>No hours yet</b>Hours your consultants submit appear here once they start working on a project.</div></div>`;
-      const t = S.ts = S.ts || { p: projs[0], c: pinfo(projs[0]).cons[0], m: 0, w: null };
-      const info = pinfo(t.p), cid = t.c || info.cons[0] || '';
-      const weeks = tsWeeks(t.m), mdate = new Date(today0().getFullYear(), today0().getMonth() + t.m, 1);
-      const data = weeks.map(w => { let tot = 0, mon2 = 0; for (let d = new Date(w.mon), i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) { const h = tsHours(info, cid, d); tot += h; if (d >= w.first && d <= w.last) mon2 += h } return { ...w, tot, mon2, st: tsStatus(tot, w.mon) } });
-      const sel = data.find(x => lid(x.mon) === t.w) || [...data].reverse().find(x => x.tot) || data[0];
-      const mt = data.reduce((a, x) => a + x.mon2, 0); let wd = 0; for (let d = new Date(mdate); d.getMonth() === mdate.getMonth(); d.setDate(d.getDate() + 1)) { const k = lid(d); if (d.getDay() % 6 && k >= info.start && k <= info.end) wd++ }
-      const exp = Math.round(wd * info.hpw / 5), pct = exp ? Math.min(100, Math.round(mt / exp * 100)) : 0, minM = info.start ? (new Date(info.start + 'T00:00').getFullYear() - today0().getFullYear()) * 12 + new Date(info.start + 'T00:00').getMonth() - today0().getMonth() : -12;
-      const ents = []; for (let d = new Date(sel.s); d <= sel.e; d.setDate(d.getDate() + 1)) { const h = tsHours(info, cid, d); if (h && d >= sel.first && d <= sel.last) ents.push({ d: new Date(d), h, task: tsTask(d) }) }
-      const st = TS_ST[sel.st];
-      return `<div class="ph"><div>${S.tsFrom ? `<button class="tsback" data-a="tsback">‹ Projects</button>` : ''}<h1>Hours</h1><p class="tsmeta"><span><b>Client</b> ${esc(info.co)}</span><span><b>Start date</b> ${fmtLong(info.start)}</span><span><b>End date</b> ${fmtLong(info.end)}</span><span><b>Est. hours/week</b> ${info.hpw}</span></p></div></div>
- <div class="card ts">
-  <div class="tssel"><label><span>Project</span><select class="in" data-tsel="p">${projs.map(x => `<option ${x === t.p ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-   <label><span>Consultant</span><select class="in" data-tsel="c">${info.cons.map(id => `<option value="${id}" ${id === cid ? 'selected' : ''}>${esc(vcn(id))}</option>`).join('')}</select></label></div>
-  <div class="tsmo"><button class="btn sm" data-a="tsmonth" data-v="-1" ${t.m <= minM ? 'disabled' : ''}>‹ Previous month</button><b>${mdate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><button class="btn sm" data-a="tsmonth" data-v="1" ${t.m >= 0 ? 'disabled' : ''}>Next month ›</button></div>
+      const titles = Object.keys(VPINFO);
+      if (!titles.length) return `<div class="ph"><div><h1>Hours</h1><p>Hours submitted by your consultants.</p></div></div>\n <div class="card"><div class="empty"><b>No hours yet</b>Hours your consultants submit appear here once they start working on a project.</div></div>`;
+      const t = S.ts = S.ts || { p: 'all', c: 'all', m: 0, w: null };
+      if (t.p !== 'all' && !VPINFO[t.p]) t.p = 'all';
+      const copts = t.p === 'all' ? [...new Set(titles.flatMap(x => pinfo(x).cons))] : pinfo(t.p).cons;
+      if (t.c !== 'all' && !copts.includes(t.c)) t.c = 'all';
+      const pairs = []; titles.forEach(title => { if (t.p !== 'all' && t.p !== title) return; pinfo(title).cons.forEach(cid => { if (t.c === 'all' || t.c === cid) pairs.push({ title, cid }) }) });
+      const mdate = new Date(today0().getFullYear(), today0().getMonth() + t.m, 1);
+      const minM = Math.min(...titles.map(x => { const s0 = pinfo(x).start; return s0 ? (new Date(s0 + 'T00:00').getFullYear() - today0().getFullYear()) * 12 + new Date(s0 + 'T00:00').getMonth() - today0().getMonth() : -12 }));
+      const sel = `<div class="tssel"><label><span>Project</span><select class="in" data-tsel="p"><option value="all" ${t.p === 'all' ? 'selected' : ''}>All projects</option>${titles.map(x => `<option value="${esc(x)}" ${x === t.p ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+   <label><span>Consultant</span><select class="in" data-tsel="c"><option value="all" ${t.c === 'all' ? 'selected' : ''}>All consultants</option>${copts.map(id => `<option value="${id}" ${id === t.c ? 'selected' : ''}>${esc(vcn(id))}</option>`).join('')}</select></label></div>
+  <div class="tsmo"><button class="btn sm" data-a="tsmonth" data-v="-1" ${t.m <= minM ? 'disabled' : ''}>‹ Previous month</button><b>${mdate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><button class="btn sm" data-a="tsmonth" data-v="1" ${t.m >= 0 ? 'disabled' : ''}>Next month ›</button></div>`;
+      const back = `${S.tsFrom ? `<button class="tsback" data-a="tsback">‹ Projects</button>` : ''}${t.p !== 'all' || t.c !== 'all' ? `<button class="tsback" data-a="tsall" style="${S.tsFrom ? 'margin-left:12px' : ''}">‹ All consultants</button>` : ''}`;
+
+      /* ---- one consultant on one project: weekly detail ---- */
+      if (pairs.length === 1) {
+        const { title, cid } = pairs[0], { info, data, mt, exp } = hoursFor(title, cid, t.m), pct = exp ? Math.min(100, Math.round(mt / exp * 100)) : 0;
+        const cur = data.find(x => lid(x.mon) === t.w) || [...data].reverse().find(x => x.tot) || data[0], st = TS_ST[cur.st];
+        const ents = []; for (let d = new Date(cur.s); d <= cur.e; d.setDate(d.getDate() + 1)) { const h = tsHours(info, cid, d); if (h && d >= cur.first && d <= cur.last) ents.push({ d: new Date(d), h, task: tsTask(d) }) }
+        return `<div class="ph"><div>${back}<h1>Hours</h1><p class="tsmeta"><span><b>Consultant</b> ${esc(vcn(cid))}</span><span><b>Client</b> ${esc(info.co)}</span><span><b>Start date</b> ${fmtLong(info.start)}</span><span><b>End date</b> ${fmtLong(info.end)}</span><span><b>Est. hours/week</b> ${info.hpw}</span></p></div></div>
+ <div class="card ts">${sel}
   <div class="tssum"><div><small>This month</small><b>${fmtH(mt)}</b></div><div class="tsbar"><div class="bar"><i style="transform:scaleX(${pct / 100})"></i></div><small>${pct}% of ${exp} expected hrs</small></div></div>
   <h4 class="tsh">Monthly weeks</h4>
-  <div class="tsweeks">${data.map(w => { const s2 = TS_ST[w.st]; return `<button class="tsw ${w === sel ? 'on' : ''}" data-a="tsweek" data-v="${lid(w.mon)}"><span class="tsr">${dShort(w.s)} – ${dShort(w.e)}, ${w.e.getFullYear()}</span>${w.st !== 'none' ? `<span class="pill ${s2[0]} sm">${w.st === 'approved' ? 'Approved' : w.st === 'submitted' ? 'Submitted' : 'Draft'}</span>` : '<span></span>'}<span class="tsl">Week total</span><b>${fmtH(w.tot)}</b></button>` }).join('')}</div>
-  <h4 class="tsh">Logged hours for selected week · ${dShort(sel.s)} – ${dShort(sel.e)}</h4>
-  <div class="tsents">${ents.length ? ents.map(e => `<div class="tse"><span class="tsd">${e.d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span><span class="tst">${e.task}</span><b class="h">${fmtH(e.h)}</b></div>`).join('') + `<div class="tse tot"><span class="tsd">Week total</span><span class="tst"></span><b class="h">${fmtH(sel.tot)}</b></div>` : '<div class="empty">No hours logged for this week.</div>'}</div>
-  <div class="tsact"><span class="pill ${st[0]}">${st[1]}</span><small style="color:var(--muted)">${sel.st === 'submitted' ? esc(info.co) + ' reviews and approves these hours.' : sel.st === 'approved' ? 'Approved hours are invoiced automatically.' : sel.st === 'draft' ? esc(vcn(cid)) + ' is still logging this week.' : ''}</small>${sel.st === 'approved' && can('fin_view') ? `<span class="sp"></span><button class="btn sm" data-go="invoices">${IC.doc} View invoices</button>` : ''}</div>
- </div>`
+  <div class="tsweeks">${data.map(w => { const s2 = TS_ST[w.st]; return `<button class="tsw ${w === cur ? 'on' : ''}" data-a="tsweek" data-v="${lid(w.mon)}"><span class="tsr">${dShort(w.s)} – ${dShort(w.e)}, ${w.e.getFullYear()}</span>${w.st !== 'none' ? `<span class="pill ${s2[0]} sm">${WK_LABEL[w.st]}</span>` : '<span></span>'}<span class="tsl">Week total</span><b>${fmtH(w.tot)}</b></button>` }).join('')}</div>
+  <h4 class="tsh">Logged hours for selected week · ${dShort(cur.s)} – ${dShort(cur.e)}</h4>
+  <div class="tsents">${ents.length ? ents.map(e => `<div class="tse"><span class="tsd">${e.d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span><span class="tst">${e.task}</span><b class="h">${fmtH(e.h)}</b></div>`).join('') + `<div class="tse tot"><span class="tsd">Week total</span><span class="tst"></span><b class="h">${fmtH(cur.tot)}</b></div>` : '<div class="empty">No hours logged for this week.</div>'}</div>
+  <div class="tsact"><span class="pill ${st[0]}">${st[1]}</span><small style="color:var(--muted)">${cur.st === 'submitted' ? esc(info.co) + ' reviews and approves these hours.' : cur.st === 'approved' ? 'Approved hours are invoiced automatically.' : cur.st === 'draft' ? esc(vcn(cid)) + ' is still logging this week.' : ''}</small>${cur.st === 'approved' && can('fin_view') ? `<span class="sp"></span><button class="btn sm" data-go="invoices">${IC.doc} View invoices</button>` : ''}</div>
+ </div>`;
+      }
+
+      /* ---- several consultants: one row each, hours per week of the month ---- */
+      const rows = pairs.map(({ title, cid }) => ({ title, cid, ...hoursFor(title, cid, t.m) })).filter(r => r.mt > 0 || t.p !== 'all' || t.c !== 'all');
+      const weeks = tsWeeks(t.m), total = rows.reduce((a, r) => a + r.mt, 0), who = new Set(rows.map(r => r.cid)).size;
+      const cnt = k => rows.reduce((a, r) => a + r.data.filter(w => w.st === k && w.mon2 > 0).length, 0);
+      return `<div class="ph"><div>${back}<h1>Hours</h1><p>Hours submitted by all your consultants. Select a consultant for the day-by-day detail.</p></div></div>
+ <div class="stats">${[['Hours this month', fmtH(total)], ['Consultants with hours', who], ['Weeks awaiting client approval', cnt('submitted')], ['Weeks approved', cnt('approved')]].map(x => `<div class="stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
+ <div class="card ts">${sel}
+  <div class="tw"><table class="paytb hrt"><thead><tr><th>Consultant</th><th>Client · Project</th>${weeks.map(w => `<th class="hl">${dShort(w.s)}–${dShort(w.e)}</th>`).join('')}<th>Month total</th><th>% of plan</th></tr></thead><tbody>
+  ${rows.length ? rows.map((r, i) => `<tr class="hrw" tabindex="0" role="button" data-a="tspair" data-v="${esc(r.title)}|${r.cid}" style="animation-delay:${i * .04}s"><td><b>${esc(vcn(r.cid))}</b></td><td>${esc(r.info.co)}<small style="display:block;color:var(--muted)">${esc(r.title)}</small></td>${r.data.map(w => `<td class="hl">${w.mon2 ? `<b>${fmtH(w.mon2)}</b><span class="pill ${TS_ST[w.st][0]} sm" style="margin-top:4px">${WK_LABEL[w.st]}</span>` : '<span style="color:var(--faint)">0:00</span>'}</td>`).join('')}<td><b>${fmtH(r.mt)}</b></td><td>${r.exp ? Math.min(100, Math.round(r.mt / r.exp * 100)) + '%' : '—'}</td></tr>`).join('') + `<tr class="hrt-tot"><td colspan="2"><b>All consultants</b></td>${weeks.map((w, k) => `<td class="hl"><b>${fmtH(rows.reduce((a, r) => a + r.data[k].mon2, 0))}</b></td>`).join('')}<td><b>${fmtH(total)}</b></td><td></td></tr>` : `<tr><td colspan="${weeks.length + 4}"><div class="empty">No hours logged this month.</div></td></tr>`}</tbody></table></div>
+ </div>`;
     }
 
     /* ---------- weekly invoices & payments, derived from the same hours ---------- */
@@ -1325,7 +1376,7 @@
       const T = { dashboard: 'Dashboard', projects: 'Projects', hours: 'Hours', invoices: 'Invoices', payments: 'Payments', company: 'Company', team: 'Team', settings: 'Settings' }, W = who();
       $('#app').innerHTML = `<aside class="side ${S.collapsed ? 'c' : ''}">
         <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${IC.chev}</button></div>
-        <div class="vtag"><small>Vendor account</small><b title="${esc(VENDOR.legal)}">${esc(VENDOR.legal)}</b></div>
+        <div class="vtag"><small>Vendor account</small><b title="${esc(VENDOR.legal)}">${esc(VENDOR.legal)}</b>${!SIGNED_UP && !FRESH ? `<select class="in vsw" data-acc aria-label="Switch demo account"><option value="" ${ACC ? '' : 'selected'}>Northstar · Priya Nair</option><option value="lumen" ${ACC === 'lumen' ? 'selected' : ''}>Lumen IT · Sofia Marino</option></select>` : ''}</div>
         <div class="lbl">Workspace</div>
         <nav class="nav">${NAV.filter(([k]) => allowed(k)).map(([k, l, i]) => `<button class="ni ${S.view === k ? 'on' : ''}" data-go="${k}" data-tip="${l}" ${S.view === k ? 'aria-current="page"' : ''}>${i}<span>${l}</span></button>`).join('')}</nav>
         <div class="sp"></div>
@@ -1344,7 +1395,8 @@
 
     /* ---------- actions ---------- */
     const blank = () => ({ name: '', email: '', phone: '', type: '', auth: '', authtype: '', rmin: '', rmax: '', vis: 'hidden' });
-    const link = id => location.href.replace(/[^/]*$/, '') + 'index.html?consultant_invite=' + id;
+    const snapOf = id => { const i = invites.find(x => x.id === id), v = Object.assign({}, VENDOR); delete v.ini; return encodeURIComponent(JSON.stringify({ invite: i, vendor: v })) };
+    const link = id => location.href.replace(/[^/]*$/, '').replace(/\?.*$/, '') + 'index.html?consultant_invite=' + id + (ACC ? '&account=' + ACC : '') + '&s=' + snapOf(id);
     function validate(f) {
       const e = {}, ed = f.id && invites.find(x => x.id === f.id);
       if (!ed || ed.st === 'invited') {
@@ -1370,10 +1422,10 @@
     function preview(id) {
       const i = invites.find(x => x.id === id); if (!i) return;
       save('cc_consultant_invite_' + id, { invite: i, vendor: VENDOR });
-      location.href = 'index.html?consultant_invite=' + id;
+      location.href = 'index.html?consultant_invite=' + id + (ACC ? '&account=' + ACC : '');
     }
     document.addEventListener('click', ev => {
-      const go = ev.target.closest('[data-go]'); if (go) { S.view = go.dataset.go; S.tsFrom = null; S.menu = null; S.pop = false; S.edit = null; S.enter = true; render(); return }
+      const go = ev.target.closest('[data-go]'); if (go) { S.view = go.dataset.go; S.tsFrom = null; if (S.view === 'hours') S.ts = null; S.menu = null; S.pop = false; S.edit = null; S.enter = true; render(); return }
       const el = ev.target.closest('[data-a]');
       if (!el) { if (S.menu || (S.pop && !ev.target.closest('.pop'))) { S.menu = null; S.pop = false; render() } return }
       const a = el.dataset.a, v = el.dataset.v;
@@ -1436,13 +1488,15 @@
       else if (a === 'pop') { ev.stopPropagation(); S.pop = !S.pop; render() }
       else if (a === 'notifall') { S.read = notifs().map(n => n.id); saveRead(); render() }
       else if (a === 'notif') { if (!S.read.includes(v)) S.read.push(v); saveRead(); S.pop = false; S.view = 'dashboard'; S.filter = el.dataset.f; S.enter = true; render() }
-      else if (a === 'pref') { S.prefs[v] = S.prefs[v] ? 0 : 1; try { localStorage.setItem('ccv_prefs', JSON.stringify(S.prefs)) } catch (e) { } toast(S.prefs[v] ? 'Turned on' : 'Turned off') }
+      else if (a === 'pref') { S.prefs[v] = S.prefs[v] ? 0 : 1; try { localStorage.setItem('ccv_prefs' + NS, JSON.stringify(S.prefs)) } catch (e) { } toast(S.prefs[v] ? 'Turned on' : 'Turned off') }
       else if (a === 'avpick') { const f = $('#avfile'); if (f) f.click() }
-      else if (a === 'avrm') { S.avatar = ''; try { localStorage.removeItem('ccv_av') } catch (e) { } render() }
+      else if (a === 'avrm') { S.avatar = ''; try { localStorage.removeItem('ccv_av' + NS) } catch (e) { } render() }
       else if (a === 'pwreset') toast('Password reset link sent to ' + VENDOR.email)
       else if (a === 'mper') { S.mper = v; render() }
       else if (a === 'pgtoggle') { S.pcol = S.pcol || {}; S.pcol[v] = !S.pcol[v]; render() }
-      else if (a === 'tsopen') { S.ts = { p: v, c: pinfo(v).cons[0], m: 0, w: null }; S.tsFrom = 'projects'; S.view = 'hours'; scrollTo(0, 0); render() }
+      else if (a === 'tsopen') { S.ts = { p: v, c: 'all', m: 0, w: null }; S.tsFrom = 'projects'; S.view = 'hours'; scrollTo(0, 0); render() }
+      else if (a === 'tspair') { const [tt, cc] = v.split('|'); S.ts.p = tt; S.ts.c = cc; S.ts.w = null; scrollTo(0, 0); render() }
+      else if (a === 'tsall') { S.ts = { p: 'all', c: 'all', m: S.ts.m, w: null }; render() }
       else if (a === 'tsback') { S.view = 'projects'; S.tsFrom = null; render() }
       else if (a === 'tsmonth') { S.ts.m += +v; S.ts.w = null; render() }
       else if (a === 'tsweek') { S.ts.w = v; render() }
@@ -1450,21 +1504,22 @@
       else if (a === 'invf') { PG('inv').f = v; S.inv.page = 0; render() }
       else if (a === 'pg') { const [k, d] = v.split(':'); S[k].page += +d; render() }
       else if (a === 'dl') toast('Downloading ' + v + '.pdf')
-      else if (a === 'collapse') { S.collapsed = !S.collapsed; try { localStorage.setItem('ccv_c', S.collapsed ? '1' : '0') } catch (e) { } render() }
+      else if (a === 'collapse') { S.collapsed = !S.collapsed; try { localStorage.setItem('ccv_c' + NS, S.collapsed ? '1' : '0') } catch (e) { } render() }
       else if (a === 'hideBanner') { S.hideBanner = true; render() }
       else if (a === 'theme') { S.theme = v; document.documentElement.dataset.theme = v; try { localStorage.setItem('cc_theme', v) } catch (e) { } render() }
       else if (a === 'signout') location.href = 'index.html';
     });
     document.addEventListener('change', ev => {
       const t = ev.target;
-      if (t.dataset.tsel && S.ts) { if (t.dataset.tsel === 'p') S.ts = { p: t.value, c: pinfo(t.value).cons[0], m: 0, w: null }; else { S.ts.c = t.value; S.ts.w = null } render(); return }
+      if (t.dataset.acc !== undefined) { location.href = location.pathname + (t.value ? '?account=' + t.value : ''); return }
+      if (t.dataset.tsel && S.ts) { if (t.dataset.tsel === 'p') { S.ts.p = t.value; S.ts.c = 'all'; S.ts.w = null } else { S.ts.c = t.value; S.ts.w = null } render(); return }
       if (t.dataset.per) { S[t.dataset.per].per = +t.value; S[t.dataset.per].page = 0; render(); return }
       if (t.dataset.role) { const m = TEAM.find(x => x.id === t.dataset.role); if (m && t.value !== 'custom') { m.perms = ROLES[t.value].p.slice(); persistT(); toast(m.name + ' is now ' + ROLES[t.value].n) } return }
       if (t.dataset.x) { S.tx[t.dataset.x] = t.value; if (t.dataset.x === 'to') render(); return }
       if (t.dataset.trole) { S.tf.roles[t.dataset.trole] = t.value; return }
       if (ev.target.id !== 'avfile') return; const f = ev.target.files[0]; if (!f) return;
       if (f.size > 2 * 1024 * 1024) { toast('Photo must be under 2 MB'); return }
-      const r = new FileReader(); r.onload = () => { S.avatar = r.result; try { localStorage.setItem('ccv_av', S.avatar) } catch (e) { } render() }; r.readAsDataURL(f);
+      const r = new FileReader(); r.onload = () => { S.avatar = r.result; try { localStorage.setItem('ccv_av' + NS, S.avatar) } catch (e) { } render() }; r.readAsDataURL(f);
     });
     document.addEventListener('input', ev => {
       const t = ev.target;
@@ -1474,7 +1529,7 @@
       if (t.dataset.k === 'phone' && S.modal === 'form') { t.value = fmtPhone(t.value) }
       if (t.dataset.k && S.modal === 'form') { S.form[t.dataset.k] = t.value; if (S.err[t.dataset.k]) { delete S.err[t.dataset.k]; t.closest('.fld').classList.remove('err'); const m = t.closest('.fld').querySelector('.em'); if (m) m.remove() } if (t.dataset.k === 'auth') render() }
     });
-    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && (S.modal || S.menu || S.pop || S.edit === 'bank')) { S.pop = false; S.modal = null; S.menu = null; if (S.edit === 'bank') S.edit = null; render() } if (ev.key === 'Enter' && S.modal === 'form' && ev.target.matches('input')) { ev.preventDefault(); submit() } });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('tr.hrw')) { ev.target.click(); return } if (ev.key === 'Escape' && (S.modal || S.menu || S.pop || S.edit === 'bank')) { S.pop = false; S.modal = null; S.menu = null; if (S.edit === 'bank') S.edit = null; render() } if (ev.key === 'Enter' && S.modal === 'form' && ev.target.matches('input')) { ev.preventDefault(); submit() } });
     addEventListener('scroll', () => { if (S.menu) { S.menu = null; render() } }, true); addEventListener('resize', () => { if (S.menu) { S.menu = null; render() } });
     S.enter = true; render();
   </script>
