@@ -460,6 +460,7 @@
     const clientsOf = cid => ENG.filter(e => e.c === cid);
     const consOf = kid => ENG.filter(e => e.k === kid);
     const vClients = vid => { const m = {}; ENG.forEach(e => { if (byId(e.c).vendor === vid) (m[e.k] = m[e.k] || []).push(e) }); return Object.keys(m).map(k => ({ k, es: m[k] })) };
+    const engTxt = es => [['engaged', 'engaged'], ['offered', 'offer out'], ['interviewing', 'interviewing'], ['shortlisted', 'shortlisted']].map(([k, l]) => { const n = es.filter(e => e.st === k).length; return n ? n + ' ' + l : '' }).filter(Boolean).join(' · ');
     const vName = c => c.vendor ? byId(c.vendor).company : null;
     const lk = (id, name, sub, right) => `<li class="lk" role="button" tabindex="0" data-a="open" data-v="${id}"><span class="av">${esc(ini(name))}</span><div><b>${esc(name)}</b><small>${esc(sub)}</small></div>${right || ''}</li>`;
 
@@ -500,12 +501,18 @@
     const SEED_INV = [
       { id: 'i1', type: 'Candidate', name: 'Noah Patel', email: 'noah.patel@gmail.com', co: '', st: 'invited', sent: day(-2) },
       { id: 'i2', type: 'Client', name: 'Claire Dubois', email: 'claire@northwindfoods.com', co: 'Northwind Foods', st: 'invited', sent: day(-5) },
+      { id: 'i7', type: 'Vendor', name: 'Laura Chen', email: 'laura.chen@skylinedigitalpartners.com', co: 'Skyline Digital Partners', st: 'invited', sent: day(-3) },
+      { id: 'i8', type: 'Vendor', name: 'Omar Siddiqui', email: 'omar@vertexconsulting.com', co: 'Vertex Consulting Group', st: 'invited', sent: day(-6) },
+      { id: 'i9', type: 'Vendor', name: 'Rita Gomez', email: 'rita.gomez@orbitstaffing.com', co: 'Orbit Staffing Solutions', st: 'invited', sent: day(-9) },
+      { id: 'i10', type: 'Vendor', name: 'Kevin Brooks', email: 'kevin@summititgroup.com', co: 'Summit IT Group', st: 'revoked', sent: day(-15) },
       { id: 'i5', type: 'Vendor', name: 'Hassan Ali', email: 'hassan@corecloudgroup.com', co: 'CoreCloud Group', st: 'invited', sent: day(-1) },
       { id: 'i3', type: 'Candidate', name: 'Marcus Webb', email: 'marcus.webb@gmail.com', co: '', st: 'signed', sent: day(-36) },
       { id: 'i4', type: 'Client', name: 'Rachel Kim', email: 'rachel.kim@brightpath.com', co: 'BrightPath Health', st: 'signed', sent: day(-32) },
       { id: 'i6', type: 'Vendor', name: 'Priya Nair', email: 'priya@northstartp.com', co: 'Northstar Technology Partners', st: 'signed', sent: day(-28) }
     ];
-    let invites = load(KEY, null) || SEED_INV; save(KEY, invites);
+    let invites = load(KEY, null) || SEED_INV;
+    SEED_INV.filter(x => ['i7', 'i8', 'i9', 'i10'].includes(x.id) && !invites.some(y => y.id === x.id)).forEach(x => invites.push(x)); /* top up browsers that saved an older seed */
+    save(KEY, invites);
     const STATUS = { engaged: 'Engaged', interviewing: 'Interviewing', shortlisted: 'Shortlisted', offered: 'Offer out', active: 'Active', onboarding: 'Onboarding', invited: 'Invited', signed: 'Signed up', revoked: 'Revoked', suspended: 'Suspended' };
     const lastS = p => p.searches.length ? p.searches.slice().sort((a, b) => b.d.localeCompare(a.d))[0] : null;
     const ini = n => n.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
@@ -518,7 +525,7 @@
     const S = { view: 'overview', q: '', f: 'all', vv: 'nested', cv: 'nested', kv: 'nested', nopen: { v3: true, indep: true, k1: true }, drawer: null, offer: null, om: null, modal: null, form: null, msg: null, err: {}, toast: '', enter: true, collapsed: (() => { try { return localStorage.getItem('cca_c') === '1' } catch (e) { return false } })(), theme: document.documentElement.dataset.theme || 'light' };
     try { const t = localStorage.getItem('cc_theme'); if (t === 'dark' || t === 'light') { S.theme = t; document.documentElement.dataset.theme = t } } catch (e) { }
     const NAV = [['overview', 'Overview', IC.grid], ['candidates', 'Candidates', IC.users], ['clients', 'Clients', IC.building], ['vendors', 'Vendors', IC.brief], ['offers', 'Offers', IC.offer], ['invites', 'Invitations', IC.mail]];
-    const link = i => location.href.replace(/[^/]*$/, '') + 'index.html' + (i.type === 'Vendor' ? '?vendor_invite=1' : i.type === 'Client' ? '?client_invite=' + i.id : '?candidate_invite=' + i.id);
+    const link = i => { const qs = '&n=' + encodeURIComponent(i.name) + '&e=' + encodeURIComponent(i.email) + (i.co ? '&c=' + encodeURIComponent(i.co) : ''); return location.href.replace(/[^/]*$/, '') + 'index.html' + (i.type === 'Vendor' ? '?vendor_invite=' : i.type === 'Client' ? '?client_invite=' : '?candidate_invite=') + i.id + qs };
 
     /* ---------- shared bits ---------- */
     const pill = s => `<span class="pill ${s === 'signed' ? 'signed' : s}">${STATUS[s]}</span>`;
@@ -563,9 +570,9 @@
     const srch = p => `<span class="num ${p.searches.length ? '' : 'zero'}">${p.searches.length}</span>`;
     const lastC = p => { const l = lastS(p); return l ? `${esc(l.q)}<span class="sub">${ago(l.d)}</span>` : '<span class="zero">—</span>' };
     const COLS = {
-      candidate: [['Candidate', p => person(p)], ['Role', p => `${esc(p.role)}<span class="sub">${esc(p.loc)}</span>`], ['Vendor', p => vName(p) ? `${esc(vName(p))}<span class="sub">Represented</span>` : '<span class="tag ind">Independent</span>'], ['Clients', p => { const n = clientsOf(p.id).length; return `<span class="num ${n ? '' : 'zero'}">${n}</span>` }], ['Status', stCell], ['Searches', srch], ['Last search', lastC]],
-      client: [['Contact', p => person(p)], ['Company', p => `${esc(p.company)}<span class="sub">${esc(p.role)}</span>`], ['Consultants', p => { const e = consOf(p.id); return `<span class="num ${e.length ? '' : 'zero'}">${e.length}</span>${e.length ? `<span class="sub">${p.hires} engaged</span>` : ''}` }], ['Status', stCell], ['Searches', srch], ['Last search', lastC]],
-      vendor: [['Contact', p => person(p)], ['Company', p => `${esc(p.company)}<span class="sub">${esc(p.role)}</span>`], ['Status', stCell], ['Consultants', p => `<span class="num">${p.cons.length}</span><span class="sub">${p.cons.filter(c => c[1] === 'active').length} active</span>`], ['Clients', p => { const n = vClients(p.id).length; return `<span class="num ${n ? '' : 'zero'}">${n}</span>` }], ['Bench', p => `<span class="num">${p.bench}</span>`], ['Technologies', p => tags(p.tech.slice(0, 2).concat(p.tech.length > 2 ? ['+' + (p.tech.length - 2)] : []))]]
+      candidate: [['Candidate', p => person(p)], ['Role', p => `${esc(p.role)}<span class="sub">${esc(p.loc)}</span>`], ['Vendor', p => vName(p) ? `${esc(vName(p))}<span class="sub">Represented</span>` : '<span class="tag ind">Independent</span>'], ['Clients', p => { const e = clientsOf(p.id), n = e.length; return `<span class="num ${n ? '' : 'zero'}">${n}</span>${n ? `<span class="sub">${engTxt(e)}</span>` : ''}` }], ['Status', stCell], ['Searches', srch], ['Last search', lastC]],
+      client: [['Contact', p => person(p)], ['Company', p => `${esc(p.company)}<span class="sub">${esc(p.role)}</span>`], ['Consultants', p => { const e = consOf(p.id); return `<span class="num ${e.length ? '' : 'zero'}">${e.length}</span>${e.length ? `<span class="sub">${engTxt(e)}</span>` : ''}` }], ['Status', stCell], ['Searches', srch], ['Last search', lastC]],
+      vendor: [['Contact', p => person(p)], ['Company', p => `${esc(p.company)}<span class="sub">${esc(p.role)}</span>`], ['Status', stCell], ['Consultants', p => `<span class="num">${p.cons.length}</span><span class="sub">${p.cons.filter(c => c[1] === 'active').length} active</span>`], ['Clients', p => { const c = vClients(p.id), n = c.length; return `<span class="num ${n ? '' : 'zero'}">${n}</span>${n ? `<span class="sub">${engTxt(c.flatMap(x => x.es))}</span>` : ''}` }], ['Bench', p => `<span class="num">${p.bench}</span>`], ['Technologies', p => tags(p.tech.slice(0, 2).concat(p.tech.length > 2 ? ['+' + (p.tech.length - 2)] : []))]]
     };
     const CH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
     function nested(rows, kind) {
@@ -573,17 +580,17 @@
       const crow = c => { const ce = clientsOf(c.id); return `<div class="nc" role="button" tabindex="0" data-a="open" data-v="${c.id}"><span class="av">${esc(ini(c.name))}</span><div class="nt"><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(c.rate)}</small></div>${pill(c.st)}<div class="ncl">${ce.length ? ce.map(e => `<span class="ch ${e.st}" title="${esc(byId(e.k).company)} · ${STATUS[e.st]}"><i></i>${esc(byId(e.k).company)}</span>`).join('') : '<span class="zero">No clients yet</span>'}</div></div>` };
       const grp = (id, av, title, sub, stats, kids, st) => { const o = q || S.nopen[id]; return `<div class="ng ${o ? 'open' : ''}"><button class="nh" data-a="ntog" data-v="${id}" aria-expanded="${!!o}"><span class="nch">${CH}</span><span class="av">${esc(av)}</span><span class="nt"><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="ns">${stats}</span>${st || ''}</button>${o ? `<div class="nb">${kids}</div>` : ''}</div>` };
       if (kind === 'candidate') {
-        const vg = VENDORS.filter(v => rows.some(c => c.vendor === v.id)).map(v => ({ v, L: rows.filter(c => c.vendor === v.id) })).sort((a, b) => b.L.length - a.L.length), ind = rows.filter(c => !c.vendor);
+        const vg = VENDORS.filter(v => rows.some(c => c.vendor === v.id)).map(v => ({ v, L: rows.filter(c => c.vendor === v.id) })).sort((a, b) => b.v.joined.localeCompare(a.v.joined)), ind = rows.filter(c => !c.vendor);
         const cc = L => new Set(L.flatMap(c => clientsOf(c.id).map(e => e.k))).size;
         return `<div class="nst">${vg.map(({ v, L }) => grp(v.id, ini(v.company), v.company, v.name + ' · ' + v.role, `<b>${L.length}</b> consultant${L.length === 1 ? '' : 's'}<i>·</i><b>${cc(L)}</b> client${cc(L) === 1 ? '' : 's'}`, L.map(crow).join(''), '<span class="tag">Vendor</span>')).join('')}${ind.length ? grp('indep', 'IN', 'Independent', 'Signed up directly, no vendor', `<b>${ind.length}</b> consultant${ind.length === 1 ? '' : 's'}<i>·</i><b>${cc(ind)}</b> client${cc(ind) === 1 ? '' : 's'}`, ind.map(crow).join(''), '<span class="tag ind">Independent</span>') : ''}${vg.length || ind.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div>`;
       }
       if (kind === 'client') {
         const erow = e => { const c = byId(e.c), v = vName(c); return `<div class="nc" role="button" tabindex="0" data-a="open" data-v="${c.id}"><span class="av">${esc(ini(c.name))}</span><div class="nt"><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(c.rate)}</small></div>${pill(e.st)}<div class="ncl"><span class="ch ${v ? 'vend' : 'indp'}"><i></i>${v ? 'via ' + esc(v) : 'Independent'}</span></div></div>` };
-        const ks = rows.slice().sort((a, b) => consOf(b.id).length - consOf(a.id).length);
-        return `<div class="nst">${ks.map(k => { const E = consOf(k.id), g = E.filter(e => e.st === 'engaged').length; return grp(k.id, ini(k.company), k.company, k.name + ' · ' + k.role, `<b>${E.length}</b> consultant${E.length === 1 ? '' : 's'}<i>·</i><b>${g}</b> engaged`, E.length ? E.map(erow).join('') : '<div class="hint" style="padding:12px 4px">No consultants linked yet.</div>', pill(k.st)) }).join('')}${ks.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div>`;
+        const ks = rows.slice();
+        return `<div class="nst">${ks.map(k => { const E = consOf(k.id), g = E.filter(e => e.st === 'engaged').length, of = E.filter(e => e.st === 'offered').length; return grp(k.id, ini(k.company), k.company, k.name + ' · ' + k.role, `<b>${E.length}</b> consultant${E.length === 1 ? '' : 's'}<i>·</i><b>${g}</b> engaged${of ? `<i>·</i><b>${of}</b> offer out` : ''}`, E.length ? E.map(erow).join('') : '<div class="hint" style="padding:12px 4px">No consultants linked yet.</div>', pill(k.st)) }).join('')}${ks.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div>`;
       }
-      const vs = rows.slice().sort((a, b) => b.cons.length - a.cons.length);
-      return `<div class="nst">${vs.map(v => { const vc = vClients(v.id).length; return grp(v.id, ini(v.company), v.company, v.name + ' · ' + v.role, `<b>${v.cons.length}</b> consultant${v.cons.length === 1 ? '' : 's'}<i>·</i><b>${vc}</b> client${vc === 1 ? '' : 's'}`, v.cons.length ? v.cons.map(c => c[2] ? crow(byId(c[2])) : `<div class="nc pend"><span class="av">${esc(ini(c[0]))}</span><div class="nt"><b>${esc(c[0])}</b><small>Invited, not signed up yet</small></div>${pill('invited')}</div>`).join('') : '<div class="hint" style="padding:12px 4px">No consultants invited yet.</div>', pill(v.st)) }).join('')}
+      const vs = rows.slice();
+      return `<div class="nst">${vs.map(v => { const vc = vClients(v.id).length; return grp(v.id, ini(v.company), v.company, v.name + ' · ' + v.role, `<b>${v.cons.length}</b> consultant${v.cons.length === 1 ? '' : 's'}<i>·</i><b>${v.cons.filter(c => c[1] === 'active').length}</b> active<i>·</i><b>${vc}</b> client${vc === 1 ? '' : 's'}`, v.cons.length ? v.cons.map(c => c[2] ? crow(byId(c[2])) : `<div class="nc pend"><span class="av">${esc(ini(c[0]))}</span><div class="nt"><b>${esc(c[0])}</b><small>Invited, not signed up yet</small></div>${pill('invited')}</div>`).join('') : '<div class="hint" style="padding:12px 4px">No consultants invited yet.</div>', pill(v.st)) }).join('')}
 ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter or search.</div>'}</div>`;
     }
     function people(view) {

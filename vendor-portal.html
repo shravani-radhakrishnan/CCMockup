@@ -885,13 +885,21 @@
     const params = new URLSearchParams(location.search);
     const FRESH = params.has('new');
 
-    const VENDOR = Object.assign({
+    /* Whose portal is this? Whoever signed up in onboarding (saved in cc_vendor_profile).
+       The Northstar / Priya Nair details are only a built-in demo, used when nobody has signed up. */
+    const SAVED = load(KEYS.vendor, {});
+    const SIGNED_UP = !!(SAVED.legal || SAVED.admin);
+    const DEMO = !SIGNED_UP && !FRESH;                 /* demo seed data (roster, team, projects, money) */
+    const DEMO_V = {
       legal: 'Northstar Technology Partners LLC', addr: '1200 Congress Ave, Suite 400, Austin, TX 78701',
       admin: 'Priya Nair', title: 'Delivery Director', email: 'priya@northstartp.com', phone: '+1 512 555 0142',
       team: '42', bench: '6', software: ['Salesforce', 'AWS', 'SAP'],
       bankname: 'Chase', acctname: 'Northstar Technology Partners LLC', accttype: 'Checking', routing4: '0021', bank: '6789'
-    }, load(KEYS.vendor, {}));
-    if (FRESH && !load(KEYS.vendor, {}).bank) { VENDOR.bankname = VENDOR.acctname = VENDOR.accttype = VENDOR.routing4 = VENDOR.bank = '' }
+    };
+    const BLANK_V = { legal: '', addr: '', admin: '', title: '', email: '', phone: '', team: '', bench: '', software: [], bankname: '', acctname: '', accttype: '', routing4: '', bank: '' };
+    const VENDOR = Object.assign({}, SIGNED_UP ? BLANK_V : DEMO_V, SAVED);
+    if (SIGNED_UP) { VENDOR.admin = VENDOR.admin || 'Vendor admin'; VENDOR.legal = VENDOR.legal || 'Your company' }
+    if (FRESH && !SAVED.bank) { VENDOR.bankname = VENDOR.acctname = VENDOR.accttype = VENDOR.routing4 = VENDOR.bank = '' }
     VENDOR.ini = VENDOR.admin.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
 
     const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10) };
@@ -903,8 +911,8 @@
       { id: 'inv_seed3', name: 'Dev Patel', email: 'dev.patel@northstartp.com', phone: '', type: 'FTE', auth: 'Green Card Holder', authtype: '', rmin: 90, rmax: 110, vis: 'view', st: 'invited', sent: day(-2) }
     ];
     let invites = load(KEYS.invites, null);
-    if (!invites) invites = FRESH ? [] : SEED;
-    if (!FRESH) ['inv_seed4', 'inv_seed5'].forEach(id => { const x = SEED.find(y => y.id === id); if (x && !invites.some(y => y.id === id)) invites.push(x) });
+    if (!invites) invites = DEMO ? SEED : [];
+    if (DEMO) ['inv_seed4', 'inv_seed5'].forEach(id => { const x = SEED.find(y => y.id === id); if (x && !invites.some(y => y.id === id)) invites.push(x) });
     const persist = () => save(KEYS.invites, invites);
     persist();
 
@@ -928,7 +936,7 @@
     }
     const ini = n => n.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
 
-    const S = { view: 'dashboard', theme: document.documentElement.dataset.theme || 'light', filter: 'all', q: '', modal: null, menu: null, form: {}, err: {}, mpos: { r: 0, y: 0 }, toast: '', hideBanner: !FRESH, collapsed: false, avatar: '', pop: false, read: [], prefs: { accepted: 1, completed: 1, reminder: 1, digest: 0, tfa: 0 } };
+    const S = { view: 'dashboard', theme: document.documentElement.dataset.theme || 'light', filter: 'all', q: '', modal: null, menu: null, form: {}, err: {}, mpos: { r: 0, y: 0 }, toast: '', hideBanner: DEMO || (SIGNED_UP && invites.length > 0), collapsed: false, avatar: '', pop: false, read: [], prefs: { accepted: 1, completed: 1, reminder: 1, digest: 0, tfa: 0 } };
     try { S.collapsed = localStorage.getItem('ccv_c') === '1'; S.avatar = localStorage.getItem('ccv_av') || ''; S.read = JSON.parse(localStorage.getItem('ccv_read') || '[]'); S.prefs = Object.assign(S.prefs, JSON.parse(localStorage.getItem('ccv_prefs') || '{}')) } catch (e) { }
     const NAV = [['company', 'Company', IC.building], ['dashboard', 'Dashboard', IC.users], ['projects', 'Projects', IC.brief], ['hours', 'Hours', IC.clock], ['invoices', 'Invoices', IC.doc], ['payments', 'Payments', IC.dollar], ['team', 'Team', IC.shield]];
     S.as = null; S.tf = { text: '', role: 'recruiter', roles: {}, err: '' };
@@ -950,14 +958,14 @@
       recruiter: { n: 'Recruiter', d: 'Invites and manages consultants. Can see projects, hours and the company profile.', p: ['cons_view', 'cons_edit', 'proj_view', 'co_view'] },
       viewer: { n: 'Viewer', d: 'Read-only access to consultants, projects, hours and the company profile. No money.', p: ['cons_view', 'proj_view', 'co_view'] }
     };
-    const TKEY = 'cc_vendor_team_v2';
+    const TKEY = 'cc_vendor_team_v2' + (SIGNED_UP ? ':' + String(VENDOR.email || VENDOR.admin).toLowerCase() : '');
     const SEEDT = [
       { id: 'tm_1', name: 'Elena Rossi', email: 'elena.rossi@northstartp.com', perms: ROLES.recruiter.p.slice(), st: 'active', sent: day(-40), last: day(0) },
       { id: 'tm_2', name: 'Marcus Hill', email: 'marcus.hill@northstartp.com', perms: ROLES.recruiter.p.slice(), st: 'active', sent: day(-18), last: day(-1) },
       { id: 'tm_3', name: 'Tanya Brooks', email: 'tanya.brooks@northstartp.com', perms: ROLES.viewer.p.slice(), st: 'active', sent: day(-12), last: day(-6) },
       { id: 'tm_4', name: 'Sam Ortiz', email: 'sam.ortiz@northstartp.com', perms: ROLES.recruiter.p.slice(), st: 'invited', sent: day(-1) }
     ];
-    let TEAM = load(TKEY, null); if (!TEAM) TEAM = FRESH ? [] : SEEDT;
+    let TEAM = load(TKEY, null); if (!TEAM) TEAM = DEMO ? SEEDT : [];
     const persistT = () => save(TKEY, TEAM); persistT();
     const OWNER = () => ({ id: 'owner', name: VENDOR.admin, email: VENDOR.email, perms: ALLP.slice(), st: 'owner' });
     const members = () => [OWNER()].concat(TEAM.filter(m => m.st !== 'revoked'));
@@ -1175,14 +1183,14 @@
     const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x };
 
     /* the vendor's placed consultants, and what Cloud Club pays the vendor for each (never the client bill rate) */
-    const VCONS = { 'v-1': { n: 'Ramesh Kumar', pay: 92 }, 'v-2': { n: 'Daniel Okafor', pay: 108 }, 'v-3': { n: 'Lena Fischer', pay: 100 } };
+    const VCONS = !DEMO ? {} : { 'v-1': { n: 'Ramesh Kumar', pay: 92 }, 'v-2': { n: 'Daniel Okafor', pay: 108 }, 'v-3': { n: 'Lena Fischer', pay: 100 } };
     const vcn = id => (VCONS[id] || {}).n || id;
-    const VPROJ = [
+    const VPROJ = !DEMO ? [] : [
       { co: 'Meridian Bank', ind: 'Financial Services', items: [['SAP S/4HANA Finance Rollout', 'CC-201', 58, 612, 1040]] },
       { co: 'BrightPath Health', ind: 'Healthcare', items: [['Salesforce Health Cloud Build', 'CC-188', 72, 540, 760], ['Patient Portal Integration', 'CC-195', 30, 96, 320, 'am', 'At risk']] },
       { co: 'Solara Energy', ind: 'Energy & Utilities', items: [['Workday HCM Rollout', 'CC-176', 100, 480, 480, '', 'Completed']] }
     ];
-    const VPINFO = {
+    const VPINFO = !DEMO ? {} : {
       'SAP S/4HANA Finance Rollout': { co: 'Meridian Bank', cons: ['v-2'], start: day(-84), end: day(120), hpw: 40 },
       'Salesforce Health Cloud Build': { co: 'BrightPath Health', cons: ['v-1'], start: day(-70), end: day(60), hpw: 40 },
       'Patient Portal Integration': { co: 'BrightPath Health', cons: ['v-3'], start: day(-35), end: day(90), hpw: 24 },
@@ -1214,6 +1222,8 @@
       const inPer = p => { const f = pinfo(p[0]); return !!f.start && f.start <= r1 && f.end >= r0 };
       const perP = all.filter(inPer), active = perP.filter(p => p[6] !== 'Completed').length, coN = VPROJ.filter(g => g.items.some(inPer)).length;
       let hrs = 0; perP.forEach(p => { const f = pinfo(p[0]); f.cons.forEach(cid => { for (let d = new Date(rg[0]); d <= rg[1]; d.setDate(d.getDate() + 1)) hrs += tsHours(f, cid, d) }) });
+      if (!all.length) return `<div class="ph"><div><h1>Projects</h1><p>Projects your consultants are working on, grouped by client.</p></div></div>
+ <div class="card"><div class="empty"><b>No projects yet</b>Projects appear here once one of your consultants is placed with a client.</div></div>`;
       return `<div class="ph"><div><h1>Projects</h1><p>Projects your consultants are working on, grouped by client.</p></div></div>
  ${mperRow()}<div class="stats">${[['Clients', coN], ['Projects', perP.length], ['In delivery', active], ['Hours delivered', hrs.toLocaleString('en-US')]].map(x => `<div class="stat"><small>${x[0]} per ${mperTag()}</small><b>${x[1]}</b></div>`).join('')}</div>
  <div class="pgroups">${VPROJ.filter(g => g.items.length).map(g => {
@@ -1236,6 +1246,8 @@
     /* ---------- Hours (read-only: the client approves, the vendor follows along) ---------- */
     function vHours() {
       const projs = VPROJ.flatMap(g => g.items).map(p => p[0]);
+      if (!projs.length) return `<div class="ph"><div><h1>Hours</h1><p>Hours submitted by your consultants.</p></div></div>
+ <div class="card"><div class="empty"><b>No hours yet</b>Hours your consultants submit appear here once they start working on a project.</div></div>`;
       const t = S.ts = S.ts || { p: projs[0], c: pinfo(projs[0]).cons[0], m: 0, w: null };
       const info = pinfo(t.p), cid = t.c || info.cons[0] || '';
       const weeks = tsWeeks(t.m), mdate = new Date(today0().getFullYear(), today0().getMonth() + t.m, 1);
