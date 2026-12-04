@@ -326,6 +326,32 @@
     .fn.scroll { max-height: 290px; overflow-y: auto; padding-right: 10px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent } .fn.scroll:focus-visible { outline: 2px solid var(--slate); outline-offset: 4px; border-radius: 6px }
     .fn .pn .tr2 i { background: var(--amber) } .fn .pn span { color: var(--amber); font-weight: 600 }
     @media (max-width: 960px) { .chart { gap: 8px } .fn .r { grid-template-columns: 100px 1fr 32px } }
+
+    /* ---- offers ---- */
+    .pill.offered { background: var(--slate-tint-2); color: var(--slate-d) } :root[data-theme=dark] .pill.offered { color: var(--slate) } .ch.offered i { background: var(--slate) }
+    .pill.o-am { background: var(--amber-tint); color: var(--amber) } .pill.o-sl { background: var(--slate-tint-2); color: var(--slate-d) } :root[data-theme=dark] .pill.o-sl { color: var(--slate) } .pill.o-ok { background: var(--ok-tint); color: var(--ok) } .pill.o-dg { background: var(--danger-tint); color: var(--danger) }
+    .stat.clk { cursor: pointer; transition: border-color .15s, background .15s } .stat.clk:hover, .stat.clk.on { border-color: var(--slate) } .stat.clk.on { background: var(--slate-tint) } .stat.clk:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px } .stat.clk span { display: block; margin-top: 2px }
+    .opg { display: flex; gap: 3px; margin-top: 7px } .opg i { width: 14px; height: 4px; border-radius: 2px; background: var(--track) } .opg i.ok { background: var(--ok) } .opg i.cur { background: var(--amber) } .opg i.bad { background: var(--danger) }
+    .otb td { vertical-align: middle } .otb td:nth-child(n+2) { white-space: nowrap } .otb td:first-child { min-width: 170px; max-width: 220px } .otb td:nth-child(2) .cn small { display: block; max-width: 130px; overflow: hidden; text-overflow: ellipsis } .otb th, .otb td { padding-left: 9px; padding-right: 9px } .otb th:first-child, .otb td:first-child { padding-left: 16px } .otb th:last-child, .otb td:last-child { padding-right: 16px } .otb .av { display: none } .otb td:first-child { min-width: 190px } .otb .btn { white-space: nowrap }
+    td .sub.ok { color: var(--ok); font-weight: 600 }
+    .drawer.wide { max-width: 680px }
+    .ost { display: grid; grid-template-columns: repeat(6, 1fr); margin: 4px 0 6px }
+    .os { position: relative; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--faint); line-height: 1.25; padding: 0 2px }
+    .os i { position: relative; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; margin: 0 auto 7px; border-radius: 50%; background: var(--track); color: var(--muted); font-style: normal; font-size: 12px; font-weight: 700 }
+    .os::before { content: ''; position: absolute; top: 12px; right: 50%; width: 100%; height: 2px; background: var(--track) } .os:first-child::before { display: none }
+    .os.ok::before, .os.on::before, .os.bad::before { background: var(--ok) }
+    .os.ok i { background: var(--ok); color: #fff } .os.on i { background: var(--surface); border: 2px solid var(--amber); color: var(--amber) } .os.bad i { background: var(--surface); border: 2px solid var(--danger); color: var(--danger) }
+    .os.ok, .os.on, .os.bad { color: var(--ink) }
+    .obn { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--slate-tint); margin-top: 16px } .obn .tx { flex: 1; min-width: 200px } .obn b { display: block } .obn small { display: block; color: var(--muted); margin-top: 1px } .obn.act { background: var(--amber-tint) } .obn.ok { background: var(--ok-tint) }
+    .oact { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
+    .fin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px } .fin > div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px } .fin small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 600 } .fin b { display: block; font: 800 20px Manrope, sans-serif; margin: 2px 0 } .fin.tot b { font-size: 16px } .fin .mg { background: var(--ok-tint); border-color: transparent } .fin .mg b, .fin .mg small:last-child { color: var(--ok) }
+    .sig { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px } .sig > i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; font-style: normal; font-weight: 700; font-size: 13px; background: var(--track); color: var(--muted) } .sig .tx { flex: 1; min-width: 0 } .sig b { display: block; font-size: 13.5px } .sig small { color: var(--muted); font-size: 12px } .sig .st { font-size: 12.5px; font-weight: 600; text-align: right; color: var(--muted) }
+    .sig.done > i { background: var(--ok-tint); color: var(--ok) } .sig.done .st { color: var(--ok) } .sig.pend > i { background: var(--amber-tint); color: var(--amber) } .sig.pend .st { color: var(--amber) } .sig.bad > i { background: var(--danger-tint); color: var(--danger) } .sig.bad .st { color: var(--danger) } .sig .late { color: var(--danger) }
+    .tl2 { list-style: none; margin: 0; padding: 0 } .tl2 li { position: relative; padding: 0 0 14px 20px; font-size: 13px } .tl2 li::before { content: ''; position: absolute; left: 2px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--slate) } .tl2 li::after { content: ''; position: absolute; left: 5.5px; top: 16px; bottom: -3px; width: 1px; background: var(--line-2) } .tl2 li:last-child::after { display: none } .tl2 small { display: block; color: var(--muted); font-size: 12px }
+    .mgn { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; background: var(--ok-tint); color: var(--ok); font-weight: 600; font-size: 13px; margin-bottom: 14px } .mgn.bad { background: var(--danger-tint); color: var(--danger) }
+    .ask { padding: 10px 12px; border-radius: 12px; background: var(--amber-tint); margin-bottom: 14px; font-size: 13px }
+    .chk { display: flex; gap: 9px; align-items: center; font-size: 13px; font-weight: 500; cursor: pointer } .chk input { width: 16px; height: 16px; accent-color: var(--slate-d) }
+    @media (max-width: 560px) { .ost { grid-template-columns: repeat(3, 1fr); row-gap: 14px } .os:nth-child(4)::before { display: none } .fin { grid-template-columns: 1fr } }
   </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
@@ -343,6 +369,7 @@
       users: I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14a6.5 6.5 0 013.5 6"/>'),
       building: I('<path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 9h2M14 9h2M8 13h2M14 13h2"/>'),
       brief: I('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/>'),
+      offer: I('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'),
       mail: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
       gear: I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>'),
       chat: I('<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>', 16), phone: I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>', 16), ext: I('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>', 16), mail16: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', 16),
@@ -435,6 +462,41 @@
     const vClients = vid => { const m = {}; ENG.forEach(e => { if (byId(e.c).vendor === vid) (m[e.k] = m[e.k] || []).push(e) }); return Object.keys(m).map(k => ({ k, es: m[k] })) };
     const vName = c => c.vendor ? byId(c.vendor).company : null;
     const lk = (id, name, sub, right) => `<li class="lk" role="button" tabindex="0" data-a="open" data-v="${id}"><span class="av">${esc(ini(name))}</span><div><b>${esc(name)}</b><small>${esc(sub)}</small></div>${right || ''}</li>`;
+
+    /* ---------- offers: data & helpers ---------- */
+    const OFK = 'cca_offers_v1';
+    const MS = ['cre', 'ext', 'acc', 'cs', 'cd', 'ps', 'pd'];
+    const REACH = { review: 1, extended: 2, changes: 2, accepted: 3, csign: 4, prep: 5, psign: 6, signed: 7 };
+    const AT = { review: 0, extended: 1, changes: 1, accepted: 2, csign: 3, prep: 4, psign: 4, signed: 6 };
+    const OST = { review: ['Awaiting Cloud Club review', 'am'], extended: ['Offer extended', 'sl'], changes: ['Changes requested', 'am'], accepted: ['Offer accepted', 'sl'], csign: ['Awaiting client signature', 'am'], prep: ['Preparing agreement', 'sl'], psign: ['Awaiting consultant signature', 'am'], signed: ['Signed · confirmed', 'ok'], declined: ['Declined', 'dg'], withdrawn: ['Withdrawn', 'dg'] };
+    const OSTAGES = ['review', 'extended', 'changes', 'accepted', 'csign', 'prep', 'psign', 'signed', 'declined', 'withdrawn'];
+    const mkOf = (id, k, c, role, stage, last, x) => {
+      const r = REACH[stage] || x.reach || 2, ev = {};
+      MS.slice(0, r).forEach((m, i) => ev[m] = day(-(last + 2 * (r - 1 - i))));
+      if (stage === 'declined' || stage === 'withdrawn') ev.term = day(-last);
+      return Object.assign({ id, k, c, role, stage, ev, since: day(-last), hpw: 40, mode: 'Remote', terms: 'Net 30', po: '', log: [], rem: null, start: day(x.s), end: day(x.s + x.len) }, x);
+    };
+    const SEED_OF = [
+      mkOf('OF-1051', 'k5', 'c7', 'MuleSoft API Developer', 'review', 1, { bill: 95, pay: 78, hpw: 40, mode: 'Remote', s: 14, len: 182, terms: 'Net 30', po: 'PO-55012' }),
+      mkOf('OF-1050', 'k3', 'c2', 'Senior Data Engineer, Forecasting', 'extended', 4, { bill: 118, pay: 98, hpw: 30, mode: 'Remote', s: 10, len: 91, terms: 'Net 45' }),
+      mkOf('OF-1049', 'k1', 'c5', 'Workday Integration Lead', 'changes', 2, { bill: 125, pay: 104, hpw: 40, mode: 'Hybrid · Austin, TX', s: 12, len: 182, terms: 'Net 30', ask: 'Could the start date move back a week? Is the role fully remote?' }),
+      mkOf('OF-1048', 'k4', 'c1', 'Salesforce Platform Architect', 'accepted', 1, { bill: 120, pay: 98, hpw: 32, mode: 'Remote', s: 21, len: 120, terms: 'Net 30' }),
+      mkOf('OF-1047', 'k5', 'c5', 'Workday HCM Consultant', 'csign', 4, { bill: 115, pay: 95, hpw: 40, mode: 'Remote', s: 7, len: 91, terms: 'Net 30' }),
+      mkOf('OF-1046', 'k2', 'c2', 'Azure Data Platform Engineer', 'prep', 2, { bill: 122, pay: 100, hpw: 40, mode: 'Remote', s: 9, len: 182, terms: 'Net 45', po: 'PO-88231' }),
+      mkOf('OF-1045', 'k2', 'c3', 'SAP S/4HANA Finance Consultant', 'psign', 5, { bill: 130, pay: 108, hpw: 40, mode: 'Hybrid · Chicago, IL', s: 5, len: 273, terms: 'Net 45' }),
+      mkOf('OF-1044', 'k1', 'c2', 'Snowflake Data Engineer', 'signed', 3, { bill: 112, pay: 92, hpw: 40, mode: 'Remote', s: -20, len: 182, terms: 'Net 30', po: 'PO-44718' }),
+      mkOf('OF-1043', 'k1', 'c1', 'Salesforce CPQ Architect', 'signed', 9, { bill: 140, pay: 118, hpw: 40, mode: 'Hybrid · Austin, TX', s: -35, len: 182, terms: 'Net 30', po: 'PO-44702' }),
+      mkOf('OF-1042', 'k7', 'c7', 'Integration Developer', 'declined', 12, { bill: 90, pay: 74, hpw: 30, mode: 'Onsite · Austin, TX', s: -3, len: 120, terms: 'Net 30', reason: 'Rate is below my minimum' }),
+      mkOf('OF-1041', 'k3', 'c3', 'SAP Data Migration Lead', 'withdrawn', 15, { bill: 128, pay: 106, hpw: 40, mode: 'Remote', s: -6, len: 150, terms: 'Net 45', reason: 'Client put the project on hold' })
+    ];
+    let OFFERS = load(OFK, null); if (!Array.isArray(OFFERS) || !OFFERS.length || !OFFERS[0].ev) OFFERS = SEED_OF; save(OFK, OFFERS);
+    const syncEng = o => {
+      let e = ENG.find(x => x.k === o.k && x.c === o.c);
+      if (o.stage === 'declined' || o.stage === 'withdrawn') { if (e && e.st === 'offered') e.st = 'shortlisted' }
+      else { const st = o.stage === 'signed' ? 'engaged' : 'offered'; if (!e) ENG.push(e = { k: o.k, c: o.c, st }); else e.st = st }
+      CLIENTS.forEach(k => { k.hires = ENG.filter(x => x.k === k.id && x.st === 'engaged').length });
+    };
+    OFFERS.forEach(syncEng);
     const SEED_INV = [
       { id: 'i1', type: 'Candidate', name: 'Noah Patel', email: 'noah.patel@gmail.com', co: '', st: 'invited', sent: day(-2) },
       { id: 'i2', type: 'Client', name: 'Claire Dubois', email: 'claire@northwindfoods.com', co: 'Northwind Foods', st: 'invited', sent: day(-5) },
@@ -444,7 +506,7 @@
       { id: 'i6', type: 'Vendor', name: 'Priya Nair', email: 'priya@northstartp.com', co: 'Northstar Technology Partners', st: 'signed', sent: day(-28) }
     ];
     let invites = load(KEY, null) || SEED_INV; save(KEY, invites);
-    const STATUS = { engaged: 'Engaged', interviewing: 'Interviewing', shortlisted: 'Shortlisted', active: 'Active', onboarding: 'Onboarding', invited: 'Invited', signed: 'Signed up', revoked: 'Revoked', suspended: 'Suspended' };
+    const STATUS = { engaged: 'Engaged', interviewing: 'Interviewing', shortlisted: 'Shortlisted', offered: 'Offer out', active: 'Active', onboarding: 'Onboarding', invited: 'Invited', signed: 'Signed up', revoked: 'Revoked', suspended: 'Suspended' };
     const lastS = p => p.searches.length ? p.searches.slice().sort((a, b) => b.d.localeCompare(a.d))[0] : null;
     const ini = n => n.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
     const ADMIN = Object.assign({ name: 'Alex Morgan', email: 'admin@cloudclub.com' }, load('cca_admin', {}));
@@ -453,9 +515,9 @@
     const PORTAL = { candidate: 'consultant-portal.html', client: 'client-portal.html', vendor: 'vendor-portal.html' };
     const KIND = { candidates: ['candidate', CANDIDATES, 'Candidates', 'Consultants who have signed up, which vendor represents them (or if they’re independent), and what they’ve searched for.'], clients: ['client', CLIENTS, 'Clients', 'Hiring teams who have signed up, the consultants linked to them, and what they’ve searched for.'], vendors: ['vendor', VENDORS, 'Vendors', 'Companies supplying consultants, with their bench and the consultants they’ve invited.'] };
 
-    const S = { view: 'overview', q: '', f: 'all', vv: 'nested', cv: 'nested', kv: 'nested', nopen: { v3: true, indep: true, k1: true }, drawer: null, modal: null, form: null, msg: null, err: {}, toast: '', enter: true, collapsed: (() => { try { return localStorage.getItem('cca_c') === '1' } catch (e) { return false } })(), theme: document.documentElement.dataset.theme || 'light' };
+    const S = { view: 'overview', q: '', f: 'all', vv: 'nested', cv: 'nested', kv: 'nested', nopen: { v3: true, indep: true, k1: true }, drawer: null, offer: null, om: null, modal: null, form: null, msg: null, err: {}, toast: '', enter: true, collapsed: (() => { try { return localStorage.getItem('cca_c') === '1' } catch (e) { return false } })(), theme: document.documentElement.dataset.theme || 'light' };
     try { const t = localStorage.getItem('cc_theme'); if (t === 'dark' || t === 'light') { S.theme = t; document.documentElement.dataset.theme = t } } catch (e) { }
-    const NAV = [['overview', 'Overview', IC.grid], ['candidates', 'Candidates', IC.users], ['clients', 'Clients', IC.building], ['vendors', 'Vendors', IC.brief], ['invites', 'Invitations', IC.mail]];
+    const NAV = [['overview', 'Overview', IC.grid], ['candidates', 'Candidates', IC.users], ['clients', 'Clients', IC.building], ['vendors', 'Vendors', IC.brief], ['offers', 'Offers', IC.offer], ['invites', 'Invitations', IC.mail]];
     const link = i => location.href.replace(/[^/]*$/, '') + 'index.html' + (i.type === 'Vendor' ? '?vendor_invite=1' : i.type === 'Client' ? '?client_invite=' + i.id : '?candidate_invite=' + i.id);
 
     /* ---------- shared bits ---------- */
@@ -542,6 +604,180 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       </tbody></table>${invites.length ? '' : '<div class="empty"><b>No invitations yet</b>Send your first invite to get started.</div>'}</div></div>`;
     }
 
+    /* ---------- offers ---------- */
+    const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+    const fmtL = s => fmtD(s) + ', ' + s.slice(0, 4);
+    const oVendor = o => byId(o.c).vendor ? byId(byId(o.c).vendor) : null;
+    const oTerm = o => o.stage === 'declined' || o.stage === 'withdrawn';
+    const oReach = o => MS.filter(m => o.ev[m]).length;
+    const oWeeks = o => Math.max(1, Math.round((new Date(o.end) - new Date(o.start)) / 6048e5)) || 1;
+    const oCalc = o => { const w = oWeeks(o), h = w * (+o.hpw || 0), mg = (+o.bill || 0) - (+o.pay || 0); return { w, h, mg, pct: +o.bill ? mg / o.bill * 100 : 0, val: h * o.bill, out: h * o.pay, tm: h * mg } };
+    const oLabel = o => o.stage === 'psign' ? (oVendor(o) ? 'Awaiting vendor signature' : 'Awaiting consultant signature') : OST[o.stage][0];
+    const oPill = o => `<span class="pill o-${OST[o.stage][1]}">${oLabel(o)}</span>`;
+    const fst = n => n.split(' ')[0];
+    function oWait(o) {
+      const k = byId(o.k), c = byId(o.c), v = oVendor(o), s = o.stage;
+      if (['review', 'changes', 'accepted', 'prep'].includes(s)) return { who: 'cc', name: 'Cloud Club', sub: { review: 'Review & extend the offer', changes: 'Reply to the consultant', accepted: 'Send the client agreement', prep: 'Send the ' + (v ? 'vendor' : 'consultant') + ' agreement' }[s] };
+      if (s === 'extended') return { who: 'con', p: c, name: c.name, sub: 'Consultant · to respond' };
+      if (s === 'csign') return { who: 'cli', p: k, name: k.name, sub: k.company + ' · to sign' };
+      if (s === 'psign') return v ? { who: 'ven', p: v, name: v.name, sub: v.company + ' · to sign' } : { who: 'con', p: c, name: c.name, sub: 'Consultant · to sign' };
+      return null;
+    }
+    function oAct(o) {
+      const v = oVendor(o), w = oWait(o), r = w && w.who !== 'cc' ? 'Remind ' + { cli: 'client', con: 'consultant', ven: 'vendor' }[w.who] : '';
+      return { review: ['o_review', 'Review & extend offer', 1, 'Review & extend'], changes: ['o_review', 'Review request', 1, 'Review request'], accepted: ['o_send', 'Send agreement to client', 1, 'Send agreement'], prep: ['o_send', 'Send agreement to ' + (v ? 'vendor' : 'consultant'), 1, 'Send agreement'], extended: ['o_remind', r, 0, r], csign: ['o_remind', r, 0, r], psign: ['o_remind', r, 0, r], signed: ['o_dl', 'Download agreements', 0, 'Download'] }[o.stage] || null;
+    }
+    const oBtn = (o, sm, force) => { const a = oAct(o); return a ? `<button class="btn ${a[2] || force ? 'primary ' : ''}${sm ? 'sm' : ''}" data-a="${a[0]}" data-v="${o.id}">${sm && !force ? a[3] : a[1]}</button>` : '' };
+    function setStage(o, st) {
+      const t = day(0), term = st === 'declined' || st === 'withdrawn';
+      if (!term) { const r = REACH[st]; MS.forEach((m, i) => { if (i < r) o.ev[m] = o.ev[m] || t; else delete o.ev[m] }); delete o.ev.term }
+      else o.ev.term = t;
+      o.stage = st; o.since = t; syncEng(o); save(OFK, OFFERS);
+    }
+    const oLog = (o, t) => { o.log.unshift({ d: day(0), t }); save(OFK, OFFERS) };
+    function oSteps(o) {
+      const v = oVendor(o), L = ['Review', 'Offer extended', 'Accepted', 'Client signs', v ? 'Vendor signs' : 'Consultant signs', 'Confirmed'], done = o.stage === 'signed', at = done ? 6 : oTerm(o) ? Math.max(0, oReach(o) - 1) : AT[o.stage];
+      return L.map((l, i) => `<div class="os ${i < at ? 'ok' : i === at ? (oTerm(o) ? 'bad' : 'on') : ''}"><i>${i < at ? IC.check : oTerm(o) && i === at ? '×' : i + 1}</i>${l}</div>`).join('');
+    }
+    const oMini = o => { const at = o.stage === 'signed' ? 6 : oTerm(o) ? Math.max(0, oReach(o) - 1) : AT[o.stage]; return `<span class="opg" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i < at ? 'ok' : i === at ? (oTerm(o) ? 'bad' : 'cur') : ''}"></i>`).join('')}</span>` };
+    function oSigs(o) {
+      const k = byId(o.k), c = byId(o.c), v = oVendor(o), s = o.stage, ev = o.ev, term = oTerm(o), P = v || c;
+      const row = (t, who, doc, st, txt) => `<div class="sig ${st}"><i>${st === 'done' ? IC.check : st === 'bad' ? '×' : st === 'pend' ? '…' : '–'}</i><div class="tx"><b>${t}</b><small>${esc(who)} · ${doc}</small></div><div class="st">${txt}</div></div>`;
+      const late = d => dago(d) >= 3 ? ` <span class="late">${dago(d)} days</span>` : '';
+      const acc = ev.acc ? ['done', 'Accepted ' + fmtD(ev.acc)] : s === 'declined' ? ['bad', 'Declined ' + fmtD(ev.term)] : s === 'withdrawn' ? ['bad', 'Withdrawn'] : ev.ext ? ['pend', 'Pending · sent ' + fmtD(ev.ext) + late(ev.ext)] : ['idle', 'Not extended yet'];
+      const cli = ev.cd ? ['done', 'Signed ' + fmtD(ev.cd)] : ev.cs ? (term ? ['bad', 'Voided'] : ['pend', 'Pending · sent ' + fmtD(ev.cs) + late(ev.cs)]) : ['idle', 'Not sent yet'];
+      const par = ev.pd ? ['done', 'Signed ' + fmtD(ev.pd)] : ev.ps ? (term ? ['bad', 'Voided'] : ['pend', 'Pending · sent ' + fmtD(ev.ps) + late(ev.ps)]) : ['idle', 'Not sent yet'];
+      return row('Offer acceptance', c.name, 'Offer letter', acc[0], acc[1]) + row('Client agreement', k.name + ', ' + k.company, 'Client Services Agreement', cli[0], cli[1]) + row(v ? 'Vendor agreement' : 'Consultant agreement', v ? v.name + ', ' + v.company : c.name, v ? 'Subcontractor Agreement' : 'Independent Contractor Agreement', par[0], par[1]);
+    }
+    function oLogs(o) {
+      const k = byId(o.k), c = byId(o.c), v = oVendor(o);
+      const L = { cre: 'Client confirmed the engagement details', ext: 'Offer extended to ' + c.name, acc: c.name + ' accepted the offer', cs: 'Client agreement sent to ' + k.name, cd: k.name + ' signed the client agreement', ps: 'Agreement sent to ' + (v ? v.name + ' (' + v.company + ')' : c.name), pd: (v ? v.company : c.name) + ' signed. Engagement confirmed' };
+      const a = MS.filter(m => o.ev[m]).map(m => ({ d: o.ev[m], t: L[m] }));
+      if (o.ev.term) a.push({ d: o.ev.term, t: o.stage === 'declined' ? c.name + ' declined the offer' + (o.reason ? ' · ' + o.reason : '') : 'Offer withdrawn' + (o.reason ? ' · ' + o.reason : '') });
+      return a.concat(o.log.slice().reverse()).sort((x, y) => x.d.localeCompare(y.d)).reverse();
+    }
+    const OFILT = [['all', 'All', () => 1], ['action', 'Needs Cloud Club', o => (oWait(o) || {}).who === 'cc'], ['sign', 'Out for signature', o => o.stage === 'csign' || o.stage === 'psign'], ['resp', 'Awaiting consultant', o => o.stage === 'extended'], ['done', 'Signed', o => o.stage === 'signed'], ['closed', 'Declined / withdrawn', oTerm]];
+    const mgnHtml = (m, o) => { const bill = +m.bill || 0, pay = +m.pay || 0, cl = oCalc({ bill, pay, hpw: +m.hpw || 0, start: m.start || o.start, end: m.end || o.end }); return { bad: pay >= bill, html: pay >= bill ? '<span>Pay rate must be lower than the client bill rate</span>' : `<span>Cloud Club margin</span><span>${usd(cl.mg)}/hr · ${cl.pct.toFixed(1)}% · ${usd(cl.tm)} over ${cl.w} weeks</span>` } };
+
+    function offersView() {
+      const q = S.q.trim().toLowerCase(), fn = (OFILT.find(x => x[0] === S.f) || OFILT[0])[2], rank = { review: 0, changes: 0, accepted: 0, prep: 0, csign: 1, psign: 1, extended: 2, signed: 3, declined: 4, withdrawn: 4 };
+      const hay = o => { const k = byId(o.k), c = byId(o.c), v = oVendor(o); return [o.id, o.role, k.company, k.name, c.name, v ? v.company : 'independent'].join(' ').toLowerCase() };
+      const rows = OFFERS.filter(o => fn(o) && (!q || hay(o).includes(q))).sort((a, b) => rank[a.stage] - rank[b.stage] || a.since.localeCompare(b.since));
+      const cnt = f => OFFERS.filter(OFILT.find(x => x[0] === f)[2]).length, late = OFFERS.filter(o => (o.stage === 'csign' || o.stage === 'psign') && dago(o.since) >= 3).length, wk = OFFERS.filter(o => o.stage === 'signed').reduce((s, o) => s + oCalc(o).mg * o.hpw, 0);
+      const st = (f, l, n, sub) => `<div class="stat clk ${S.f === f ? 'on' : ''}" role="button" tabindex="0" data-a="filter" data-v="${f}"><small>${l}</small><b>${n}</b><span>${sub}</span></div>`;
+      return `<div class="ph"><div><h1>Offers</h1><p>Every offer in one place: the people, the terms, the money and who still needs to sign.</p></div></div>
+      <div class="stats">${st('action', 'Needs Cloud Club', cnt('action'), 'Review, send or reply')}${st('sign', 'Out for signature', cnt('sign'), late ? `<span class="na">${late} waiting 3+ days</span>` : 'None overdue')}${st('resp', 'Awaiting consultant', cnt('resp'), 'Offer extended, no answer yet')}${st('done', 'Confirmed', cnt('done'), usd(wk) + '/week margin')}</div>
+      <div class="card" style="padding:0"><div class="tools"><div class="chips">${OFILT.map(([k, l]) => `<button class="chip ${S.f === k ? 'on' : ''}" data-a="filter" data-v="${k}">${l}<em>${cnt(k)}</em></button>`).join('')}</div><input class="search" data-search placeholder="Search by client, consultant, vendor or role" value="${esc(S.q)}" aria-label="Search offers"></div>
+      <div class="tw"><table class="otb"><thead><tr><th>Offer</th><th>Consultant</th><th>Rates</th><th>Term</th><th>Status</th><th>Waiting on</th><th></th></tr></thead><tbody>
+      ${rows.map(o => { const k = byId(o.k), c = byId(o.c), v = oVendor(o), cl = oCalc(o), w = oWait(o), d = dago(o.since), od = w && w.who !== 'cc' && d >= 3;
+        return `<tr class="rw" tabindex="0" data-a="oopen" data-v="${o.id}"><td><b>${esc(o.role)}</b><span class="sub">${esc(k.company)} · ${o.id}</span></td><td>${person(c, v ? 'via ' + v.company : 'Independent')}</td>
+        <td><b>${usd(o.bill)}</b> bill · <b>${usd(o.pay)}</b> pay<span class="sub ok">${usd(cl.mg)}/hr margin · ${cl.pct.toFixed(1)}%</span></td><td>${fmtD(o.start)} – ${fmtD(o.end)}<span class="sub">${cl.w} wks · ${o.hpw} hrs/wk</span></td>
+        <td>${oPill(o)}${oMini(o)}</td><td>${w ? `${esc(w.name)}<span class="sub ${od ? 'na' : ''}">${w.who === 'cc' ? 'Your action' : (d <= 0 ? 'Today' : d + ' day' + (d === 1 ? '' : 's')) + (od ? ' · overdue' : '')}</span>` : '<span class="zero">—</span>'}</td><td><div class="acts">${oBtn(o, 1)}</div></td></tr>` }).join('')}</tbody></table>${rows.length ? '' : '<div class="empty"><b>No offers match</b>Try a different filter or search.</div>'}</div></div>`;
+    }
+
+    function offerDrawer() {
+      const o = OFFERS.find(x => x.id === S.offer); if (!o) return '';
+      const k = byId(o.k), c = byId(o.c), v = oVendor(o), cl = oCalc(o), w = oWait(o), d = dago(o.since), a = oAct(o), term = oTerm(o), done = o.stage === 'signed';
+      const kv = A => A.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+      const plk = (id, name, sub, tag) => `<li class="lk" role="button" tabindex="0" data-a="operson" data-v="${id}"><span class="av">${esc(ini(name))}</span><div><b>${esc(name)}</b><small>${esc(sub)}</small></div>${tag ? `<span class="tag">${tag}</span>` : ''}</li>`;
+      const banner = done ? `<div class="obn ok"><div class="tx"><b>All agreements signed</b><small>Engagement confirmed on ${fmtL(o.ev.pd)}. Starts ${fmtL(o.start)}.</small></div></div>`
+        : term ? `<div class="obn"><div class="tx"><b>${o.stage === 'declined' ? 'Declined by the consultant' : 'Withdrawn'}</b><small>${o.reason ? esc(o.reason) + ' · ' : ''}${fmtL(o.ev.term)}</small></div></div>`
+          : w.who === 'cc' ? `<div class="obn act"><div class="tx"><b>Your action needed</b><small>${w.sub}. Waiting ${d <= 0 ? 'since today' : d + ' day' + (d === 1 ? '' : 's')}.</small></div></div>`
+            : `<div class="obn ${d >= 3 ? 'act' : ''}"><div class="tx"><b>Waiting on ${esc(w.name)}</b><small>${esc(w.sub)} · last update ${d <= 0 ? 'today' : d + ' day' + (d === 1 ? '' : 's') + ' ago'}${d >= 3 ? ' · overdue' : ''}${o.rem ? ' · reminded ' + fmtD(o.rem) : ''}</small></div></div>`;
+      return `<div class="dov${ENTER}" data-a="closeBg"><aside class="drawer wide" role="dialog" aria-label="${esc(o.role)}"><div class="dh"><span class="av">${esc(ini(k.company))}</span><div><h2>${esc(o.role)}</h2><p>${esc(k.company)} · ${o.id}</p>${oPill(o)}</div><button class="x" data-a="close" aria-label="Close">×</button></div>
+      <div class="db"><div class="ost">${oSteps(o)}</div>${banner}
+      <div class="oact">${a ? oBtn(o, 1, 1) : ''}<button class="btn sm" data-a="o_status" data-v="${o.id}">Update status</button>${!term && !done && (!a || a[0] !== 'o_review') ? `<button class="btn sm" data-a="o_review" data-v="${o.id}">Edit offer terms</button>` : ''}${!term && !done ? `<button class="btn sm dng" data-a="o_withdraw" data-v="${o.id}">Withdraw offer</button>` : ''}</div>
+      <div class="sec">Who’s involved</div><ul class="sh">${plk(k.id, k.name, k.company + ' · ' + k.role, 'Client')}${plk(c.id, c.name, c.role + ' · ' + c.email, 'Consultant')}${v ? plk(v.id, v.company, v.name + ' · ' + v.email, 'Vendor') : '<li class="indep"><b>Independent</b><span>No vendor involved. ' + esc(fst(c.name)) + ' signs their own agreement.</span></li>'}</ul>
+      <div class="sec">Signatures</div>${oSigs(o)}
+      <div class="sec">Money</div><div class="fin"><div><small>Client bill rate</small><b>${usd(o.bill)}/hr</b></div><div><small>${v ? 'Vendor' : 'Consultant'} pay rate</small><b>${usd(o.pay)}/hr</b></div><div class="mg"><small>Cloud Club margin</small><b>${usd(cl.mg)}/hr</b><small>${cl.pct.toFixed(1)}% of bill rate</small></div></div>
+      <div class="fin tot" style="margin-top:10px"><div><small>Est. client billing</small><b>${usd(cl.val)}</b></div><div><small>Est. ${v ? 'vendor' : 'consultant'} payout</small><b>${usd(cl.out)}</b></div><div class="mg"><small>Est. Cloud Club margin</small><b>${usd(cl.tm)}</b></div></div><div class="hint">Estimates use ${cl.h.toLocaleString('en-US')} hours: ${cl.w} weeks at ${o.hpw} hrs/week.</div>
+      <div class="sec">Engagement details</div><dl class="kv">${kv([['Role', esc(o.role)], ['Start – end', fmtL(o.start) + ' – ' + fmtL(o.end)], ['Duration', cl.w + ' weeks (about ' + Math.max(1, Math.round(cl.w / 4.345)) + ' month' + (Math.round(cl.w / 4.345) === 1 ? '' : 's') + ')'], ['Hours per week', o.hpw], ['Work mode', esc(o.mode)], ['Contract type', v ? 'Subcontract via ' + esc(v.company) : 'Corp-to-Corp (C2C)'], ['Payment terms', esc(o.terms)], ['PO number', o.po ? esc(o.po) : '<span class="zero">Not provided</span>'], ['Offer created', fmtL(o.ev.cre)]])}</dl>
+      <div class="sec">Activity</div><ul class="tl2">${oLogs(o).map(l => `<li>${esc(l.t)}<small>${fmtL(l.d)}</small></li>`).join('')}</ul>
+      <div class="sec">Admin notes</div><textarea class="in" data-n="${o.id}" placeholder="Private notes, only admins see these">${esc(NOTES[o.id] || '')}</textarea></div></aside></div>`;
+    }
+
+    const remMsg = o => {
+      const k = byId(o.k), c = byId(o.c), v = oVendor(o), sig = '\n\nThanks,\n' + ADMIN.name + '\nCloud Club';
+      if (o.stage === 'extended') return [`Reminder: your offer for ${o.role} is waiting`, `Hi ${fst(c.name)},\n\nA quick reminder that your offer for ${o.role} with ${k.company} is still open. You can review the details and accept it, or ask any questions, from the Offers page in your Cloud Club account.` + sig];
+      if (o.stage === 'csign') return [`Reminder: please sign your agreement for ${o.role}`, `Hi ${fst(k.name)},\n\nYour agreement for engaging ${c.name} as ${o.role} is ready and still needs your signature. We can confirm the engagement and send ${fst(c.name)}’s agreement as soon as you’ve signed.` + sig];
+      return v ? [`Reminder: please sign the subcontractor agreement for ${c.name}`, `Hi ${fst(v.name)},\n\nThe subcontractor agreement for ${c.name} on ${o.role} with ${k.company} is waiting for your signature. Once it’s signed the engagement is confirmed and ${fst(c.name)} can start on ${fmtL(o.start)}.` + sig] : [`Reminder: please sign your agreement for ${o.role}`, `Hi ${fst(c.name)},\n\nYour agreement for ${o.role} with ${k.company} is ready and waiting for your signature. Once it’s signed your engagement is confirmed and you can start on ${fmtL(o.start)}.` + sig];
+    };
+    const sendMsg2 = o => {
+      const k = byId(o.k), c = byId(o.c), v = oVendor(o), sig = '\n\nThanks,\n' + ADMIN.name + '\nCloud Club';
+      return o.stage === 'accepted' ? `Hi ${fst(k.name)},\n\n${c.name} has accepted the offer for ${o.role}. Your agreement is ready for signature: ${usd(o.bill)}/hr, ${o.hpw} hrs/week, ${fmtL(o.start)} to ${fmtL(o.end)}. Once you’ve signed we’ll send ${fst(c.name)}’s agreement.` + sig
+        : `Hi ${fst((v || c).name)},\n\n${k.company} has signed their agreement. Your agreement for ${c.name} on ${o.role} is ready for signature: ${usd(o.pay)}/hr, ${o.hpw} hrs/week, ${fmtL(o.start)} to ${fmtL(o.end)}.` + sig;
+    };
+
+    function omodal() {
+      const o = OFFERS.find(x => x.id === S.om.id), m = S.om, e = S.err, k = byId(o.k), c = byId(o.c), v = oVendor(o), mt = S.modal;
+      const shell = (title, sub, body, foot, w) => `<div class="mov${ENTER}" data-a="closeBg"><div class="modal" style="max-width:${w || 520}px" role="dialog" aria-label="${esc(title)}"><div class="mh"><div><h2>${title}</h2><p>${sub}</p></div><button class="x" data-a="close" aria-label="Close">×</button></div><div class="mb">${body}</div><div class="mf"><button class="btn" data-a="close">Cancel</button>${foot}</div></div></div>`;
+      const fld = (key, l, x = {}) => {
+        const inp = x.area ? `<textarea class="in" id="om_${key}" data-om="${key}" rows="${x.rows || 4}" placeholder="${x.ph || ''}">${esc(m[key])}</textarea>` : x.opts ? `<select class="in" id="om_${key}" data-om="${key}">${x.opts.map(([a, b]) => `<option value="${a}" ${m[key] === a ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>` : `<input class="in" id="om_${key}" data-om="${key}" type="${x.type || 'text'}" value="${esc(m[key])}" placeholder="${x.ph || ''}">`;
+        return `<div class="fld ${e[key] ? 'err' : ''}"><label for="om_${key}">${l}${x.req ? '<span class="req">*</span>' : ''}</label>${inp}${e[key] ? `<div class="em">${e[key]}</div>` : ''}${x.hint ? `<div class="hint">${x.hint}</div>` : ''}</div>`;
+      };
+      if (mt === 'o_review') {
+        const ext = o.stage === 'review' || o.stage === 'changes', g = mgnHtml(m, o);
+        return shell(ext ? 'Review & extend offer' : 'Edit offer terms', `${esc(c.name)} · ${esc(k.company)}`,
+          `${o.stage === 'changes' && o.ask ? `<div class="ask"><b>${esc(fst(c.name))} asked:</b> ${esc(o.ask)}</div>` : ''}
+          ${fld('role', 'Role title', { req: 1 })}<div class="row2">${fld('start', 'Start date', { req: 1, type: 'date' })}${fld('end', 'End date', { req: 1, type: 'date' })}</div>
+          <div class="row2">${fld('hpw', 'Hours per week', { req: 1, type: 'number' })}${fld('mode', 'Work mode and location', { req: 1 })}</div>
+          <div class="row2">${fld('bill', 'Client bill rate ($/hr)', { req: 1, type: 'number' })}${fld('pay', (v ? 'Vendor' : 'Consultant') + ' pay rate ($/hr)', { req: 1, type: 'number' })}</div>
+          <div class="mgn ${g.bad ? 'bad' : ''}" id="om_m">${g.html}</div>${fld('note', 'Message to ' + esc(fst(c.name)), { area: 1, ph: ext ? 'Anything you’d like them to know with the offer' : 'Explain what changed' })}`,
+          `<button class="btn primary" data-a="osave" data-v="review">${ext ? 'Extend offer to ' + esc(fst(c.name)) : 'Save changes'}</button>`, 560);
+      }
+      if (mt === 'o_send') {
+        const cli = o.stage === 'accepted', to = cli ? k : (v || c), docs = cli ? [['Client Services Agreement', 'Client Services Agreement'], ['MSA + SOW', 'Master Services Agreement + SOW']] : v ? [['Subcontractor Agreement', 'Subcontractor Agreement']] : [['Independent Contractor Agreement', 'Independent Contractor Agreement'], ['C2C Services Agreement', 'Corp-to-Corp Services Agreement']];
+        return shell(cli ? 'Send agreement to client' : 'Send agreement to ' + (v ? 'vendor' : 'consultant'), `${esc(o.role)} · ${o.id}`,
+          `<div class="fld"><label>To</label><input class="in" value="${esc(to.name)} <${esc(to.email)}>" disabled></div>${fld('tpl', 'Agreement', { req: 1, opts: docs })}
+          <div class="hint" style="margin:-4px 0 12px">Terms filled in from the offer: ${usd(cli ? o.bill : o.pay)}/hr, ${o.hpw} hrs/week, ${fmtL(o.start)} to ${fmtL(o.end)}, ${esc(o.terms)}.</div>${fld('msg', 'Message', { req: 1, area: 1, rows: 6 })}`,
+          `<button class="btn primary" data-a="osave" data-v="send">Send for signature</button>`);
+      }
+      if (mt === 'o_remind') {
+        const w = oWait(o);
+        return shell('Send reminder', `Waiting on ${esc(w.name)}`, `<div class="fld"><label>To</label><input class="in" value="${esc(w.p.name)} <${esc(w.p.email)}>" disabled></div>${o.rem ? `<div class="hint" style="margin:-4px 0 12px">Last reminded ${nd(dago(o.rem)).toLowerCase()}.</div>` : ''}${fld('subj', 'Subject', { req: 1 })}${fld('msg', 'Message', { req: 1, area: 1, rows: 7 })}`, `<button class="btn primary" data-a="osave" data-v="remind">Send reminder</button>`);
+      }
+      if (mt === 'o_status') {
+        const opts = OSTAGES.map(s => [s, s === 'psign' ? (v ? 'Awaiting vendor signature' : 'Awaiting consultant signature') : OST[s][0]]), tm = m.st === 'declined' || m.st === 'withdrawn';
+        return shell('Update status', `${esc(o.role)} · ${o.id}`, `${fld('st', 'Status', { req: 1, opts, hint: tm ? 'Declined and withdrawn close the offer.' : 'Moving ahead marks the earlier steps complete.' })}${fld('note', tm ? 'Reason' : 'Note for the activity log', { req: tm, area: 1, rows: 3 })}<label class="chk"><input type="checkbox" data-om="notify" ${m.notify ? 'checked' : ''}> Notify the people involved by email</label>`, `<button class="btn primary" data-a="osave" data-v="status">Update status</button>`);
+      }
+      return shell('Withdraw this offer?', `${esc(o.role)} · ${esc(c.name)}`, `<div class="bnr info" style="margin-bottom:14px">${esc(c.name)}${v ? ' and ' + esc(v.company) : ''} will be told the offer is withdrawn. Any agreements not yet signed are voided.</div>${fld('reason', 'Reason', { req: 1, opts: [['', 'Select a reason'], ['Client changed requirements', 'Client changed requirements'], ['Budget no longer available', 'Budget no longer available'], ['Position filled', 'Position filled'], ['Consultant no longer available', 'Consultant no longer available'], ['Other', 'Other']] })}${fld('note', 'Message to the consultant', { area: 1, rows: 3 })}`, `<button class="btn dng" data-a="osave" data-v="withdraw">Withdraw offer</button>`);
+    }
+    function openOM(a, id) {
+      const o = OFFERS.find(x => x.id === id); let m = { id };
+      if (a === 'o_review') Object.assign(m, { role: o.role, start: o.start, end: o.end, hpw: o.hpw, mode: o.mode, bill: o.bill, pay: o.pay, note: '' });
+      else if (a === 'o_send') Object.assign(m, { tpl: o.stage === 'accepted' ? 'Client Services Agreement' : oVendor(o) ? 'Subcontractor Agreement' : 'Independent Contractor Agreement', msg: sendMsg2(o) });
+      else if (a === 'o_remind') { const r = remMsg(o); Object.assign(m, { subj: r[0], msg: r[1] }) }
+      else if (a === 'o_status') Object.assign(m, { st: o.stage, note: '', notify: true });
+      else Object.assign(m, { reason: '', note: '' });
+      S.om = m; S.err = {}; S.modal = a; S.enter = true; render();
+    }
+    function osave(kind) {
+      const m = S.om, o = OFFERS.find(x => x.id === m.id), c = byId(o.c), v = oVendor(o), e = {};
+      if (kind === 'review') {
+        if (!String(m.role).trim()) e.role = 'Role title is required';
+        if (!m.start) e.start = 'Choose a start date'; if (!m.end) e.end = 'Choose an end date'; else if (m.start && m.end <= m.start) e.end = 'End date must be after the start date';
+        if (!(+m.hpw > 0 && +m.hpw <= 60)) e.hpw = 'Enter 1 to 60 hours';
+        if (!String(m.mode).trim()) e.mode = 'Add the work mode';
+        if (!(+m.bill > 0)) e.bill = 'Enter the client bill rate'; if (!(+m.pay > 0)) e.pay = 'Enter the pay rate'; else if (+m.bill > 0 && +m.pay >= +m.bill) e.pay = 'Must be lower than the bill rate';
+      } else if (kind === 'send' || kind === 'remind') { if (kind === 'remind' && !String(m.subj).trim()) e.subj = 'Subject is required'; if (!String(m.msg).trim()) e.msg = 'Message is required' }
+      else if (kind === 'status') { if ((m.st === 'declined' || m.st === 'withdrawn') && !String(m.note).trim()) e.note = 'Add a reason' }
+      else if (!m.reason) e.reason = 'Select a reason';
+      S.err = e; if (Object.keys(e).length) { render(); const el = document.querySelector('.fld.err .in'); if (el) el.focus(); return }
+      let msg = '';
+      if (kind === 'review') {
+        const ext = o.stage === 'review' || o.stage === 'changes';
+        Object.assign(o, { role: m.role.trim(), start: m.start, end: m.end, hpw: +m.hpw, mode: m.mode.trim(), bill: +m.bill, pay: +m.pay });
+        if (ext) { setStage(o, 'extended'); delete o.ask; oLog(o, 'Offer extended to ' + c.name + ' by ' + ADMIN.name); msg = 'Offer extended to ' + c.name } else { oLog(o, 'Offer terms updated by ' + ADMIN.name); msg = 'Offer terms updated' }
+      } else if (kind === 'send') {
+        const cli = o.stage === 'accepted'; setStage(o, cli ? 'csign' : 'psign'); oLog(o, m.tpl + ' sent to ' + (cli ? byId(o.k).name : (v ? v.name : c.name)) + ' for signature'); msg = 'Agreement sent to ' + (cli ? byId(o.k).name : (v ? v.name : c.name));
+      } else if (kind === 'remind') {
+        const w = oWait(o); o.rem = day(0); oLog(o, 'Reminder sent to ' + w.name); msg = 'Reminder sent to ' + w.name;
+      } else if (kind === 'status') {
+        const before = o.stage; setStage(o, m.st); if (o.stage !== before || m.note.trim()) oLog(o, 'Status set to “' + oLabel(o) + '” by ' + ADMIN.name + (m.note.trim() ? ' · ' + m.note.trim() : '')); if (m.st === 'declined' || m.st === 'withdrawn') o.reason = m.note.trim(); msg = 'Status updated: ' + oLabel(o) + (m.notify ? ' · parties notified' : '');
+      } else { setStage(o, 'withdrawn'); o.reason = m.reason; oLog(o, 'Offer withdrawn by ' + ADMIN.name + ' · ' + m.reason); msg = 'Offer withdrawn' }
+      save(OFK, OFFERS); S.modal = null; S.om = null; S.enter = false; toast(msg);
+    }
+
     /* ---------- settings ---------- */
     function settings() {
       const tg = (k, t, d) => `<div class="str"><div><b>${t}</b><small>${d}</small></div><button class="swt ${PREFS[k] ? 'on' : ''}" data-a="pref" data-v="${k}" role="switch" aria-checked="${!!PREFS[k]}" aria-label="${t}"><i></i></button></div>`;
@@ -591,6 +827,7 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
     }
 
     function modal() {
+      if (/^o_/.test(S.modal)) return omodal();
       if (S.modal === 'msg') { const p = ALL.find(x => x.id === S.msg.id), m = S.msg, e = S.err;
         return `<div class="mov${ENTER}" data-a="closeBg"><div class="modal" style="max-width:540px" role="dialog" aria-label="Send email"><div class="mh"><div><h2>Send email</h2><p>From ${esc(ADMIN.email)}</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
         <div class="mb"><div class="fld"><label for="m_to">To</label><input class="in" id="m_to" value="${esc(p.name)} <${esc(p.email)}>" disabled></div>
@@ -610,9 +847,9 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
     let ENTER = '';
     function render() {
       ENTER = S.enter ? ' enter' : ''; const pe = ENTER; S.enter = false;
-      const T = { overview: 'Overview', candidates: 'Candidates', clients: 'Clients', vendors: 'Vendors', invites: 'Invitations', settings: 'Settings' };
-      const badge = { invites: pending().length };
-      const pg = KIND[S.view] ? people(S.view) : S.view === 'invites' ? invitesView() : S.view === 'settings' ? settings() : overview();
+      const T = { overview: 'Overview', candidates: 'Candidates', clients: 'Clients', vendors: 'Vendors', invites: 'Invitations', offers: 'Offers', settings: 'Settings' };
+      const badge = { invites: pending().length, offers: OFFERS.filter(o => (oWait(o) || {}).who === 'cc').length };
+      const pg = KIND[S.view] ? people(S.view) : S.view === 'invites' ? invitesView() : S.view === 'offers' ? offersView() : S.view === 'settings' ? settings() : overview();
       $('#app').innerHTML = `<aside class="side ${S.collapsed ? 'c' : ''}">
         <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${IC.chev}</button></div>
         <div class="lbl">Admin</div>
@@ -623,7 +860,7 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
         <div class="profrow"><div class="prof" style="cursor:default"><span class="av">${esc(ini(ADMIN.name))}</span><span class="who"><b>${esc(ADMIN.name)}</b><i>Super admin</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${IC.out}</button></div>
       </aside>
       <main class="main"><div class="top">Admin&nbsp;/&nbsp;<b>${T[S.view]}</b></div><div class="page${pe}">${pg}</div></main>
-      ${S.drawer ? drawer() : ''}${S.modal ? modal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
+      ${S.drawer ? drawer() : ''}${S.offer ? offerDrawer() : ''}${S.modal ? modal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
       const si = $('[data-search]'); if (si && S._fs) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); S._fs = false }
     }
     let tt; const toast = m => { S.toast = m; render(); clearTimeout(tt); tt = setTimeout(() => { S.toast = ''; render() }, 2400) };
@@ -644,9 +881,9 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       (MSGS[m.id] = MSGS[m.id] || []).unshift({ s: m.s.trim(), b: m.b.trim(), d: day(0), f: m.files.map(f => f.name) }); save('cca_msgs', MSGS);
       const p = ALL.find(x => x.id === m.id); S.modal = null; toast('Email sent to ' + p.name);
     }
-    const closeAll = () => { S.modal = null; S.drawer = null; render() };
+    const closeAll = () => { S.modal = null; S.drawer = null; S.offer = null; render() };
     document.addEventListener('click', ev => {
-      const go = ev.target.closest('[data-go]'); if (go) { S.view = go.dataset.go; S.q = ''; S.f = 'all'; S.drawer = null; S.enter = true; render(); return }
+      const go = ev.target.closest('[data-go]'); if (go) { S.view = go.dataset.go; S.q = ''; S.f = 'all'; S.drawer = null; S.offer = null; S.enter = true; render(); return }
       const el = ev.target.closest('[data-a]'); if (!el) return;
       const a = el.dataset.a, v = el.dataset.v;
       if (a === 'closeBg') { if (ev.target !== el) return; if (S.modal) { S.modal = null; render() } else closeAll() }
@@ -663,6 +900,11 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       else if (a === 'ntog') { S.nopen[v] = !S.nopen[v]; render() }
       else if (a === 'nall') { const K = S.view === 'clients' ? CLIENTS.map(x => x.id) : (S.view === 'candidates' ? ['indep'] : []).concat(VENDORS.map(x => x.id)), on = !K.every(k => S.nopen[k]); K.forEach(k => S.nopen[k] = on); render() }
       else if (a === 'open') { S.drawer = v; S.enter = true; render() }
+      else if (a === 'oopen') { S.offer = v; S.enter = true; render() }
+      else if (a === 'operson') { S.offer = null; S.drawer = v; S.enter = true; render() }
+      else if (/^o_(review|send|remind|status|withdraw)$/.test(a)) openOM(a, v)
+      else if (a === 'o_dl') { const o = OFFERS.find(x => x.id === v); toast('Downloading signed agreements for ' + byId(o.c).name) }
+      else if (a === 'osave') osave(v)
       else if (a === 'suspend') { const p = ALL.find(x => x.id === v); if (p.st === 'suspended') p.st = p._st || 'active'; else { p._st = p.st; p.st = 'suspended' } toast(p.st === 'suspended' ? p.name + ' suspended' : p.name + ' reactivated') }
       else if (a === 'resend') { invites.find(x => x.id === v).sent = day(0); save(KEY, invites); toast('Invitation resent') }
       else if (a === 'copy') { const u = link(invites.find(x => x.id === v)); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Invitation link copied'), () => toast('Copy failed. Link: ' + u)) }
@@ -683,6 +925,13 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
     });
     document.addEventListener('input', ev => {
       const t = ev.target;
+      if (t.dataset.om && S.om) {
+        const key = t.dataset.om; S.om[key] = t.type === 'checkbox' ? t.checked : t.value;
+        if (S.err[key]) { delete S.err[key]; const fl = t.closest('.fld'); if (fl) { fl.classList.remove('err'); const m = fl.querySelector('.em'); if (m) m.remove() } }
+        if (['bill', 'pay', 'hpw', 'start', 'end'].includes(key)) { const g = mgnHtml(S.om, OFFERS.find(x => x.id === S.om.id)), el = $('#om_m'); if (el) { el.className = 'mgn' + (g.bad ? ' bad' : ''); el.innerHTML = g.html } }
+        if (key === 'st') render();
+        return
+      }
       if (t.matches('[data-search]')) { S.q = t.value; S._fs = true; render(); return }
       if (t.dataset.n) { NOTES[t.dataset.n] = t.value; save('cca_notes', NOTES); return }
       if (t.dataset.s === 'expiry') { PREFS.expiry = t.value; save('cca_prefs', PREFS); toast('Invitation expiry set to ' + t.value + ' days'); return }
@@ -690,9 +939,9 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       if (t.dataset.k && S.modal === 'form') { S.form[t.dataset.k] = t.value; if (S.err[t.dataset.k]) { delete S.err[t.dataset.k]; const fl = t.closest('.fld'); fl.classList.remove('err'); const m = fl.querySelector('.em'); if (m) m.remove() } }
     });
     document.addEventListener('keydown', ev => {
-      if (ev.key === 'Escape' && (S.modal || S.drawer)) { if (S.modal) { S.modal = null; render() } else closeAll() }
+      if (ev.key === 'Escape' && (S.modal || S.drawer || S.offer)) { if (S.modal) { S.modal = null; render() } else closeAll() }
       if (ev.key === 'Enter' && S.modal === 'form' && ev.target.matches('input')) { ev.preventDefault(); send() }
-      if (ev.key === 'Enter' && ev.target.matches('tr.rw, li.lk, .nc[data-v]')) { S.drawer = ev.target.dataset.v; S.enter = true; render() }
+      if (ev.key === 'Enter' && ev.target.matches('tr.rw, li.lk, .nc[data-v], .stat.clk')) { const d = ev.target.dataset; if (d.a === 'oopen') S.offer = d.v; else if (d.a === 'filter') S.f = d.v; else { S.drawer = d.v; S.offer = null } S.enter = true; render() }
     });
     render();
   </script>
