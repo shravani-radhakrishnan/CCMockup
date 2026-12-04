@@ -3716,12 +3716,29 @@
       state.flow = 'candidate'; state.idx = 0; state.finished = false;
       hideAllShells(); document.getElementById('appWrap').style.display = 'flex'; render(true);
     }
-    function startVendor() {
-      const a = (state.ans.vendor = {});
-      Object.assign(a, { first: 'Priya', last: 'Nair', workemail: 'priya@northstartp.com', legal: 'Northstar Technology Partners LLC' });
-      state.flow = 'vendor'; state.idx = 0; state.finished = false;
+    /* Admin invitations: look the invite up (saved by the admin portal) so each link opens onboarding for THAT person */
+    function adminInvite(id) {
+      try { return (JSON.parse(localStorage.getItem('cc_admin_invites') || '[]') || []).find(x => x.id === id) || null } catch (e) { return null }
+    }
+    function startInvitedAdmin(kind, id) {
+      const q = new URLSearchParams(location.search), inv = Object.assign({}, adminInvite(id) || {}, q.get('n') ? { name: q.get('n') } : {}, q.get('e') ? { email: q.get('e') } : {}, q.get('c') ? { co: q.get('c') } : {}), parts = String(inv.name || '').trim().split(/\s+/).filter(Boolean), first = parts[0] || '', last = parts.slice(1).join(' ');
+      if (kind === 'vendor') {
+        const a = (state.ans.vendor = {});
+        Object.assign(a, { first, last, workemail: inv.email || '', legal: inv.co || '' });
+        state.flow = 'vendor';
+      } else if (kind === 'client') {
+        const a = (state.ans.hiring = {});
+        Object.assign(a, { first, last, workemail: inv.email || '', company: inv.co || '' });
+        state.flow = 'hiring';
+      } else {
+        const a = (state.ans.candidate = {});
+        Object.assign(a, { first, last, email: inv.email || '' });
+        state.flow = 'candidate';
+      }
+      state.idx = 0; state.busy = false; state.finished = false;
       hideAllShells(); document.getElementById('appWrap').style.display = 'flex'; render(true);
     }
+    function startVendor(id) { startInvitedAdmin('vendor', id) }
 
     /* ============ HIRE (internal) ============ */
     function usecaseBody() {
@@ -4500,6 +4517,8 @@
         try {
           localStorage.setItem('cc_vendor_profile', JSON.stringify({ legal: a.legal, addr: [a.addr1, a.city, a.state, a.vzip].filter(Boolean).join(', '), admin: [a.first, a.last].filter(Boolean).join(' '), title: a.jobtitle, email: a.workemail, phone: ((a.phone_dial || '+1') + ' ' + (a.phone || '')).trim(), team: a.vteam || '', bench: a.vbench || '', software: vendorSoftware(a), bank: '' }));
           localStorage.removeItem('cc_vendor_invites');
+          /* a new vendor starts clean: drop team, photo and notification state left by an earlier session */
+          ['cc_vendor_team', 'cc_vendor_team_v2', 'ccv_av', 'ccv_read', 'ccv_prefs'].forEach(k => localStorage.removeItem(k));
         } catch (e) { }
         renderRedirect('your vendor dashboard', 'vendor-portal.html?new=1'); return;
       }
@@ -4632,7 +4651,9 @@
     // invite-only deep links: ?vendor_invite=1 (vendor onboarding) and ?consultant_invite=<id> (vendor-linked consultant onboarding)
     (function () {
       const q = new URLSearchParams(location.search);
-      if (q.has('vendor_invite')) startVendor();
+      if (q.has('vendor_invite')) startInvitedAdmin('vendor', q.get('vendor_invite'));
+      else if (q.get('client_invite')) startInvitedAdmin('client', q.get('client_invite'));
+      else if (q.get('candidate_invite')) startInvitedAdmin('candidate', q.get('candidate_invite'));
       else if (q.get('consultant_invite')) startInvitedConsultant(q.get('consultant_invite'));
     })();
     // otherwise don't auto-render the flow — landing card is shown first
