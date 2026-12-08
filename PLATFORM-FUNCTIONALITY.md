@@ -344,3 +344,65 @@ Account details, platform controls (invite-only sign-ups, manual approval of new
 3. **Admin data is not linked to the other portals.** Offers, hours and payments shown in the vendor and client portals are separate demo data. They do not update from admin actions.
 4. **Vendor portal.** There is no vendor-side offer view yet. Vendors cannot see or sign an offer in their own portal.
 5. **Shared code.** The client and vendor portals each carry their own copy of the Projects, Timesheet and Payments styles and logic.
+
+---
+
+## Update: one portal, two account types (client / vendor)
+
+There is no separate vendor portal. Vendors and end clients sign in to the same portal (`client-portal.html`). The account type (`client` or `vendor`) is stored with the account (`cc_account_type`) and decides which side panel and pages load:
+
+- **client**: Profile, Searches, Saved talent, Interviews, Projects, Payments, Referrals
+- **vendor**: Company, Dashboard, Projects, Hours, Invoices, Payments, Team
+
+An invited vendor finishes onboarding and lands in this same portal with the vendor tabs. `vendor-portal.html` is only a redirect to `client-portal.html?type=vendor` so old links keep working.
+
+## Update: consolidated invoicing (clients, vendors, admin)
+
+- **One invoice per billing period**, not per consultant. All line items on an invoice share the same company, billing schedule (weekly, biweekly, semi-monthly, monthly), billing period and payment terms. Anything that differs becomes a separate invoice. Departments (Delivery, Managed Services, …) can also be split.
+- **Invoice fields:** auto-generated invoice number (meant to match QuickBooks), customizable name (e.g. "CC November 2026 Delivery Consultants Invoice"), company, billing period, invoice date, total, payment terms, due date, status. Name and number are both searchable.
+- **Line items:** consultant, end client, project, billing period, approved hours, hourly rate, amount. The recipient (e.g. Deloitte), end client (Goldman Sachs) and project (AI Wealth Manager) are shown separately.
+- **Client account → Invoices tab** (bill rates) and **vendor account → Invoices tab** (pay rates, billed to Cloud Club): read-only list, search, status filter, invoice detail with line items. Vendors never see bill rates or margin.
+- **Admin → Invoices:** client and vendor invoices together; rename, edit the QuickBooks number (frozen once issued, so splitting never renumbers others), split selected lines into a new invoice, or move lines to another invoice. Moves are blocked, with the reason, when billing period, schedule or payment terms differ.
+
+## Update: vendor banking details
+
+Vendor account → Company → Bank details. Fields: bank name*, account holder name (read-only, filled from the registered legal company name), bank street address*, city*, state/province*, postal code*, country*, account type*, routing number (required for US banks; 9 digits), account number*. After saving, routing and account numbers show masked (••••6789) and are never displayed again; only people with the "Bank details" permission (the account admin by default) can view or change them. Leaving the number fields blank when editing keeps the saved ones.
+
+## Update: vendor project Documents & Agreements
+
+Vendor account → Projects: each project has a **Documents & Agreements** button next to Hours (highlighted with "N to sign" when something is waiting). It opens a page with: a Deal → Interview → Signatures tracker; **Project agreements** (SOW, subcontractor agreement, extensions, amendments, change orders) and **Consultant-specific paperwork** (assignment addendum, rate confirmation per consultant) kept separate; status per document (Signed, Awaiting your signature, Awaiting Cloud Club); download, earlier signed versions, and Review & sign (type your name + agree). Only the account admin can sign. Vendors only see paperwork between their company and Cloud Club, never Cloud Club–client agreements.
+
+## Update: Documents & Compliance (vendors and independent C2C contractors)
+
+- **Vendor account → Documents & Compliance** (new tab; only for people with the "Documents & compliance" permission, the account admin by default). Company-level agreements (master subcontractor agreement, NDA), tax form (W-9 upload/replace), and Insurance & Compliance. Project-specific paperwork stays under Projects. Not for individual W-2 consultants.
+- **Insurance:** asks "Does your company have W-2 employees?". Coverages: Commercial General Liability ($1M/$2M), Professional Liability E&O ($1M), Workers' Compensation (Not applicable if no W-2 employees, subject to applicable law), Employer's Liability ($1M, confirmed against the governing agreement). Each shows required minimum, carrier, policy number, limits, effective/expiration dates and a status: Missing, Pending review, Verified, Insufficient coverage, Expiring soon (30 days), Expired, Not applicable. OSU Solutions LLC must be named additional insured (CGL). Upload / view / replace the Certificate of Insurance; download the insurance requirements. COI can be uploaded later and never blocks consultant invitations; valid insurance must be on file before services begin.
+- **Admin → Compliance:** all vendors with overall status (Compliant only when every applicable coverage is verified and current), certificate, W-2 answer, next expiry and W-9. The drawer lets Cloud Club enter carrier, policy, limits, dates and the additional-insured check per coverage, then Verify, mark Insufficient, or request a correction, and request an updated certificate. Verifying is blocked when limits are below the minimum, the policy is expired, or the additional insured isn't named. Reminders at 30/15/7 days are shown as planned (not sent in the prototype).
+- Admin and vendor share the same saved data in the prototype, so a review in admin shows up in the vendor's tab.
+
+## Update: Forms & Compliance (replaces "Documents & Compliance")
+
+One tab for vendors, independent C2C contractors and individual 1099 contractors; the rows depend on account type:
+
+| Document | Vendor | C2C | 1099 individual | How often |
+|---|---|---|---|---|
+| Subcontractor agreement (version per type) | Yes | Yes | Yes | First engagement, valid until replaced; can be signed early |
+| SOW | Yes | Yes | Yes | Every engagement (also under Projects) |
+| W-9 (W-8 for foreign payees) | Yes | Yes | Yes | Each calendar year with an active engagement; update if tax info changes |
+| 1099-NEC | If applicable | If applicable | When required | Annually, issued by Cloud Club (downloads by tax year; not signed) |
+| Required insurance | Yes | Yes | No | On expiration |
+| Bank details | Yes | Yes | Yes | Initially or on change |
+
+- The page shows **Outstanding actions** (including upcoming insurance expirations), the status table, agreements, SOWs/extensions/change orders, W-9 by year, 1099-NEC by tax year, insurance, and bank details. Nothing here blocks registration or consultant invitations, but items must be done before an engagement starts or a payment is made. Vendor-managed consultants don't complete the vendor's company-level forms.
+- **Bank details:** until verified they can be edited. Once Cloud Club verifies them they can't be edited directly: the vendor submits a change request (new details + reason) and books a verification call; Cloud Club approves or rejects after the call, and only then do the new details take effect.
+- **Admin → Forms & Compliance:** per vendor, review the agreement status, verify or reject the W-9 (with a note), issue 1099-NEC forms, verify bank details, approve/reject bank change requests (approval requires confirming the verification call), and verify insurance coverage. "Open items" shows what is waiting.
+- The prototype has no separate C2C or 1099 account types yet, so demo vendors get a "view as" switch on the page; a real signed-up account uses its stored account type.
+
+## Update: Forms & Compliance hardening
+
+- **Legal-name change** resets bank verification and sends the W-9 and insurance back to review; admin sees a "Legal name changed" open item until re-verified.
+- **Bank change requests** record who submitted them. The admin drawer tells the admin to call the number already on file (the one before any recent change), warns when the number typed in the request differs, and flags a recently changed account phone.
+- **Bank access** (page card, request, cancel) needs the "Bank details" permission, not just Forms & compliance.
+- **Signing** needs the Forms & compliance permission, and the typed name must match the signed-in user; the signer's name and email are recorded.
+- **W-9** is only "Missing" when the company has an engagement active in the current calendar year; otherwise "Not due yet" (can still upload early).
+- **Insurance renewal:** uploading a new certificate keeps current verified coverage valid and flags "Renewal to review" for admin; only coverages that were insufficient or expired go back to pending.
+- **Records are keyed by a stable account ID**, not the company name, so renames can't orphan or collide records.

@@ -332,6 +332,20 @@
     .pill.o-am { background: var(--amber-tint); color: var(--amber) } .pill.o-sl { background: var(--slate-tint-2); color: var(--slate-d) } :root[data-theme=dark] .pill.o-sl { color: var(--slate) } .pill.o-ok { background: var(--ok-tint); color: var(--ok) } .pill.o-dg { background: var(--danger-tint); color: var(--danger) }
     .stat.clk { cursor: pointer; transition: border-color .15s, background .15s } .stat.clk:hover, .stat.clk.on { border-color: var(--slate) } .stat.clk.on { background: var(--slate-tint) } .stat.clk:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px } .stat.clk span { display: block; margin-top: 2px }
     .opg { display: flex; gap: 3px; margin-top: 7px } .opg i { width: 14px; height: 4px; border-radius: 2px; background: var(--track) } .opg i.ok { background: var(--ok) } .opg i.cur { background: var(--amber) } .opg i.bad { background: var(--danger) }
+    .ivt th, .ivt td { padding: 9px 6px !important; white-space: normal !important; min-width: 0 !important; max-width: none !important; font-size: 12.5px } .ivt td:nth-child(5), .ivt td:nth-child(6), .ivt td:nth-child(7) { white-space: nowrap !important }
+
+    .ctabs { flex: none; display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--line-2); overflow-x: auto; position: sticky; top: 0; background: var(--surface); z-index: 2 }
+    .ctabs button { background: none; border: 0; padding: 12px 12px; font: inherit; font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; position: relative }
+    .ctabs button.on { color: var(--ink); border-bottom-color: var(--slate-d, #3d5a73) } .ctabs button i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-left: 6px; vertical-align: middle }
+    .dsec { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 20px 0 8px } .dsec:first-child { margin-top: 0 }
+    .dlist { border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden } .dlist > p { padding: 12px 14px }
+    .dr { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line-2) } .dr:first-child { border-top: 0 }
+    .dri { width: 32px; height: 32px; border-radius: 8px; background: var(--track); display: grid; place-items: center; color: var(--muted); flex: none } .dri svg { width: 17px; height: 17px }
+    .drt { flex: 1; min-width: 0 } .drt b { display: block; font-size: 13.5px } .drt small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px } .drb { display: flex; gap: 6px; flex: none }
+    .rv { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap } .rv .in { flex: 1; min-width: 200px }
+    .cvc { border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px } .cvc.na { background: var(--track) }
+    .cvh { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none } .cvh::-webkit-details-marker { display: none } .cvh b { font-size: 13.5px } .cvs { color: var(--muted); font-size: 12.5px; flex: 1; text-align: right }
+    @media (max-width: 760px) { .dr { flex-wrap: wrap } .cvs { display: none } .cvh { justify-content: space-between } }
     .otb td { vertical-align: middle } .otb td:nth-child(n+2) { white-space: nowrap } .otb td:first-child { min-width: 170px; max-width: 220px } .otb td:nth-child(2) .cn small { display: block; max-width: 130px; overflow: hidden; text-overflow: ellipsis } .otb th, .otb td { padding-left: 9px; padding-right: 9px } .otb th:first-child, .otb td:first-child { padding-left: 16px } .otb th:last-child, .otb td:last-child { padding-right: 16px } .otb .av { display: none } .otb td:first-child { min-width: 190px } .otb .btn { white-space: nowrap }
     td .sub.ok { color: var(--ok); font-weight: 600 }
     .drawer.wide { max-width: 680px }
@@ -369,6 +383,8 @@
       users: I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14a6.5 6.5 0 013.5 6"/>'),
       building: I('<path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 9h2M14 9h2M8 13h2M14 13h2"/>'),
       brief: I('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/>'),
+      shield: I('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+      inv: I('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
       offer: I('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'),
       mail: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
       gear: I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>'),
@@ -519,12 +535,12 @@
     const ADMIN = Object.assign({ name: 'Alex Morgan', email: 'admin@cloudclub.com' }, load('cca_admin', {}));
     const PREFS = Object.assign({ signup: 1, accept: 1, stalled: 1, digest: 0, invonly: 1, approve: 0, twofa: 1, expiry: '14' }, load('cca_prefs', {}));
     const MSGS = load('cca_msgs', {}), NOTES = load('cca_notes', {});
-    const PORTAL = { candidate: 'consultant-portal.html', client: 'client-portal.html', vendor: 'vendor-portal.html' };
+    const PORTAL = { candidate: 'consultant-portal.html', client: 'client-portal.html?type=client', vendor: 'client-portal.html?type=vendor' };
     const KIND = { candidates: ['candidate', CANDIDATES, 'Candidates', 'Consultants who have signed up, which vendor represents them (or if they’re independent), and what they’ve searched for.'], clients: ['client', CLIENTS, 'Clients', 'Hiring teams who have signed up, the consultants linked to them, and what they’ve searched for.'], vendors: ['vendor', VENDORS, 'Vendors', 'Companies supplying consultants, with their bench and the consultants they’ve invited.'] };
 
     const S = { view: 'overview', q: '', f: 'all', vv: 'nested', cv: 'nested', kv: 'nested', nopen: { v3: true, indep: true, k1: true }, drawer: null, offer: null, om: null, modal: null, form: null, msg: null, err: {}, toast: '', enter: true, collapsed: (() => { try { return localStorage.getItem('cca_c') === '1' } catch (e) { return false } })(), theme: document.documentElement.dataset.theme || 'light' };
     try { const t = localStorage.getItem('cc_theme'); if (t === 'dark' || t === 'light') { S.theme = t; document.documentElement.dataset.theme = t } } catch (e) { }
-    const NAV = [['overview', 'Overview', IC.grid], ['candidates', 'Candidates', IC.users], ['clients', 'Clients', IC.building], ['vendors', 'Vendors', IC.brief], ['offers', 'Offers', IC.offer], ['invites', 'Invitations', IC.mail]];
+    const NAV = [['overview', 'Overview', IC.grid], ['candidates', 'Candidates', IC.users], ['clients', 'Clients', IC.building], ['vendors', 'Vendors', IC.brief], ['offers', 'Offers', IC.offer], ['invoices', 'Invoices', IC.inv], ['compliance', 'Forms & Compliance', IC.shield], ['invites', 'Invitations', IC.mail]];
     const link = i => { const qs = '&n=' + encodeURIComponent(i.name) + '&e=' + encodeURIComponent(i.email) + (i.co ? '&c=' + encodeURIComponent(i.co) : ''); return location.href.replace(/[^/]*$/, '') + 'index.html' + (i.type === 'Vendor' ? '?vendor_invite=' : i.type === 'Client' ? '?client_invite=' : '?candidate_invite=') + i.id + qs };
 
     /* ---------- shared bits ---------- */
@@ -851,12 +867,270 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       <div class="mf"><button class="btn" data-a="close">Cancel</button><button class="btn primary" data-a="send">Send invitation</button></div></div></div>`;
     }
 
+
+    /* ---------- consolidated invoices (shared by the client and vendor workspaces) ----------
+       One invoice per billing period. Everything on an invoice shares the same recipient, billing schedule,
+       billing period and payment terms (plus department, when Cloud Club splits by it). Anything that differs is a separate invoice. */
+    const INVE = (() => {
+      const p2 = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+      const T0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d }, pdt = k => new Date(k + 'T00:00'), add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x };
+      const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], M3 = MN.map(m => m.slice(0, 3));
+      const fmt = d => M3[d.getMonth()] + ' ' + p2(d.getDate()) + ', ' + d.getFullYear();
+      const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      const ANCHOR = new Date(2026, 0, 5);
+      function period(sched, d) {
+        const y = d.getFullYear(), m = d.getMonth();
+        if (sched === 'Monthly') return [new Date(y, m, 1), new Date(y, m + 1, 0)];
+        if (sched === 'Semi-monthly') return d.getDate() <= 15 ? [new Date(y, m, 1), new Date(y, m, 15)] : [new Date(y, m, 16), new Date(y, m + 1, 0)];
+        const mon = add(d, -((d.getDay() + 6) % 7));
+        if (sched === 'Weekly') return [mon, add(mon, 6)];
+        const s = add(ANCHOR, 14 * Math.floor(Math.round((mon - ANCHOR) / 6048e5) / 2)); return [s, add(s, 13)];
+      }
+      function label(sched, s, e) {
+        if (sched === 'Monthly') return MN[s.getMonth()] + ' ' + s.getFullYear();
+        if (s.getMonth() === e.getMonth()) return M3[s.getMonth()] + ' ' + s.getDate() + '–' + e.getDate() + ', ' + e.getFullYear();
+        return M3[s.getMonth()] + ' ' + s.getDate() + ' – ' + M3[e.getMonth()] + ' ' + e.getDate() + ', ' + e.getFullYear();
+      }
+      /* turn one engagement's daily hours into one line per billing period (completed periods only) */
+      function accrue(sp, hrsFn, back = 160) {
+        const T = T0(), out = {}, from = add(T, -back);
+        for (let d = new Date(from); d < T; d = add(d, 1)) {
+          const k = iso(d); if (k < sp.start || k > sp.end) continue;
+          const h = hrsFn(d); if (!h) continue; const [ps, pe] = period(sp.sched, d); if (pe >= T) continue;
+          const pk = iso(ps); (out[pk] = out[pk] || { ps, pe, hrs: 0 }).hrs += h;
+        }
+        return Object.values(out).map(x => ({ cons: sp.cons, co: sp.co, end: sp.end_co || sp.co, proj: sp.proj, kind: sp.kind || '', id: sp.co + '|' + sp.cons + '|' + sp.proj + '|' + iso(x.ps), dept: sp.dept || '', sched: sp.sched, terms: sp.terms, rate: sp.rate, ps: x.ps, pe: x.pe, hrs: x.hrs, amt: x.hrs * sp.rate }));
+      }
+      const net = t => +(/\d+/.exec(t) || [30])[0];
+      const keyOf = l => [l.co, l.sched, l.terms, iso(l.ps), l.grp || l.dept].join('|');
+      const nameOf = (sched, ps, pe, dept) => 'CC ' + label(sched, ps, pe) + ' ' + (dept ? dept + ' Consultants ' : '') + 'Invoice';
+      function build(lines, base, names = {}, nums = {}) {
+        const T = T0(), g = {};
+        lines.forEach(l => { (g[keyOf(l)] = g[keyOf(l)] || []).push(l) });
+        const invs = Object.keys(g).map(k => {
+          const L = g[k], f = L[0], date = add(f.pe, 1), due = add(date, net(f.terms)), since = Math.round((T - f.pe) / 864e5);
+          const st = since <= 7 ? 'Pending approval' : due < T ? 'Paid' : 'Issued';
+          return { key: k, kind: f.kind, co: f.co, sched: f.sched, terms: f.terms, dept: f.dept, ps: f.ps, pe: f.pe, per: label(f.sched, f.ps, f.pe), date, due, st, lines: L.sort((a, b) => a.cons.localeCompare(b.cons)), hrs: L.reduce((a, l) => a + l.hrs, 0), total: L.reduce((a, l) => a + l.amt, 0), name: names[k] || nameOf(f.sched, f.ps, f.pe, L.every(l => l.dept === f.dept) ? f.dept : '') };
+        });
+        invs.sort((a, b) => a.pe - b.pe || a.key.localeCompare(b.key)).forEach((v, i) => { v.no = nums[v.key] || 'INV-' + (base + i) });
+        return invs.reverse();
+      }
+      const ST = { 'Pending approval': 'am', Issued: '', Paid: 'ok' };
+      /* cfg: { title, sub, stat(label,value), pill(st) } — S.invx holds the page state */
+      function page(invs, cfg) {
+        const X = S.invx = S.invx || { f: 'All', q: '', open: null };
+        const open = X.open && invs.find(v => v.no === X.open);
+        if (open) {
+          const m = (l, v) => `<div style="min-width:150px"><small style="display:block;color:var(--muted);font-size:12px">${l}</small><b>${v}</b></div>`;
+          return `<div class="ph"><div><button class="btn sm" data-ia="back" style="margin-bottom:10px">‹ All invoices</button><h1>${esc(open.name)}</h1><p>Invoice ${open.no} · ${esc(open.per)}</p></div><div class="r"><button class="btn" data-ia="pdf" data-v="${open.no}">Download PDF</button></div></div>
+ <div class="card" style="margin-bottom:18px"><div style="display:flex;flex-wrap:wrap;gap:18px 32px">${m('Invoice number', open.no)}${m('Company', esc(open.co))}${m('Billing period', esc(open.per))}${m('Billing schedule', open.sched)}${m('Invoice date', fmt(open.date))}${m('Payment terms', open.terms)}${m('Payment due date', fmt(open.due))}${m('Status', `<span class="pill ${ST[open.st]}"><i></i>${open.st}</span>`)}${m('Total amount', money(open.total))}</div></div>
+ <div class="card tw"><h3 style="padding:18px 18px 0;margin:0">Line items</h3><table class="paytb"><thead><tr><th>Consultant</th><th>End client</th><th>Project</th><th>Billing period</th><th class="hl">Approved hours</th><th>Hourly rate</th><th>Amount</th></tr></thead><tbody>${open.lines.map(l => `<tr><td><b>${esc(l.cons)}</b></td><td>${esc(l.end)}</td><td>${esc(l.proj)}</td><td>${fmt(l.ps)} – ${fmt(l.pe)}</td><td class="hl">${l.hrs % 1 ? l.hrs.toFixed(1) : l.hrs} hrs</td><td>${money(l.rate)}</td><td><b>${money(l.amt)}</b></td></tr>`).join('')}<tr><td colspan="4"><b>Total</b></td><td class="hl"><b>${open.hrs % 1 ? open.hrs.toFixed(1) : open.hrs} hrs</b></td><td></td><td><b>${money(open.total)}</b></td></tr></tbody></table></div>`;
+        }
+        const q = X.q.trim().toLowerCase(), list = invs.filter(v => (X.f === 'All' || v.st === X.f) && (!q || v.name.toLowerCase().includes(q) || v.no.toLowerCase().includes(q)));
+        const sum = f => invs.filter(f).reduce((a, v) => a + v.total, 0);
+        return `<div class="ph"><div><h1>Invoices</h1><p>${cfg.sub}</p></div></div>
+ ${cfg.stats([['Invoiced', money(sum(v => v.st !== 'Pending approval'))], ['Awaiting payment', money(sum(v => v.st === 'Issued'))], ['Pending approval', money(sum(v => v.st === 'Pending approval'))], ['Invoices', invs.length]])}
+ <div class="card tw"><div class="payf" style="align-items:center">${['All', 'Pending approval', 'Issued', 'Paid'].map(f => `<button class="fchip ${X.f === f ? 'active' : ''}" data-ia="f" data-v="${f}">${f}</button>`).join('')}<input class="in" id="invq" data-isearch placeholder="Search by invoice name or number" value="${esc(X.q)}" style="margin-left:auto;max-width:300px" aria-label="Search invoices"></div>
+ <table class="paytb"><thead><tr><th>Invoice</th><th>Billing period</th><th>Invoice date</th><th>Terms</th><th>Due date</th><th>Total</th><th>Status</th></tr></thead><tbody>${list.length ? list.map((v, i) => `<tr class="hrw" tabindex="0" role="button" data-ia="open" data-v="${v.no}" style="animation-delay:${i * .03}s"><td><b>${esc(v.name)}</b><small style="display:block;color:var(--muted)">${v.no} · ${v.lines.length} line item${v.lines.length > 1 ? 's' : ''}</small></td><td>${esc(v.per)}<small style="display:block;color:var(--muted)">${v.sched}</small></td><td>${fmt(v.date)}</td><td>${v.terms}</td><td>${fmt(v.due)}</td><td><b>${money(v.total)}</b></td><td><span class="pill ${ST[v.st]}"><i></i>${v.st}</span></td></tr>`).join('') : '<tr><td colspan="7"><div class="empty">No invoices match.</div></td></tr>'}</tbody></table></div>`;
+      }
+      document.addEventListener('click', e => {
+        const el = e.target.closest('[data-ia]'); if (!el) return; const X = S.invx = S.invx || { f: 'All', q: '', open: null }, a = el.dataset.ia, v = el.dataset.v;
+        if (a === 'f') X.f = v; else if (a === 'open') X.open = v; else if (a === 'back') X.open = null; else if (a === 'pdf') { toast('Invoice ' + v + ' downloaded as PDF'); return }
+        render(false); window.scrollTo(0, 0);
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('tr[data-ia=open]')) e.target.click() });
+      document.addEventListener('input', e => {
+        if (!e.target.matches || !e.target.matches('[data-isearch]')) return; const X = S.invx = S.invx || { f: 'All', q: '', open: null }; X.q = e.target.value; render(false);
+        const n = document.getElementById('invq'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length) }
+      });
+      return { accrue, build, page, iso, add, pdt, T0, fmt, money, esc, label, nameOf };
+    })();
+
+    /* ---------- invoices: consolidated by billing period; admins rename, renumber (QuickBooks), split and re-group ---------- */
+    const IVK = 'cca_inv_v1', IVS = load(IVK, { names: {}, nums: {}, grp: {} });
+    const saveIV = () => save(IVK, IVS);
+    const ISPEC = (() => {
+      const d = n => INVE.iso(INVE.add(INVE.T0(), n)), mk = (kind, co, cons, end_co, proj, dept, sched, terms, rate, hpw, s, e) => ({ kind, co, cons, end_co, proj, dept, sched, terms, rate, hpw, start: d(s), end: d(e) });
+      return [
+        mk('client', 'Deloitte', 'Ramesh Kumar', 'Goldman Sachs', 'AI Wealth Manager', 'Delivery', 'Monthly', 'Net 30', 150, 40, -150, 90),
+        mk('client', 'Deloitte', 'Daniel Okafor', 'Goldman Sachs', 'AI Wealth Manager', 'Delivery', 'Monthly', 'Net 30', 125, 20, -150, 90),
+        mk('client', 'Deloitte', 'Lena Fischer', 'Walmart', 'Data Migration', 'Delivery', 'Monthly', 'Net 30', 130, 40, -140, 60),
+        mk('client', 'Deloitte', 'Aisha Khan', 'Toyota', 'CRM Modernization', 'Delivery', 'Monthly', 'Net 30', 140, 20, -140, 60),
+        mk('client', 'Deloitte', 'Carlos Mendez', 'Walmart', 'Support & Run', 'Managed Services', 'Monthly', 'Net 45', 118, 40, -120, 80),
+        mk('client', 'Meridian Bank', 'Tom Hartley', '', 'SAP S/4HANA Finance Rollout', 'Delivery', 'Monthly', 'Net 30', 130, 40, -130, 100),
+        mk('client', 'Meridian Bank', 'Priyanka Rao', '', 'Treasury Integration', 'Delivery', 'Semi-monthly', 'Net 30', 122, 40, -100, 70),
+        mk('vendor', 'Northstar Technology Partners', 'Ramesh Kumar', 'Deloitte', 'AI Wealth Manager', 'Delivery', 'Monthly', 'Net 45', 118, 40, -150, 90),
+        mk('vendor', 'Northstar Technology Partners', 'Daniel Okafor', 'Deloitte', 'AI Wealth Manager', 'Delivery', 'Monthly', 'Net 45', 98, 20, -150, 90),
+        mk('vendor', 'Lumen IT Services Inc.', 'Priyanka Rao', 'Meridian Bank', 'Treasury Integration', 'Delivery', 'Semi-monthly', 'Net 30', 100, 40, -100, 70),
+        mk('vendor', 'Lumen IT Services Inc.', 'Tom Hartley', 'Meridian Bank', 'SAP S/4HANA Finance Rollout', 'Delivery', 'Monthly', 'Net 30', 106, 40, -130, 100)
+      ];
+    })();
+    function allInv() {
+      const lines = []; ISPEC.forEach((sp, n) => { const per = Math.round(sp.hpw / 5 * 2) / 2; INVE.accrue(sp, dt => dt.getDay() % 6 ? ((dt.getDate() * 7 + n) % 11 === 0 ? Math.max(0, per - 2) : per) : 0).forEach(l => { l.grp = IVS.grp[l.id] || ''; lines.push(l) }) });
+      let inv = INVE.build(lines, 1000, IVS.names, IVS.nums), ch = false;
+      /* invoice numbers are frozen once issued, so splitting never renumbers the others (they must keep matching QuickBooks) */
+      const first = !Object.keys(IVS.nums).length, max = () => Math.max(999, ...Object.values(IVS.nums).map(n => +(/\d+$/.exec(n) || [0])[0]));
+      inv.slice().reverse().forEach(v => { if (!IVS.nums[v.key]) { IVS.nums[v.key] = first ? v.no : 'INV-' + (max() + 1); ch = true } });
+      if (ch) { saveIV(); inv = INVE.build(lines, 1000, IVS.names, IVS.nums) }
+      return inv;
+    }
+    const IV_PILL = { 'Pending approval': 'invited', Issued: 'onboarding', Paid: 'active' };
+    const IV_FILT = [['all', 'All'], ['client', 'Client invoices'], ['vendor', 'Vendor invoices'], ['Pending approval', 'Pending approval'], ['Issued', 'Issued'], ['Paid', 'Paid']];
+    function invoicesView() {
+      const all = allInv(), q = S.q.trim().toLowerCase(), f = S.f, rows = all.filter(v => (f === 'all' || v.kind === f || v.st === f) && (!q || v.name.toLowerCase().includes(q) || v.no.toLowerCase().includes(q) || v.co.toLowerCase().includes(q)));
+      const cnt = k => all.filter(v => k === 'all' || v.kind === k || v.st === k).length, sum = fn => all.filter(fn).reduce((a, v) => a + v.total, 0);
+      const st = (l, n, sub) => `<div class="stat"><small>${l}</small><b>${n}</b><span>${sub}</span></div>`;
+      return `<div class="ph"><div><h1>Invoices</h1><p>One invoice per billing period, for clients and for vendors. Rename them, match the QuickBooks number, and split them as needed.</p></div></div>
+      <div class="stats">${st('Billed to clients', INVE.money(sum(v => v.kind === 'client')), cnt('client') + ' invoices')}${st('Owed to vendors', INVE.money(sum(v => v.kind === 'vendor')), cnt('vendor') + ' invoices')}${st('Pending approval', INVE.money(sum(v => v.st === 'Pending approval')), cnt('Pending approval') + ' invoices')}${st('Awaiting payment', INVE.money(sum(v => v.st === 'Issued')), cnt('Issued') + ' invoices')}</div>
+      <div class="card" style="padding:0"><div class="tools"><div class="chips">${IV_FILT.map(([k, l]) => `<button class="chip ${S.f === k ? 'on' : ''}" data-a="filter" data-v="${k}">${l}<em>${cnt(k)}</em></button>`).join('')}</div><input class="search" data-search placeholder="Search by invoice name, number or company" value="${esc(S.q)}" aria-label="Search invoices"></div>
+      <div class="tw"><table class="otb"><thead><tr><th>Invoice</th><th>Company</th><th>Billing period</th><th>Terms</th><th>Due</th><th>Total</th><th>Status</th></tr></thead><tbody>
+      ${rows.length ? rows.map(v => `<tr class="rw" tabindex="0" data-a="iopen" data-v="${v.no}"><td><b>${esc(v.name)}</b><span class="sub">${v.no} · ${v.lines.length} line item${v.lines.length > 1 ? 's' : ''}</span></td><td>${esc(v.co)}<span class="sub">${v.kind === 'vendor' ? 'Vendor' : 'Client'}</span></td><td>${esc(v.per)}<span class="sub">${v.sched}</span></td><td>${v.terms}</td><td>${INVE.fmt(v.due)}</td><td><b>${INVE.money(v.total)}</b></td><td><span class="pill ${IV_PILL[v.st]}">${v.st}</span></td></tr>`).join('') : '<tr><td colspan="7"><div class="empty">No invoices match.</div></td></tr>'}</tbody></table></div></div>`;
+    }
+    function invDrawer() {
+      const all = allInv(), v = all.find(x => x.no === S.inv); if (!v) return '';
+      const sel = S.isel || [], same = all.filter(x => x.no !== v.no && x.co === v.co);
+      const why = x => [x.sched !== v.sched ? 'billing schedule ' + x.sched : '', x.per !== v.per && x.sched === v.sched ? 'billing period ' + x.per : '', x.terms !== v.terms ? 'payment terms ' + x.terms : ''].filter(Boolean).join(', ');
+      const m = (l, b) => `<div><small style="display:block;color:var(--muted);font-size:12px">${l}</small><b>${b}</b></div>`;
+      return `<div class="dov${ENTER}" data-a="closeBg"><aside class="drawer wide" role="dialog" aria-label="${esc(v.name)}"><div class="dh"><span class="av">${esc(ini(v.co))}</span><div><h2>${esc(v.name)}</h2><p>${esc(v.co)} · ${v.no}</p><span class="pill ${IV_PILL[v.st]}">${v.st}</span></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+      <div class="db"><div class="sec" style="margin-top:0">Invoice name and number</div>
+      <div class="fld"><label>Invoice name<span class="rq">*</span></label><input class="in" id="iv_name" value="${esc(v.name)}" maxlength="90"></div>
+      <div class="fld"><label>Invoice number (match QuickBooks)<span class="rq">*</span></label><input class="in" id="iv_no" value="${esc(v.no)}" maxlength="24"></div>
+      <div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn primary sm" data-a="isave" data-v="${esc(v.key)}">Save name and number</button><button class="btn sm" data-a="ipdf" data-v="${v.no}">Download PDF</button></div>
+      <div class="sec">Details</div><div style="display:flex;flex-wrap:wrap;gap:14px 28px">${m('Company', esc(v.co))}${m('Billing period', esc(v.per))}${m('Billing schedule', v.sched)}${m('Invoice date', INVE.fmt(v.date))}${m('Payment terms', v.terms)}${m('Due date', INVE.fmt(v.due))}${m('Total', INVE.money(v.total))}</div>
+      <div class="sec">Line items</div>
+      <div class="tw"><table class="otb ivt"><thead><tr><th>Consultant</th><th>End client · Project</th><th>Billing period</th><th>Hours</th><th>Rate</th><th>Amount</th><th>Move to</th></tr></thead><tbody>${v.lines.map(l => `<tr><td><b>${esc(l.cons)}</b>${l.dept ? `<span class="sub">${l.dept}</span>` : ''}</td><td>${esc(l.end)}<span class="sub">${esc(l.proj)}</span></td><td>${INVE.label('Weekly', l.ps, l.pe)}</td><td>${l.hrs % 1 ? l.hrs.toFixed(1) : l.hrs}</td><td>${INVE.money(l.rate)}</td><td><b>${INVE.money(l.amt)}</b></td><td><select class="in" data-ilmove="${esc(l.id)}" aria-label="Move ${esc(l.cons)} to another invoice" style="padding:5px 6px;font-size:12px;min-width:110px"><option value="">Move to…</option><option value="__new" ${v.lines.length < 2 ? 'disabled' : ''}>A new invoice${v.lines.length < 2 ? ' (only line)' : ''}</option>${same.map(x => { const w = why(x); return `<option value="${esc(x.key)}" ${w ? 'disabled' : ''}>${esc(x.no)} · ${esc(x.per)}${w ? ' (differs: ' + w + ')' : ''}</option>` }).join('')}</select></td></tr>`).join('')}<tr><td colspan="3"><b>Total</b></td><td><b>${v.hrs % 1 ? v.hrs.toFixed(1) : v.hrs}</b></td><td></td><td><b>${INVE.money(v.total)}</b></td><td></td></tr></tbody></table></div>
+      <p class="hint" style="margin:14px 0 0">Use <b>Move to…</b> on a line to put that consultant on a different invoice, or on a new one of their own. Only invoices with the same billing period, schedule and payment terms are allowed; the others are greyed out with the reason.</p></div></aside></div>`;
+    }
+
+
+    /* ---------- insurance & compliance (shared by the vendor workspace and the admin portal) ---------- */
+    const COMPE = (() => {
+      const K = 'cc_compliance_v1';
+      const COVS = [
+        { id: 'cgl', n: 'Commercial General Liability', req: '$1M per occurrence / $2M aggregate', min: [1e6, 2e6], lim: ['Per occurrence', 'Aggregate'] },
+        { id: 'eo', n: 'Professional Liability (E&O)', req: '$1M per occurrence', min: [1e6], lim: ['Per occurrence'] },
+        { id: 'wc', n: 'Workers’ Compensation', req: 'Statutory limits. Required under Cloud Club policy only if you have W-2 employees', min: [], lim: [], w2: 1 },
+        { id: 'el', n: 'Employer’s Liability', req: '$1M per occurrence', min: [1e6], lim: ['Per occurrence'] }
+      ];
+      const slug = n => String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '').replace(/(llc|inc|corp|ltd|co)$/, '');
+      const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const dOff = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return iso(d) };
+      const ld = () => { try { return JSON.parse(localStorage.getItem(K) || '{}') } catch (e) { return {} } };
+      const sv = o => { try { localStorage.setItem(K, JSON.stringify(o)) } catch (e) { } };
+      const cov = (carrier, policy, lim, exp, dec, extra) => Object.assign({ carrier, policy, lim, eff: dOff(-300), exp, ai: true, dec: dec === undefined ? 'verified' : dec, note: '' }, extra || {});
+      const SEED = {
+        northstartechnologypartners: { active: true, sub: { by: 'Priya Nair', date: dOff(-45) }, w9: { file: 'Northstar-W9.pdf', date: dOff(-60), year: new Date().getFullYear(), st: 'verified' }, w9hist: [{ year: new Date().getFullYear() - 1, file: 'Northstar-W9-' + (new Date().getFullYear() - 1) + '.pdf', date: dOff(-400) }], n1099: [{ year: new Date().getFullYear() - 1, file: '1099-NEC-' + (new Date().getFullYear() - 1) + '-Northstar.pdf' }], bank: { verified: true, req: null }, w2: true, coi: { file: 'Northstar-COI-2026.pdf', date: dOff(-40) }, cov: { cgl: cov('Travelers', 'GL-4471920', [1e6, 2e6], dOff(330)), eo: cov('Hartford', 'PL-8830012', [1e6], dOff(330)), wc: cov('Travelers', 'WC-2210984', [], dOff(330)), el: cov('Travelers', 'EL-2210985', [1e6], dOff(330)) } },
+        lumenitservices: { active: true, sub: { by: 'Sofia Marino', date: dOff(-45) }, bank: { verified: true, req: null }, w2: true, coi: { file: 'Lumen-COI.pdf', date: dOff(-12) }, w9: null, cov: { cgl: cov('Chubb', 'GL-90112', [1e6, 2e6], dOff(18)), eo: cov('Chubb', 'PL-77120', [5e5], dOff(200), 'insufficient', { note: 'E&O limit is $500K. We need at least $1M per occurrence. Please send an updated certificate.' }), wc: cov('Zurich', 'WC-55102', [], dOff(200), ''), el: cov('Zurich', 'EL-55103', [1e6], dOff(200), '') } }
+      };
+      const CY = new Date().getFullYear();
+      const BASE = () => ({ active: false, coiPending: false, nameChange: null, prevPhone: null, w2: null, coi: null, w9: null, w9hist: [], n1099: [], sub: null, foreign: false, bank: { verified: false, req: null }, cov: {} });
+      const get = key => { const a = ld(); return Object.assign(BASE(), JSON.parse(JSON.stringify(SEED[key] || {})), a[key] || {}) };
+      const put = (key, e) => { const a = ld(); a[key] = e; sv(a) };
+      const days = k => Math.round((new Date(k + 'T00:00') - new Date(dOff(0) + 'T00:00')) / 864e5);
+      function status(e, id) {
+        const c = COVS.find(x => x.id === id);
+        if (c.w2 && e.w2 === false) return 'na';
+        const v = (e.cov || {})[id];
+        if (!e.coi) return 'missing';
+        if (!v || !v.carrier || !v.dec) return 'review';
+        if (v.dec === 'insufficient' || v.dec === 'correction') return 'insufficient';
+        const d = days(v.exp); return d < 0 ? 'expired' : d <= 30 ? 'expiring' : 'verified';
+      }
+      const ST = { missing: ['am', 'Missing'], review: ['', 'Pending review'], verified: ['ok', 'Verified'], insufficient: ['dg', 'Insufficient coverage'], expiring: ['am', 'Expiring soon'], expired: ['dg', 'Expired'], na: ['', 'Not applicable'] };
+      function overall(e) {
+        const s = COVS.map(c => status(e, c.id));
+        if (s.every(x => x === 'verified' || x === 'expiring' || x === 'na')) return ['ok', 'Compliant'];
+        if (s.includes('expired')) return ['dg', 'Expired'];
+        if (s.includes('insufficient')) return ['dg', 'Action needed'];
+        if (s.includes('review')) return ['', 'Pending review'];
+        return ['am', e.coi ? 'Incomplete' : 'No certificate'];
+      }
+      const m = n => n >= 1e6 ? '$' + (n / 1e6) + 'M' : '$' + Math.round(n / 1000) + 'K';
+      const fd = k => k ? new Date(k + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+      return { CY, K, COVS, slug, get, put, status, ST, overall, m, fd, days, dOff };
+    })();
+
+    /* ---------- compliance: Cloud Club verifies each vendor's insurance and watches expirations ---------- */
+    const CP = { '': 'onboarding', ok: 'active', am: 'invited', dg: 'revoked' }, cpill = o => `<span class="pill ${CP[o[0]]}">${o[1]}</span>`;
+    const cEnt = v => COMPE.get(COMPE.slug(v.company));
+    const nextExp = e => { const L = COMPE.COVS.filter(c => ['verified', 'expiring', 'expired'].includes(COMPE.status(e, c.id))).map(c => e.cov[c.id].exp).sort(); return L[0] || '' };
+    const C_FILT = [['all', 'All'], ['action', 'Needs review or action'], ['exp', 'Expiring within 30 days'], ['ok', 'Compliant']];
+    function complianceView() {
+      const q = S.q.trim().toLowerCase(), rows = VENDORS.map(v => ({ v, e: cEnt(v) })).map(r => Object.assign(r, { ov: COMPE.overall(r.e), nx: nextExp(r.e) }))
+        .filter(r => (S.f === 'all' || (S.f === 'ok' ? r.ov[1] === 'Compliant' : S.f === 'exp' ? r.nx && COMPE.days(r.nx) <= 30 : r.ov[1] !== 'Compliant')) && (!q || r.v.company.toLowerCase().includes(q)));
+      const all = VENDORS.map(v => ({ ov: COMPE.overall(cEnt(v)), nx: nextExp(cEnt(v)) })), n = f => all.filter(f).length;
+      const st = (l, c, sub) => `<div class="stat"><small>${l}</small><b>${c}</b><span>${sub}</span></div>`;
+      return `<div class="ph"><div><h1>Forms &amp; Compliance</h1><p>Agreements, tax forms, insurance and bank changes for vendors, independent C2C contractors and 1099 individuals. Review, verify and watch expirations.</p></div></div>
+      <div class="stats">${st('Compliant', n(x => x.ov[1] === 'Compliant'), 'All coverage verified and current')}${st('Pending review', n(x => x.ov[1] === 'Pending review'), 'Certificate waiting for you')}${st('Action needed', n(x => ['Action needed', 'Expired'].includes(x.ov[1])), 'Insufficient or expired')}${st('No certificate', n(x => ['No certificate', 'Incomplete'].includes(x.ov[1])), 'Not uploaded yet')}</div>
+      <div class="card" style="padding:0"><div class="tools"><div class="chips">${C_FILT.map(([k, l]) => `<button class="chip ${S.f === k ? 'on' : ''}" data-a="filter" data-v="${k}">${l}</button>`).join('')}</div><input class="search" data-search placeholder="Search by company" value="${esc(S.q)}" aria-label="Search vendors"></div>
+      <div class="tw"><table class="otb"><thead><tr><th>Vendor</th><th>Overall</th><th>Certificate</th><th>W-2 employees</th><th>Next expiry</th><th>Open items</th></tr></thead><tbody>${rows.length ? rows.map(({ v, e, ov, nx }) => `<tr class="rw" tabindex="0" data-a="copen" data-v="${v.id}"><td><b>${esc(v.company)}</b><span class="sub">${esc(v.name)}</span></td><td>${cpill(ov)}</td><td>${e.coi ? esc(e.coi.file) + `<span class="sub">Uploaded ${fmtL(e.coi.date)}</span>` : '<span class="zero">Not uploaded</span>'}</td><td>${e.w2 === null ? '<span class="zero">Not answered</span>' : e.w2 ? 'Yes' : 'No'}</td><td>${nx ? COMPE.fd(nx) + `<span class="sub ${COMPE.days(nx) <= 30 ? 'na' : ''}">${COMPE.days(nx) < 0 ? 'Expired' : COMPE.days(nx) + ' days'}</span>` : '<span class="zero">—</span>'}</td><td>${(() => { const L = openItems(e); return L.length ? L.map(x => `<span class="sub ${x[1] ? 'na' : ''}" style="margin:0 0 2px">${x[0]}</span>`).join('') : '<span class="zero">None</span>' })()}</td></tr>`).join('') : '<tr><td colspan="6"><div class="empty">No vendors match.</div></td></tr>'}</tbody></table></div></div>`;
+    }
+    const openItems = e => { const L = [], r = e.bank.req; if (r && r.st === 'pending') L.push(['Bank change request', 1]); if (e.nameChange) L.push(['Legal name changed', 1]); if (e.coiPending) L.push(['Renewal certificate to review', 1]); if (e.w9 && e.w9.st !== 'verified' && e.w9.st !== 'rejected') L.push(['W-9 to review', 1]); if (e.active) { if (!e.w9) L.push(['W-9 missing', 0]); if (!e.sub) L.push(['Agreement not signed', 0]); if (!e.bank.verified && !r) L.push(['Bank not verified', 0]) } return L };
+    const DECS = [['', 'Pending review'], ['verified', 'Verified'], ['insufficient', 'Insufficient coverage'], ['correction', 'Request correction']];
+    const CTABS = [['overview', 'Overview'], ['agreements', 'Agreements'], ['tax', 'Tax forms'], ['insurance', 'Insurance'], ['bank', 'Bank details']];
+    function compDrawer() {
+      const v = VENDORS.find(x => x.id === S.cmp); if (!v) return ''; const e = cEnt(v), ov = COMPE.overall(e), r = e.bank.req, CY = COMPE.CY, fd = COMPE.fd, tab = S.ctab || 'overview';
+      const covSt = COMPE.COVS.map(c => COMPE.status(e, c.id)), insOk = covSt.every(x => ['verified', 'expiring', 'na'].includes(x)) && !e.coiPending;
+      const w9cur = e.w9 && (e.w9.year || CY) === CY, w9n = e.foreign ? 'W-8' : 'W-9';
+      const attn = { agreements: e.active && !e.sub, tax: (w9cur && e.w9.st !== 'verified' && e.w9.st !== 'rejected') || (e.active && !w9cur), insurance: !insOk, bank: !!(r && r.st === 'pending') || !e.bank.verified || !!e.nameChange };
+      const sows = [...new Set(ISPEC.filter(x => x.kind === 'vendor' && COMPE.slug(x.co) === COMPE.slug(v.company)).map(x => x.proj + '|' + x.end_co))].map(x => x.split('|'));
+      const dr = (name, meta, pill, btns) => `<div class="dr"><span class="dri">${IC.inv}</span><div class="drt"><b>${name}</b><small>${meta}</small></div>${pill ? cpill(pill) : ''}<div class="drb">${btns || ''}</div></div>`;
+      const vb = (f, l = 'View') => `<button class="btn sm" data-a="cview" data-v="${esc(f)}">${l}</button><button class="btn sm" data-a="cdl" data-v="${esc(f)}">Download</button>`;
+      const inp = (c, f, l, val, type = 'text') => `<div class="fld" style="margin:0"><label>${l}</label><input class="in" id="cv_${c}_${f}" type="${type}" value="${esc(val ?? '')}"></div>`;
+      const cov = c => {
+        const st = COMPE.status(e, c.id), x = e.cov[c.id] || {}; if (st === 'na') return `<div class="cvc na"><div class="cvh"><b>${c.n}</b>${cpill(COMPE.ST.na)}</div><p class="hint" style="margin:6px 0 0">Not applicable. ${esc(v.company)} has no W-2 employees (subject to applicable law).</p></div>`;
+        return `<details class="cvc" ${['review', 'missing', 'insufficient', 'expired'].includes(st) ? 'open' : ''}><summary class="cvh"><b>${c.n}</b><span class="cvs">${x.carrier ? esc(x.carrier) + ' · ' + (x.lim && x.lim.length ? x.lim.map(COMPE.m).join(' / ') + ' · ' : '') + 'exp ' + fd(x.exp) : 'Not entered yet'}</span>${cpill(COMPE.ST[st])}</summary>
+        <p class="hint" style="margin:8px 0">Required: ${c.req}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${inp(c.id, 'carrier', 'Carrier', x.carrier)}${inp(c.id, 'policy', 'Policy number', x.policy)}${c.lim.map((l, i) => inp(c.id, 'lim' + i, 'Limit · ' + l + ' ($)', x.lim && x.lim[i] != null ? x.lim[i] : '', 'number')).join('')}${inp(c.id, 'eff', 'Effective date', x.eff, 'date')}${inp(c.id, 'exp', 'Expiration date', x.exp, 'date')}</div>
+        ${c.id === 'cgl' ? `<label style="display:flex;gap:8px;margin:10px 0 0;font-size:13px;cursor:pointer"><input type="checkbox" id="cv_cgl_ai" ${x.ai ? 'checked' : ''}> OSU Solutions LLC is named as additional insured</label>` : ''}
+        <div style="display:grid;grid-template-columns:200px 1fr;gap:10px;margin-top:10px"><div class="fld" style="margin:0"><label>Decision</label><select class="in" id="cv_${c.id}_dec">${DECS.map(([k, l]) => `<option value="${k}" ${(x.dec || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>${inp(c.id, 'note', 'Note to the vendor (needed for insufficient / correction)', x.note)}</div></details>`;
+      };
+      const body = {
+        overview: () => {
+          const items = openItems(e).concat(insOk ? [] : [['Insurance needs review']]), rows = [
+            ['agreements', 'Subcontractor agreement', e.sub ? ['ok', 'Signed'] : ['am', 'Not signed'], e.sub ? 'Signed ' + fd(e.sub.date) : 'Not signed yet'],
+            ['agreements', 'Statements of work', ['', sows.length ? sows.length + ' project' + (sows.length > 1 ? 's' : '') : 'None yet'], 'One per engagement'],
+            ['tax', w9n + ' · ' + CY, w9cur ? (e.w9.st === 'verified' ? ['ok', 'Verified'] : e.w9.st === 'rejected' ? ['am', 'New form requested'] : ['', 'Pending review']) : e.active ? ['am', 'Missing'] : ['', 'Not due yet'], w9cur ? 'Uploaded ' + fmtL(e.w9.date) : e.active ? 'Needed for ' + CY : 'No active engagement this year'],
+            ['tax', '1099-NEC', e.n1099.length ? ['ok', e.n1099.length + ' issued'] : ['', 'None issued'], 'Issued by Cloud Club'],
+            ['insurance', 'Insurance', ov, e.coi ? 'Certificate uploaded ' + fmtL(e.coi.date) : 'No certificate yet'],
+            ['bank', 'Bank details', r && r.st === 'pending' ? ['am', 'Change pending'] : e.bank.verified ? ['ok', 'Verified'] : ['am', 'Not verified'], r && r.st === 'pending' ? 'Waiting for your approval' : 'Changes need a verification call']
+          ];
+          return `${items.length ? `<div class="obn act" style="display:block;margin-bottom:14px"><div class="tx"><b>${items.length} item${items.length > 1 ? 's' : ''} need${items.length > 1 ? '' : 's'} attention</b><small>${items.map(x => esc(x[0])).join(' · ')}</small></div></div>` : `<div class="obn ok" style="margin-bottom:14px"><div class="tx"><b>Nothing waiting</b><small>All required items are in order.</small></div></div>`}
+          <div class="dlist">${rows.map(([t, n, pl, m]) => dr(n, m, pl, `<button class="btn sm" data-a="ctab" data-v="${t}">Open</button>`)).join('')}</div>
+          <p class="hint" style="margin-top:12px">W-2 employees: ${e.w2 === null ? 'not answered' : e.w2 ? 'yes' : 'no'} · Active engagement this year: ${e.active ? 'yes' : 'no'}</p>`;
+        },
+        agreements: () => `<div class="dsec">Company agreements</div><div class="dlist">${dr('Subcontractor agreement', e.sub ? 'Signed by ' + esc(e.sub.by) + (e.sub.email ? ' (' + esc(e.sub.email) + ')' : '') + ' on ' + fd(e.sub.date) + '. Valid until replaced.' : 'Not signed yet. It can be signed before the first engagement.', e.sub ? ['ok', 'Signed'] : ['am', 'Not signed'], e.sub ? vb('Subcontractor Agreement - ' + v.company + '.pdf') : '')}${dr('Mutual NDA', 'Keeps client and project information confidential', ['ok', 'Signed'], vb('Mutual NDA - ' + v.company + '.pdf'))}</div>
+          <div class="dsec">Statements of work, extensions and change orders</div><div class="dlist">${sows.length ? sows.map(([pr, cl]) => dr('SOW · ' + esc(pr), esc(cl) + ' · signed by both sides', ['ok', 'Signed'], vb('SOW - ' + pr + '.pdf'))).join('') : '<p class="hint" style="margin:0">No engagements yet. A new SOW is signed for every engagement.</p>'}</div>`,
+        tax: () => `<div class="dsec">${w9n} · ${CY}</div>
+          ${w9cur ? `<div class="dlist">${dr(esc(e.w9.file), 'Uploaded ' + fmtL(e.w9.date) + (e.w9.note ? ' · Note sent: ' + esc(e.w9.note) : ''), e.w9.st === 'verified' ? ['ok', 'Verified'] : e.w9.st === 'rejected' ? ['am', 'New form requested'] : ['', 'Pending review'], vb(e.w9.file))}</div>
+          <div class="rv"><input class="in" id="cw9_note" placeholder="If something is wrong, say what (needed to request a new form)"><button class="btn sm" data-a="cw9ok" data-v="${v.id}">Mark verified</button><button class="btn sm" data-a="cw9no" data-v="${v.id}">Request new form</button></div>` : `<p class="hint" style="margin:0">${e.active ? 'Not uploaded for ' + CY + '. A new one is due each calendar year the vendor has an active engagement.' : 'Not due yet. The vendor has no active engagement this year.'}</p>`}
+          ${e.w9hist.length ? `<div class="dsec">Previous years</div><div class="dlist">${e.w9hist.map(h => dr(w9n + ' · ' + h.year, esc(h.file) + ' · uploaded ' + fmtL(h.date), ['', 'Previous year'], vb(h.file))).join('')}</div>` : ''}
+          <div class="dsec">1099-NEC</div><div class="dlist">${e.n1099.length ? e.n1099.slice().sort((a, b) => b.year - a.year).map(f => dr('1099-NEC · Tax year ' + f.year, esc(f.file), ['ok', 'Issued'], vb(f.file))).join('') : '<p class="hint" style="margin:0">None issued yet. Accounting decides whether one applies.</p>'}</div>
+          <div class="rv" style="margin-top:10px"><select class="in" id="c1099_y" style="width:auto">${[CY - 1, CY - 2].map(y => `<option>${y}</option>`).join('')}</select><button class="btn sm" data-a="c1099" data-v="${v.id}">Issue 1099-NEC for the vendor to download</button></div>`,
+        insurance: () => `<div class="dsec">Certificate of insurance</div><div class="dlist">${e.coi ? dr(esc(e.coi.file), 'Uploaded ' + fmtL(e.coi.date) + (e.coiPending ? ' · Renewal: the current coverage stays valid until it expires' : '') + ' · W-2 employees: ' + (e.w2 === null ? 'not answered' : e.w2 ? 'yes' : 'no'), e.coiPending ? ['am', 'Renewal to review'] : null, vb(e.coi.file, 'View certificate')) : '<p class="hint" style="margin:0">No certificate uploaded yet. Valid insurance must be on file before services begin; it doesn’t block consultant invitations.</p>'}</div>
+          ${e.reqCoi ? `<p class="hint" style="margin:8px 0 0">Open request to vendor: ${esc(e.reqCoi)}</p>` : ''}
+          <div class="rv"><input class="in" id="cmp_req" placeholder="Ask for an updated certificate, e.g. policy renewed or limits raised"><button class="btn sm" data-a="creq" data-v="${v.id}">Request updated certificate</button></div>
+          <div class="dsec">Coverage review</div>${COMPE.COVS.map(cov).join('')}
+          <div style="margin-top:14px"><button class="btn primary" data-a="csave" data-v="${v.id}" ${e.coi ? '' : 'disabled'}>Save coverage review</button></div>
+          <p class="hint" style="margin-top:10px">“Compliant” only when every applicable coverage is verified and current. Reminders to the vendor go out 30, 15 and 7 days before expiry.</p>`,
+        bank: () => `${e.nameChange ? `<div class="obn act" style="display:block;margin-bottom:12px"><div class="tx"><b>Legal name changed</b><small>${esc(e.nameChange.from)} → ${esc(e.nameChange.to)} on ${fd(e.nameChange.date)}. Bank verification was reset. Verify the details again below.</small></div></div>` : ''}
+          <p class="hint" style="margin:0 0 8px">${e.bank.verified ? 'Verified. The vendor can only change these through a request and a verification call.' : 'Not verified yet.'}</p>${!e.bank.verified ? `<button class="btn sm" data-a="cbv" data-v="${v.id}">Mark bank details verified</button>` : ''}
+          ${r && r.st === 'pending' ? `<div class="obn act" style="display:block;margin-top:10px"><div class="tx"><b>Change request · ${esc(r.reason)}</b><small>New: ${esc(r.d.bankname)}, ${esc(r.d.bstreet)}, ${esc(r.d.bcity)}, ${esc(r.d.bstate)} ${esc(r.d.bzip)} · ${esc(r.d.accttype)} · account ••••${esc(r.d.bank)}${r.d.routing4 ? ' · routing •••••' + esc(r.d.routing4) : ''}<br>Requested by ${esc(r.by || 'unknown')}${r.byEmail ? ' (' + esc(r.byEmail) + ')' : ''} on ${fmtL(r.at)}<br>Verification call: ${esc(r.call.date)}, ${esc(r.call.time)}</small>
+            <div class="obn ${(() => { const d = x => String(x || '').replace(/\D/g, ''); return d(r.call.phone) !== d(e.prevPhone ? e.prevPhone.n : r.onFile) || e.prevPhone ? 'act' : '' })()}" style="display:block;margin-top:8px"><div class="tx"><b>Call the number we had on file ${e.prevPhone ? 'before it was changed' : ''}: ${esc((e.prevPhone ? e.prevPhone.n : r.onFile) || 'none on file')}</b><small>Phone typed in this request: ${esc(r.call.phone)}${(() => { const d = x => String(x || '').replace(/\D/g, ''); return d(r.call.phone) !== d(e.prevPhone ? e.prevPhone.n : r.onFile) ? ' <b>(different from the number on file. Do not use it.)</b>' : '' })()}${e.prevPhone ? '<br><b>The account phone number was changed on ' + fd(e.prevPhone.date) + ' (previously ' + esc(e.prevPhone.n || 'none') + '). Verify through a contact you already trust.</b>' : ''}</small></div></div></div>
+            <label style="display:flex;gap:8px;margin:10px 0;font-size:13px;cursor:pointer"><input type="checkbox" id="cb_call"> I called the number already on file (not the one typed in the request) and verified this change</label>
+            <div class="rv"><input class="in" id="cb_note" placeholder="Reason, if you reject"><button class="btn primary sm" data-a="cbok" data-v="${v.id}">Approve change</button><button class="btn sm" data-a="cbno" data-v="${v.id}">Reject</button></div></div>` : r ? `<p class="hint" style="margin-top:8px">Last change request: ${r.st}.</p>` : ''}`
+      };
+      return `<div class="dov${ENTER}" data-a="closeBg"><aside class="drawer wide" role="dialog" aria-label="${esc(v.company)} forms and compliance"><div class="dh"><span class="av">${esc(ini(v.company))}</span><div><h2>${esc(v.company)}</h2><p>Forms &amp; compliance · ${esc(v.name)}</p>${cpill(ov)}</div><button class="x" data-a="close" aria-label="Close">×</button></div>
+      <div class="ctabs" role="tablist">${CTABS.map(([k, l]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-a="ctab" data-v="${k}">${l}${attn[k] ? '<i></i>' : ''}</button>`).join('')}</div>
+      <div class="db">${body[tab]()}</div></aside></div>`;
+    }
     let ENTER = '';
     function render() {
       ENTER = S.enter ? ' enter' : ''; const pe = ENTER; S.enter = false;
-      const T = { overview: 'Overview', candidates: 'Candidates', clients: 'Clients', vendors: 'Vendors', invites: 'Invitations', offers: 'Offers', settings: 'Settings' };
+      const T = { overview: 'Overview', candidates: 'Candidates', clients: 'Clients', vendors: 'Vendors', invites: 'Invitations', offers: 'Offers', invoices: 'Invoices', compliance: 'Forms & Compliance', settings: 'Settings' };
       const badge = { invites: pending().length, offers: OFFERS.filter(o => (oWait(o) || {}).who === 'cc').length };
-      const pg = KIND[S.view] ? people(S.view) : S.view === 'invites' ? invitesView() : S.view === 'offers' ? offersView() : S.view === 'settings' ? settings() : overview();
+      const pg = KIND[S.view] ? people(S.view) : S.view === 'invites' ? invitesView() : S.view === 'offers' ? offersView() : S.view === 'invoices' ? invoicesView() : S.view === 'compliance' ? complianceView() : S.view === 'settings' ? settings() : overview();
       $('#app').innerHTML = `<aside class="side ${S.collapsed ? 'c' : ''}">
         <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${IC.chev}</button></div>
         <div class="lbl">Admin</div>
@@ -867,7 +1141,7 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
         <div class="profrow"><div class="prof" style="cursor:default"><span class="av">${esc(ini(ADMIN.name))}</span><span class="who"><b>${esc(ADMIN.name)}</b><i>Super admin</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${IC.out}</button></div>
       </aside>
       <main class="main"><div class="top">Admin&nbsp;/&nbsp;<b>${T[S.view]}</b></div><div class="page${pe}">${pg}</div></main>
-      ${S.drawer ? drawer() : ''}${S.offer ? offerDrawer() : ''}${S.modal ? modal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
+      ${S.drawer ? drawer() : ''}${S.offer ? offerDrawer() : ''}${S.inv ? invDrawer() : ''}${S.cmp ? compDrawer() : ''}${S.modal ? modal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
       const si = $('[data-search]'); if (si && S._fs) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); S._fs = false }
     }
     let tt; const toast = m => { S.toast = m; render(); clearTimeout(tt); tt = setTimeout(() => { S.toast = ''; render() }, 2400) };
@@ -888,9 +1162,9 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       (MSGS[m.id] = MSGS[m.id] || []).unshift({ s: m.s.trim(), b: m.b.trim(), d: day(0), f: m.files.map(f => f.name) }); save('cca_msgs', MSGS);
       const p = ALL.find(x => x.id === m.id); S.modal = null; toast('Email sent to ' + p.name);
     }
-    const closeAll = () => { S.modal = null; S.drawer = null; S.offer = null; render() };
+    const closeAll = () => { S.modal = null; S.drawer = null; S.offer = null; S.inv = null; S.cmp = null; S.isel = []; render() };
     document.addEventListener('click', ev => {
-      const go = ev.target.closest('[data-go]'); if (go) { S.view = go.dataset.go; S.q = ''; S.f = 'all'; S.drawer = null; S.offer = null; S.enter = true; render(); return }
+      const go = ev.target.closest('[data-go]'); if (go) { S.view = go.dataset.go; S.q = ''; S.f = 'all'; S.drawer = null; S.offer = null; S.inv = null; S.cmp = null; S.enter = true; render(); return }
       const el = ev.target.closest('[data-a]'); if (!el) return;
       const a = el.dataset.a, v = el.dataset.v;
       if (a === 'closeBg') { if (ev.target !== el) return; if (S.modal) { S.modal = null; render() } else closeAll() }
@@ -907,6 +1181,47 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       else if (a === 'ntog') { S.nopen[v] = !S.nopen[v]; render() }
       else if (a === 'nall') { const K = S.view === 'clients' ? CLIENTS.map(x => x.id) : (S.view === 'candidates' ? ['indep'] : []).concat(VENDORS.map(x => x.id)), on = !K.every(k => S.nopen[k]); K.forEach(k => S.nopen[k] = on); render() }
       else if (a === 'open') { S.drawer = v; S.enter = true; render() }
+      else if (a === 'copen') { S.cmp = v; S.ctab = 'overview'; S.enter = true; render() }
+      else if (a === 'ctab') { S.ctab = v; render(); const d = document.querySelector('.drawer'); if (d) d.scrollTop = 0; const db = document.querySelector('.drawer .db'); if (db) db.scrollTop = 0 }
+      else if (a === 'cdl') toast('Downloaded ' + v)
+      else if (a === 'cview') toast('Opening ' + v)
+      else if (a === 'cw9ok' || a === 'cw9no') {
+        const ve = VENDORS.find(x => x.id === v), k = COMPE.slug(ve.company), e = COMPE.get(k), note = ($('#cw9_note') || {}).value || '';
+        if (a === 'cw9no' && !note.trim()) { toast('Say what is wrong so the vendor can fix it'); return }
+        e.w9.st = a === 'cw9ok' ? 'verified' : 'rejected'; e.w9.note = a === 'cw9ok' ? '' : note.trim(); COMPE.put(k, e); toast(a === 'cw9ok' ? 'W-9 verified' : 'New form requested') }
+      else if (a === 'c1099') { const ve = VENDORS.find(x => x.id === v), k = COMPE.slug(ve.company), e = COMPE.get(k), y = +$('#c1099_y').value; if (e.n1099.some(f => f.year === y)) { toast('A ' + y + ' form is already issued'); return } e.n1099.push({ year: y, file: '1099-NEC-' + y + '-' + k.slice(0, 12) + '.pdf' }); COMPE.put(k, e); toast('1099-NEC for ' + y + ' is available to the vendor') }
+      else if (a === 'cbv') { const ve = VENDORS.find(x => x.id === v), k = COMPE.slug(ve.company), e = COMPE.get(k); e.bank.verified = true; e.nameChange = null; COMPE.put(k, e); toast('Bank details verified') }
+      else if (a === 'cbok' || a === 'cbno') {
+        const ve = VENDORS.find(x => x.id === v), k = COMPE.slug(ve.company), e = COMPE.get(k), r = e.bank.req;
+        if (a === 'cbok') { if (!($('#cb_call') || {}).checked) { toast('Confirm the verification call before approving'); return } r.st = 'approved'; e.bank.verified = true; e.nameChange = null; COMPE.put(k, e); toast('Change approved. It takes effect on the vendor’s account') }
+        else { const note = ($('#cb_note') || {}).value || ''; if (!note.trim()) { toast('Add a reason for rejecting'); return } r.st = 'rejected'; r.note = note.trim(); COMPE.put(k, e); toast('Change request rejected') } }
+      else if (a === 'creq') {
+        const note = $('#cmp_req').value.trim(); if (!note) { toast('Write what you need from the vendor'); return }
+        const ve = VENDORS.find(x => x.id === v), k = COMPE.slug(ve.company), e = COMPE.get(k); e.reqCoi = note; COMPE.put(k, e); toast('Request sent to ' + ve.name) }
+      else if (a === 'csave') {
+        const ve = VENDORS.find(x => x.id === v), k = COMPE.slug(ve.company), e = COMPE.get(k), today = COMPE.dOff(0), errs = [];
+        COMPE.COVS.forEach(c => {
+          if (COMPE.status(e, c.id) === 'na') return;
+          const n0 = errs.length, g = f => ($('#cv_' + c.id + '_' + f) || {}).value || '', x = { carrier: g('carrier').trim(), policy: g('policy').trim(), eff: g('eff'), exp: g('exp'), dec: g('dec'), note: g('note').trim(), lim: c.lim.map((l, i) => +g('lim' + i) || 0), ai: c.id === 'cgl' ? !!($('#cv_cgl_ai') || {}).checked : true };
+          if (x.dec === 'verified') {
+            if (!x.carrier || !x.policy) errs.push(c.n + ': carrier and policy number are needed to verify');
+            else if (!x.exp || x.exp < today) errs.push(c.n + ': the policy is expired or has no expiration date');
+            else if (c.min.some((m, i) => x.lim[i] < m)) errs.push(c.n + ': limits are below the required minimum. Mark it Insufficient coverage');
+            else if (c.id === 'cgl' && !x.ai) errs.push(c.n + ': OSU Solutions LLC must be named as additional insured');
+          } else if ((x.dec === 'insufficient' || x.dec === 'correction') && !x.note) errs.push(c.n + ': add a note telling the vendor what to fix');
+          if (errs.length > n0) x.dec = '';
+          if (x.dec === 'verified') x.note = '';
+          e.cov[c.id] = Object.assign(e.cov[c.id] || {}, x);
+        });
+        if (errs.length) { COMPE.put(k, e); toast(errs[0] + '. Your entries are saved as pending review.'); return }
+        if (e.reqCoi && COMPE.COVS.every(c => ['na'].includes(COMPE.status(e, c.id)) || (e.cov[c.id] || {}).dec === 'verified')) e.reqCoi = '';
+        e.coiPending = false; COMPE.put(k, e); toast('Review saved · ' + COMPE.overall(e)[1]) }
+      else if (a === 'iopen') { S.inv = v; S.isel = []; S.enter = true; render() }
+      else if (a === 'ipdf') toast('Invoice ' + v + ' downloaded as PDF')
+      else if (a === 'isave') {
+        const nm = $('#iv_name').value.trim(), no = $('#iv_no').value.trim(); if (!nm || !no) { toast('Enter an invoice name and number'); return }
+        if (allInv().some(x => x.no === no && x.key !== v)) { toast('Invoice number ' + no + ' is already used'); return }
+        IVS.names[v] = nm; IVS.nums[v] = no; saveIV(); S.inv = no; toast('Invoice updated') }
       else if (a === 'oopen') { S.offer = v; S.enter = true; render() }
       else if (a === 'operson') { S.offer = null; S.drawer = v; S.enter = true; render() }
       else if (/^o_(review|send|remind|status|withdraw)$/.test(a)) openOM(a, v)
@@ -924,6 +1239,13 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       else if (a === 'signout') location.href = 'index.html';
     });
     document.addEventListener('change', ev => {
+      const mv = ev.target.dataset && ev.target.dataset.ilmove;
+      if (mv && ev.target.value) {
+        const all = allInv(), cur = all.find(x => x.no === S.inv), val = ev.target.value;
+        if (val === '__new') { IVS.grp[mv] = 'S' + Date.now().toString(36); saveIV(); const n = allInv().find(x => x.lines.some(l => l.id === mv)); S.inv = cur.no; toast('Moved to new invoice ' + n.no) }
+        else { const tgt = all.find(x => x.key === val); IVS.grp[mv] = tgt.key.split('|').slice(4).join('|'); saveIV(); S.inv = allInv().find(x => x.no === cur.no) ? cur.no : tgt.no; toast('Moved to ' + tgt.no) }
+        return;
+      }
       if (ev.target.id !== 'm_file' || !S.msg) return;
       const sz = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
       let tot = S.msg.files.reduce((n, f) => n + f.bytes, 0); delete S.err.f;
@@ -946,9 +1268,9 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       if (t.dataset.k && S.modal === 'form') { S.form[t.dataset.k] = t.value; if (S.err[t.dataset.k]) { delete S.err[t.dataset.k]; const fl = t.closest('.fld'); fl.classList.remove('err'); const m = fl.querySelector('.em'); if (m) m.remove() } }
     });
     document.addEventListener('keydown', ev => {
-      if (ev.key === 'Escape' && (S.modal || S.drawer || S.offer)) { if (S.modal) { S.modal = null; render() } else closeAll() }
+      if (ev.key === 'Escape' && (S.modal || S.drawer || S.offer || S.inv || S.cmp)) { if (S.modal) { S.modal = null; render() } else closeAll() }
       if (ev.key === 'Enter' && S.modal === 'form' && ev.target.matches('input')) { ev.preventDefault(); send() }
-      if (ev.key === 'Enter' && ev.target.matches('tr.rw, li.lk, .nc[data-v], .stat.clk')) { const d = ev.target.dataset; if (d.a === 'oopen') S.offer = d.v; else if (d.a === 'filter') S.f = d.v; else { S.drawer = d.v; S.offer = null } S.enter = true; render() }
+      if (ev.key === 'Enter' && ev.target.matches('tr.rw, li.lk, .nc[data-v], .stat.clk')) { const d = ev.target.dataset; if (d.a === 'iopen') { S.inv = d.v; S.isel = [] } else if (d.a === 'oopen') S.offer = d.v; else if (d.a === 'filter') S.f = d.v; else { S.drawer = d.v; S.offer = null } S.enter = true; render() }
     });
     render();
   </script>
