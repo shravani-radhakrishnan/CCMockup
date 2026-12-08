@@ -4513,7 +4513,7 @@
       state.finished = true;
       if (state.flow === 'hiring') {
         try { localStorage.setItem('cc_hiring_profile', JSON.stringify(a)); } catch (e) { }
-        renderRedirect(label, 'client-portal.html?new=1'); return;
+        renderRedirect(label, 'client-portal.html?type=client&new=1'); return;
       }
       if (state.flow === 'vendor') {
         try {
@@ -4522,7 +4522,7 @@
           /* a new vendor starts clean: drop team, photo and notification state left by an earlier session */
           ['cc_vendor_team', 'cc_vendor_team_v2', 'ccv_av', 'ccv_read', 'ccv_prefs'].forEach(k => localStorage.removeItem(k));
         } catch (e) { }
-        renderRedirect('your vendor dashboard', 'vendor-portal.html?new=1'); return;
+        renderRedirect('your vendor dashboard', 'client-portal.html?type=vendor&new=1'); return;
       }
       if (state.flow === 'candidate') {
         if (a._inv) setInviteStatus(a._inv, 'active');
@@ -4639,7 +4639,7 @@
       if (bad) { (bad.startsWith('Enter a valid') ? document.getElementById('loginEmail') : document.getElementById('loginPassword')).focus(); return; }
       btn.disabled = true; btn.firstChild.textContent = 'Signing you in… ';
       const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      const dest = /^admin/i.test(em) ? 'admin-portal.html' : /lumen/i.test(em) ? 'vendor-portal.html?account=lumen' : /^vendor/i.test(em) ? 'vendor-portal.html' : 'client-portal.html';
+      const dest = /^admin/i.test(em) ? 'admin-portal.html' : /lumen/i.test(em) ? 'client-portal.html?type=vendor&account=lumen' : /^vendor/i.test(em) ? 'client-portal.html?type=vendor' : 'client-portal.html?type=client';
       setTimeout(() => { window.location.href = dest; }, rm ? 80 : 700);
     }
     document.getElementById('loginSubmit').addEventListener('click', doLogin);
