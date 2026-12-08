@@ -334,6 +334,13 @@
     .opg { display: flex; gap: 3px; margin-top: 7px } .opg i { width: 14px; height: 4px; border-radius: 2px; background: var(--track) } .opg i.ok { background: var(--ok) } .opg i.cur { background: var(--amber) } .opg i.bad { background: var(--danger) }
     .ivt th, .ivt td { padding: 9px 6px !important; white-space: normal !important; min-width: 0 !important; max-width: none !important; font-size: 12.5px } .ivt td:nth-child(5), .ivt td:nth-child(6), .ivt td:nth-child(7) { white-space: nowrap !important }
 
+
+    .dpage { background: #fff; color: #262b2f; border: 1px solid var(--line-2); border-radius: 6px; padding: 28px 32px; box-shadow: 0 2px 10px rgba(20, 28, 34, .08); max-height: 56vh; overflow: auto }
+    :root[data-theme=dark] .dpage { background: #f4f6f7 }
+    .dpage h4 { margin: 0 0 6px; font-size: 16px } .dpage p { margin: 0 0 10px; font-size: 13px; color: #495259 } .dpage .dpt { font-size: 12.5px; margin: 14px 0 6px }
+    .dpage i { display: block; height: 7px; border-radius: 4px; background: #e3e8eb; margin: 8px 0 }
+    .dpt2 { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0 } .dpt2 td, .dpt2 th { border-bottom: 1px solid #e3e8eb; padding: 7px 6px; text-align: left; vertical-align: top } .dpt2 th { font-weight: 700; color: #68727a; font-size: 11.5px } .dpt2 td:first-child { color: #68727a; width: 34% }
+    .dpsig { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px } .dpsig > div { border-top: 1.5px solid #262b2f; padding-top: 6px } .dpsig small { display: block; color: #68727a; font-size: 11.5px } .dpsig b { font-family: "Brush Script MT", cursive; font-size: 17px; font-weight: 400 }
     .ctabs { flex: none; display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--line-2); overflow-x: auto; position: sticky; top: 0; background: var(--surface); z-index: 2 }
     .ctabs button { background: none; border: 0; padding: 12px 12px; font: inherit; font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; position: relative }
     .ctabs button.on { color: var(--ink); border-bottom-color: var(--slate-d, #3d5a73) } .ctabs button i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-left: 6px; vertical-align: middle }
@@ -1125,6 +1132,27 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       <div class="ctabs" role="tablist">${CTABS.map(([k, l]) => `<button role="tab" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}" data-a="ctab" data-v="${k}">${l}${attn[k] ? '<i></i>' : ''}</button>`).join('')}</div>
       <div class="db">${body[tab]()}</div></aside></div>`;
     }
+
+    /* document preview (a stand-in for the real PDF) */
+    function cdocModal() {
+      const v = VENDORS.find(x => x.id === S.cmp) || { company: 'Vendor', name: '' }, e = S.cmp ? cEnt(v) : COMPE.get(''), f = S.cdoc, fd = COMPE.fd, CY = COMPE.CY;
+      const t = /W-?9|W-?8/i.test(f) ? 'tax' : /1099/.test(f) ? 'n1099' : /COI|certificate|insurance/i.test(f) ? 'coi' : /SOW/i.test(f) ? 'sow' : /NDA/i.test(f) ? 'nda' : /Subcontractor/i.test(f) ? 'sub' : 'doc';
+      const title = f.replace(/\.pdf$/i, '').replace(/ - /g, ' · ').replace(/-/g, ' '), line = (w = 100) => `<i style="width:${w}%"></i>`;
+      const sig = (a, b) => `<div class="dpsig"><div><small>${esc(v.company)}</small><b>${a}</b></div><div><small>Cloud Club</small><b>${b}</b></div></div>`;
+      const body = {
+        sub: () => `<h4>Subcontractor Agreement</h4><p>between <b>Cloud Club</b> and <b>${esc(v.company)}</b></p><p class="dpt">1. Services. The Subcontractor provides consulting personnel to Cloud Club clients under a Statement of Work for each engagement.</p>${line()}${line(92)}<p class="dpt">2. Payment. Cloud Club pays approved hours at the rates in each Statement of Work, on the payment terms stated there.</p>${line()}${line(70)}<p class="dpt">3. Insurance and tax forms. The Subcontractor keeps the required insurance and a current W-9 on file.</p>${line(88)}${sig(e.sub ? esc(e.sub.by) + '<small>' + fd(e.sub.date) + '</small>' : 'Not signed', 'Authorized signatory<small>' + fd(e.sub ? e.sub.date : COMPE.dOff(0)) + '</small>')}`,
+        nda: () => `<h4>Mutual Non-Disclosure Agreement</h4><p>between <b>Cloud Club</b> and <b>${esc(v.company)}</b></p><p class="dpt">Each party keeps the other’s confidential information, including client and project details, private and uses it only for the engagement.</p>${line()}${line(94)}${line(60)}${sig(esc(e.sub ? e.sub.by : 'Authorized signatory') + '<small>' + fd(COMPE.dOff(-45)) + '</small>', 'Authorized signatory<small>' + fd(COMPE.dOff(-45)) + '</small>')}`,
+        sow: () => `<h4>Statement of Work</h4><p>${esc(title.replace(/^SOW\s*/, ''))} · ${esc(v.company)}</p><table class="dpt2"><tr><td>Scope</td><td>Delivery of the services described for this engagement</td></tr><tr><td>Term</td><td>Per the engagement start and end dates</td></tr><tr><td>Rates</td><td>Per the agreed pay rate</td></tr><tr><td>Payment terms</td><td>Per the invoice schedule</td></tr></table>${line()}${line(80)}${sig('Signed<small>both sides</small>', 'Signed<small>both sides</small>')}`,
+        tax: () => `<h4>${e.foreign ? 'Form W-8' : 'Form W-9'} · Request for Taxpayer Identification Number</h4><table class="dpt2"><tr><td>Name</td><td>${esc(v.company)}</td></tr><tr><td>Tax classification</td><td>${e.foreign ? 'Foreign entity' : 'Limited liability company'}</td></tr><tr><td>Taxpayer ID</td><td>••-•••${esc(String(COMPE.slug(v.company)).length * 137 % 10000).padStart(4, '0')}</td></tr><tr><td>Tax year</td><td>${e.w9 && e.w9.year ? e.w9.year : CY}</td></tr><tr><td>Status</td><td>${e.w9 && e.w9.st === 'verified' ? 'Verified by Cloud Club' : 'Waiting for review'}</td></tr></table>${line(70)}`,
+        n1099: () => { const y = (/(20\d\d)/.exec(f) || [0, CY - 1])[1]; return `<h4>Form 1099-NEC · Tax year ${y}</h4><p>Nonemployee compensation, issued by Cloud Club</p><table class="dpt2"><tr><td>Payer</td><td>Cloud Club</td></tr><tr><td>Recipient</td><td>${esc(v.company)}</td></tr><tr><td>Box 1, nonemployee compensation</td><td>$—  (shown on the real form)</td></tr></table>${line(80)}` },
+        coi: () => `<h4>Certificate of Insurance</h4><p>Insured: <b>${esc(v.company)}</b> · Certificate holder: Cloud Club · uploaded ${e.coi ? fd(e.coi.date) : '—'}</p><table class="dpt2"><tr><th>Coverage</th><th>Carrier</th><th>Policy</th><th>Limits</th><th>Expires</th></tr>${COMPE.COVS.map(c => { const x = e.cov[c.id] || {}, st = COMPE.status(e, c.id); return st === 'na' ? `<tr><td>${c.n}</td><td colspan="4">Not applicable</td></tr>` : `<tr><td>${c.n}</td><td>${esc(x.carrier || '—')}</td><td>${esc(x.policy || '—')}</td><td>${x.lim && x.lim.length ? x.lim.map(COMPE.m).join(' / ') : '—'}</td><td>${x.exp ? fd(x.exp) : '—'}</td></tr>` }).join('')}</table><p class="dpt">Additional insured: ${e.cov.cgl && e.cov.cgl.ai ? 'OSU Solutions LLC is named.' : 'OSU Solutions LLC is not yet named.'}</p>`,
+        doc: () => `<h4>${esc(title)}</h4>${line()}${line(90)}${line(75)}${line(95)}${line(60)}`
+      }[t]();
+      return `<div class="mov${ENTER}" style="z-index:80" data-a="cdocclose"><div class="modal" style="max-width:680px" role="dialog" aria-label="${esc(title)}"><div class="mh"><div><h2>${esc(title)}</h2><p>${esc(v.company)} · preview</p></div><button class="x" data-a="cdocclose" aria-label="Close">×</button></div>
+      <div class="mb"><div class="dpage">${body}</div><p class="hint" style="margin-top:10px">This is a preview. Download for the full document.</p></div>
+      <div class="mf"><button class="btn" data-a="cdocclose">Close</button><button class="btn primary" data-a="cdl" data-v="${esc(f)}">Download</button></div></div></div>`;
+    }
+
     let ENTER = '';
     function render() {
       ENTER = S.enter ? ' enter' : ''; const pe = ENTER; S.enter = false;
@@ -1141,7 +1169,7 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
         <div class="profrow"><div class="prof" style="cursor:default"><span class="av">${esc(ini(ADMIN.name))}</span><span class="who"><b>${esc(ADMIN.name)}</b><i>Super admin</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${IC.out}</button></div>
       </aside>
       <main class="main"><div class="top">Admin&nbsp;/&nbsp;<b>${T[S.view]}</b></div><div class="page${pe}">${pg}</div></main>
-      ${S.drawer ? drawer() : ''}${S.offer ? offerDrawer() : ''}${S.inv ? invDrawer() : ''}${S.cmp ? compDrawer() : ''}${S.modal ? modal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
+      ${S.drawer ? drawer() : ''}${S.offer ? offerDrawer() : ''}${S.inv ? invDrawer() : ''}${S.cmp ? compDrawer() : ''}${S.cdoc ? cdocModal() : ''}${S.modal ? modal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
       const si = $('[data-search]'); if (si && S._fs) { si.focus(); si.setSelectionRange(si.value.length, si.value.length); S._fs = false }
     }
     let tt; const toast = m => { S.toast = m; render(); clearTimeout(tt); tt = setTimeout(() => { S.toast = ''; render() }, 2400) };
@@ -1184,7 +1212,8 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       else if (a === 'copen') { S.cmp = v; S.ctab = 'overview'; S.enter = true; render() }
       else if (a === 'ctab') { S.ctab = v; render(); const d = document.querySelector('.drawer'); if (d) d.scrollTop = 0; const db = document.querySelector('.drawer .db'); if (db) db.scrollTop = 0 }
       else if (a === 'cdl') toast('Downloaded ' + v)
-      else if (a === 'cview') toast('Opening ' + v)
+      else if (a === 'cview') { S.cdoc = v; S.enter = true; render() }
+      else if (a === 'cdocclose') { if (ev.target !== el && el.classList.contains('mov')) return; S.cdoc = null; render() }
       else if (a === 'cw9ok' || a === 'cw9no') {
         const ve = VENDORS.find(x => x.id === v), k = COMPE.slug(ve.company), e = COMPE.get(k), note = ($('#cw9_note') || {}).value || '';
         if (a === 'cw9no' && !note.trim()) { toast('Say what is wrong so the vendor can fix it'); return }
@@ -1268,6 +1297,7 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       if (t.dataset.k && S.modal === 'form') { S.form[t.dataset.k] = t.value; if (S.err[t.dataset.k]) { delete S.err[t.dataset.k]; const fl = t.closest('.fld'); fl.classList.remove('err'); const m = fl.querySelector('.em'); if (m) m.remove() } }
     });
     document.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape' && S.cdoc) { S.cdoc = null; render(); return }
       if (ev.key === 'Escape' && (S.modal || S.drawer || S.offer || S.inv || S.cmp)) { if (S.modal) { S.modal = null; render() } else closeAll() }
       if (ev.key === 'Enter' && S.modal === 'form' && ev.target.matches('input')) { ev.preventDefault(); send() }
       if (ev.key === 'Enter' && ev.target.matches('tr.rw, li.lk, .nc[data-v], .stat.clk')) { const d = ev.target.dataset; if (d.a === 'iopen') { S.inv = d.v; S.isel = [] } else if (d.a === 'oopen') S.offer = d.v; else if (d.a === 'filter') S.f = d.v; else { S.drawer = d.v; S.offer = null } S.enter = true; render() }

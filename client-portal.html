@@ -11675,6 +11675,8 @@
     :root[data-theme=dark] .brandlogo .lg-d { display: block }
     .side.c .brandlogo { width: 40px; height: 28px; overflow: hidden }
     .side.c .brandlogo img { height: 28px; max-width: none }
+
+    i.av, .av { font-style: normal }
 </style>
 <style data-for="vendor">
     :root {
@@ -12529,6 +12531,18 @@
     .dcsig { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px } .dcsig > div { border-top: 2px solid var(--line-2); padding-top: 8px } .dcsig small { display: block; color: var(--muted); font-size: 12px }
 
     .pill.dg { background: var(--danger-tint, #fbe9e7); color: var(--danger, #c0392b) }
+
+    .prow { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) 120px max-content }
+    .pact { flex-wrap: nowrap; gap: 8px } .pact .btn, .pact summary { white-space: nowrap }
+    .dcbtn { display: inline-flex; align-items: center; gap: 6px } .dcbtn svg { width: 15px; height: 15px; flex: none }
+    .dcn { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 2px; border-radius: 9px; background: var(--amber); color: #fff; font-size: 11px; font-weight: 700; font-style: normal; line-height: 1 }
+    @media (max-width: 1280px) { .prow { grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) 110px } .pact { grid-column: 1 / -1; justify-content: flex-start } }
+    @media (max-width: 1000px) { .prow { grid-template-columns: minmax(0, 1fr) auto } .pact { flex-wrap: wrap } }
+
+    i.av, .av { font-style: normal }
+
+    details.dch { margin: -6px 0 10px 46px; padding: 0; font-size: 12.5px } details.dch summary { cursor: pointer; color: var(--muted); padding: 2px 0 } details.dch[open] { background: var(--track); border-radius: 10px; padding: 6px 0 6px 12px; margin-bottom: 12px }
+    details.dch .dcv { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; color: var(--muted); border-top: 1px solid var(--line-2) } details.dch .dcv:first-of-type { border-top: 0 }
 </style>
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -15474,7 +15488,7 @@
      <div class="mini prb"><div class="bar" style="flex:1"><i style="transform:scaleX(${p[2] / 100})"></i></div><b>${p[2]}%</b></div>
      <span class="pill ${p[5] === undefined ? 'ok' : p[5]}">${p[6] || 'On track'}</span>
      <div class="pact"><details class="hc"><summary>${f.cons.length} consultant${f.cons.length > 1 ? 's' : ''}</summary><div class="hcl">${f.cons.map(id => `<span><i class="av">${ini(vcn(id))}</i>${esc(vcn(id))}</span>`).join('')}</div></details>
-      <button class="btn sm" data-a="tsopen" data-v="${esc(p[0])}">${IC.clock} Hours</button><button class="btn sm ${docsFor(p[0]).some(d => d.st === 'you') ? 'primary' : ''}" data-a="docopen" data-v="${esc(p[0])}">${IC.doc} Documents &amp; Agreements${docsFor(p[0]).some(d => d.st === 'you') ? ' · ' + docsFor(p[0]).filter(d => d.st === 'you').length + ' to sign' : ''}</button></div></div>`
+      <button class="btn sm" data-a="tsopen" data-v="${esc(p[0])}">${IC.clock} Hours</button>${(n => `<button class="btn sm dcbtn ${n ? 'primary' : ''}" data-a="docopen" data-v="${esc(p[0])}" ${n ? `title="${n} document${n > 1 ? 's' : ''} waiting for your signature"` : ''}>${IC.doc}<span>Documents &amp; Agreements</span>${n ? `<i class="dcn" aria-label="${n} to sign">${n}</i>` : ''}</button>`)(docsFor(p[0]).filter(d => d.st === 'you').length)}</div></div>`
         }).join('')}</div>` : ''}
   </section>`}).join('')}</div>`
     }
@@ -15685,9 +15699,8 @@
     }
     function docRow(d) {
       const st = DOC_ST[d.st], by = d.by ? ` · signed by ${esc(d.by.n)} on ${esc(d.by.d)}` : '';
-      return `<div class="dcrow"><span class="dci">${IC.doc}</span><div class="dct"><b>${esc(d.name)}</b><small>${d.type} · ${d.ver} · ${d.date}${by}</small>
-  ${d.hist.length ? `<details class="dch"><summary>Earlier versions (${d.hist.length})</summary>${d.hist.map(h => `<div class="dcv"><span>${h[0]} · ${h[1]} · ${h[2]}</span><button class="btn sm" data-a="docdl" data-v="${esc(d.name + ' ' + h[0])}">Download</button></div>`).join('')}</details>` : ''}</div>
-  <span class="pill ${st[0]}"><i></i>${st[1]}</span><div class="dcb">${d.st === 'you' ? `<button class="btn sm primary" data-a="docsign" data-v="${d.id}">Review &amp; sign</button>` : ''}<button class="btn sm" data-a="docview" data-v="${d.id}">View</button><button class="btn sm" data-a="docdl" data-v="${esc(d.name)}">Download</button></div></div>`;
+      return `<div class="dcrow"><span class="dci">${IC.doc}</span><div class="dct"><b>${esc(d.name)}</b><small>${d.type} · ${d.ver} · ${d.date}${by}</small></div>
+  <span class="pill ${st[0]}"><i></i>${st[1]}</span><div class="dcb">${d.st === 'you' ? `<button class="btn sm primary" data-a="docsign" data-v="${d.id}">Review &amp; sign</button>` : ''}<button class="btn sm" data-a="docview" data-v="${d.id}">View</button><button class="btn sm" data-a="docdl" data-v="${esc(d.name)}">Download</button></div></div>${d.hist.length ? `<details class="dch"><summary>Earlier versions (${d.hist.length})</summary>${d.hist.map(h => `<div class="dcv"><span>${h[0]} · ${h[1]} · ${h[2]}</span><button class="btn sm" data-a="docdl" data-v="${esc(d.name + ' ' + h[0])}">Download</button></div>`).join('')}</details>` : ''}`;
     }
     function vDocs() {
       const t = S.dv, f = pinfo(t), L = docsFor(t), need = L.filter(d => d.st === 'you'), pj = L.filter(d => d.sc === 'p'), cn = L.filter(d => d.sc === 'c');
