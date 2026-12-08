@@ -11679,6 +11679,17 @@
     i.av, .av { font-style: normal }
 </style>
 <style data-for="vendor">
+.cpg{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}@media(max-width:900px){.cpg{grid-template-columns:1fr}}
+.cps h4{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}.cpl{padding:6px 0;border-bottom:1px dashed var(--line)}.cpl small{color:var(--muted)}
+.cpav{width:56px;height:56px;border-radius:14px;font-size:19px;font-style:normal}
+.cpb{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--slate-d,#1f5d85);color:var(--slate-d,#1f5d85);border-radius:99px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.cpb svg{width:13px;height:13px}
+.cpc{padding:16px 20px}.cpc h3{margin:0 0 6px}.cpc .cpx{padding:10px 14px}.cpc .cpt{margin-top:6px}
+.cpc .cpt span{background:var(--slate-t,rgba(31,93,133,.1));color:var(--slate-d,#1f5d85);font-weight:600;border:1px solid rgba(31,93,133,.22)}
+.cpn{color:var(--muted);font-size:12.5px;line-height:1.5}.cpx{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cpt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cpt span{padding:6px 13px;border-radius:99px;background:var(--bg-2,#f3f4f6);font-size:12.5px}
+.cptl{position:relative;padding-left:22px}.cptl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}.cptl>div{position:relative;padding-bottom:18px}.cptl>div::before{content:'';position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface,#fff);border:3px solid var(--slate-d,#1f5d85)}.cptl ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}.cptl small{color:var(--muted)}
+.cpg2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}.cpg2 small{display:block;color:var(--muted);font-size:12px}.cpg2 b{font-size:14px}
+
     :root {
       --brand: #547691; --brand-d: #3e566a; --brand-dd: #2c3e4c; --brand-h: #4d6d87;
       --brand-rgb: 84, 118, 145; --brand-d-rgb: 62, 86, 106; --brand-dd-rgb: 44, 62, 76;
@@ -15157,7 +15168,7 @@
 
     const S = { view: 'dashboard', theme: document.documentElement.dataset.theme || 'light', filter: 'all', q: '', modal: null, menu: null, form: {}, err: {}, mpos: { r: 0, y: 0 }, toast: '', hideBanner: DEMO || (SIGNED_UP && invites.length > 0), collapsed: false, avatar: '', pop: false, read: [], prefs: { accepted: 1, completed: 1, reminder: 1, digest: 0, tfa: 0 } };
     try { S.collapsed = localStorage.getItem('ccv_c' + NS) === '1'; S.avatar = localStorage.getItem('ccv_av' + NS) || ''; S.read = JSON.parse(localStorage.getItem('ccv_read' + NS) || '[]'); S.prefs = Object.assign(S.prefs, JSON.parse(localStorage.getItem('ccv_prefs' + NS) || '{}')) } catch (e) { }
-    const NAV = [['company', 'Company', IC.building], ['dashboard', 'Dashboard', IC.users], ['projects', 'Projects', IC.brief], ['hours', 'Hours', IC.clock], ['invoices', 'Invoices', IC.doc], ['payments', 'Payments', IC.dollar], ['compliance', 'Forms & Compliance', IC.folder], ['team', 'Team', IC.shield]];
+    const NAV = [['company', 'Company', IC.building], ['dashboard', 'Consultants', IC.users], ['projects', 'Projects', IC.brief], ['hours', 'Hours', IC.clock], ['invoices', 'Invoices', IC.doc], ['payments', 'Payments', IC.dollar], ['compliance', 'Forms & Compliance', IC.folder], ['team', 'Team', IC.shield]];
     S.as = null; S.tf = { text: '', role: 'recruiter', roles: {}, err: '' };
 
     /* ---------- team & access (first vendor sign-up = account admin) ---------- */
@@ -15271,7 +15282,38 @@
     function counts() { const c = { all: 0, invited: 0, onboarding: 0, active: 0 }; invites.filter(i => i.st !== 'revoked').forEach(i => { c.all++; c[i.st]++ }); return c }
     const rate = i => `$${i.rmin}–$${i.rmax}/hr`;
 
+    /* Consultant profile (vendor view): everything the consultant/Cloud Club maintains is visible but locked; the vendor edits only commercial details. */
+    const CPOOL = [
+      { r: 'Principal Cloud & Data Architect', spec: 'Architected a data platform across 9 countries', sum: 'Led two cloud data-platform migrations end to end.', sk: ['AWS', 'Snowflake', 'Databricks', 'Terraform', 'Python'], ind: ['Financial Services & Banking', 'Retail & E-commerce'], certs: ['AWS Solutions Architect – Professional', 'SnowPro Advanced Architect', 'Terraform Associate'], edu: ['B.S. Software Engineering — Arizona State University, 2010'], jobs: [['Principal Cloud & Data Architect', 'Harbor Retail Group', '2023 – Present', ['Architected a data platform across 9 countries', 'ML pipeline that cut forecasting error by 38%']], ['Senior Cloud Consultant', 'Meridian Bank', '2020 – 2023', ['Mentored 3 internal analysts into data engineers', 'Introduced delivery standards across 4 squads']], ['Data Engineer', 'Pinecrest Health', '2017 – 2020', ['Built claims ingestion on Snowflake']]] },
+      { r: 'Senior Salesforce Developer', spec: 'Large-scale Salesforce implementations', sum: 'Delivered Sales Cloud and Service Cloud rollouts for enterprise clients.', sk: ['Salesforce', 'Apex', 'LWC', 'MuleSoft', 'SOQL'], ind: ['Healthcare', 'Technology / Software / SaaS'], certs: ['Salesforce Platform Developer II', 'Salesforce Administrator'], edu: ['B.Tech Computer Science — Osmania University, 2012'], jobs: [['Senior Salesforce Developer', 'Orion Medical', '2022 – Present', ['Rolled out Service Cloud to 1,200 agents', 'Cut case handling time by 22%']], ['Salesforce Developer', 'Brightline Telecom', '2018 – 2022', ['Built 40+ Lightning components']]] },
+      { r: 'DevOps & Platform Engineer', spec: 'Kubernetes platforms and CI/CD', sum: 'Built internal developer platforms on Azure and AWS.', sk: ['Azure', 'Kubernetes', 'Terraform', 'GitHub Actions', 'Go'], ind: ['Technology / Software / SaaS', 'Logistics'], certs: ['CKA', 'Azure DevOps Engineer Expert'], edu: ['B.S. Information Systems — Georgia Tech, 2014'], jobs: [['Platform Engineer', 'Skyline Freight', '2021 – Present', ['Moved 60 services to Kubernetes', 'Deploy time from 3 days to 20 minutes']], ['DevOps Engineer', 'Cobalt Software', '2016 – 2021', ['Standardised pipelines across 12 teams']]] }
+    ];
+    CPOOL.forEach(x => { if (x.jobs.length < 5) x.jobs.push(['Consultant', 'Westbrook Advisory', '2014 – 2017', ['Delivered 6 client engagements across the full project lifecycle', 'Led weekly stakeholder reviews and status reporting']], ['Junior Developer', 'Altair Systems', '2011 – 2014', ['Built and supported internal line-of-business applications', 'Joined the on-call rotation and cut incident backlog by 30%']]) });
+    function cprofData(i) { let h = 0; for (const ch of i.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return CPOOL[h % CPOOL.length] }
+    function cprofile() {
+      const i = invites.find(x => x.id === S.cprof); if (!i) { S.cprof = null; return '' }
+      const d = cprofData(i), ok = i.st === 'active' || i.st === 'onboarding', ed = can('cons_edit');
+      const tags = a => `<div class="cpt">${a.map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+      const mid = (i.name.length * 7) % 9 + 88, yrs = 8 + (i.name.length % 9);
+      const side = `<div class="card cps"><div style="display:flex;gap:14px;align-items:center"><span class="av cpav">${esc(ini(i.name))}</span><div><b style="font:700 17px Manrope,sans-serif">${esc(i.name)}</b><div style="color:var(--muted)">${rate(i)} · ${i.type === 'FTE' ? 'Full-time employee' : 'Contractor'}</div></div></div>
+        <h4>Cloud Club relationship</h4><span class="cpb">${i.st === 'active' ? 'Active consultant' : STATUS[i.st] + ' consultant'}</span>${ok ? ' <span class="cpb">' + (IC.check || '') + ' Verified skills</span>' : ''}
+        <h4>Contact</h4><div class="cpl"><b>Email</b><br><small>${esc(i.email)}</small></div><div class="cpl"><b>Phone</b><br><small>${esc(i.phone || 'Not provided')}</small></div>
+        <h4>Work authorization</h4><div class="cpl"><b>${esc(i.auth)}</b>${i.authtype ? '<br><small>' + esc(i.authtype) + '</small>' : ''}</div>
+        <h4>Rate visibility</h4><div class="cpl"><b>${VIS[i.vis][0]}</b><br><small>${VIS[i.vis][1]}</small></div>
+        ${ok ? `<h4>Spoken languages</h4><div class="cpl"><b>English</b><br><small>Fluent</small></div>
+        <h4>Education</h4>${d.edu.map(x => `<div>${esc(x)}</div>`).join('')}
+        <h4>Certifications</h4><div style="font-weight:700;margin-bottom:8px">${d.certs.length} certification${d.certs.length === 1 ? '' : 's'}</div>${d.certs.map(x => `<div class="cpl">${esc(x)}</div>`).join('')}` : ''}</div>`;
+      const main = ok ? `<div style="display:grid;gap:16px;align-content:start">
+        <div class="card cpc"><h3>Experience overview</h3><small class="cpn" style="font-weight:700">ABOUT THE WORK</small><p style="margin:4px 0 10px"><b>Specialty:</b> ${esc(d.spec)}<br><br>${esc(d.sum)}</p><div class="cpx"><b>Industry experiences</b>${tags(d.ind)}</div></div>
+        <div class="card cpc"><h3>Technologies</h3><small class="cpn">Based on work experience</small><div style="margin-top:4px">${tags(d.sk)}</div></div>
+        <div class="card"><h3>Work experience</h3><div class="cptl">${(S.cexp ? d.jobs : d.jobs.slice(0, 2)).map(j => `<div><b>${esc(j[0])}</b><br><small>${esc(j[1])} · ${j[2]}</small><ul>${j[3].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>${d.jobs.length > 2 ? `<button class="btn sm" data-a="cexp">${S.cexp ? 'Show less' : `View full work experience (${d.jobs.length} roles)`}</button>` : ''}</div>
+        <div class="card"><h3>Availability &amp; engagement</h3><div class="cpg2"><div><small>Hours per week</small><b>40</b></div><div><small>Available from</small><b>Immediately</b></div><div><small>Work preference</small><b>Remote</b></div><div><small>Years of experience</small><b>${yrs}</b></div><div><small>Onboarded</small><b>${fmtD(i.sent)}</b></div><div><small>Profile completeness</small><b>${i.st === 'active' ? '100%' : '70%'}</b></div></div></div></div>`
+        : `<div class="card"><h3>Profile not available yet</h3><p class="cpn">${esc(i.name)} hasn’t completed onboarding. Their experience, technologies and work history will appear here once they do.</p></div>`;
+      return `<div class="ph"><div><h1>${ok ? esc(d.r) : esc(i.name)}</h1><p>${IC.pin || ''} US – Central${ok ? ' · ' + yrs + ' years of experience' : ''}</p></div><div class="r" style="display:flex;gap:12px"><button class="btn" data-a="cback">‹ Back</button>${ed ? `<button class="btn primary" data-a="edit" data-v="${i.id}">Edit details &amp; rate</button>` : ''}</div></div>
+      <div class="cpg">${side}${main}</div>`;
+    }
     function dashboard() {
+      if (S.cprof) { const h = cprofile(); if (h) return h }
       const c = counts();
       const rows = invites.filter(i => i.st !== 'revoked' && (S.filter === 'all' || i.st === S.filter) && (!S.q || (i.name + i.email).toLowerCase().includes(S.q.toLowerCase())));
       const banner = !S.hideBanner ? `<div class="banner"><span style="color:var(--slate-d)">${IC.mail}</span><div><h4>Welcome to Cloud Club, ${esc(VENDOR.admin.split(' ')[0])}.</h4><p>Invite your consultants to get started. Each one completes a short onboarding and is linked to ${esc(VENDOR.legal)} automatically. You can finish the rest of your company profile any time.</p></div><button class="x" data-a="hideBanner" aria-label="Dismiss">×</button></div>` : '';
@@ -15287,7 +15329,7 @@
     }
     function row(i, n) {
       const pend = i.st === 'invited';
-      return `<tr style="animation-delay:${n * .04}s"><td><div class="cn"><span class="av">${esc(ini(i.name))}</span><div><b>${esc(i.name)}</b><small>${esc(i.email)}</small></div></div></td>
+      return `<tr style="animation-delay:${n * .04}s"><td><div class="cn" data-a="cprof" data-v="${i.id}" style="cursor:pointer" title="View profile"><span class="av">${esc(ini(i.name))}</span><div><b>${esc(i.name)}</b><small>${esc(i.email)}</small></div></div></td>
         <td><span class="tag">${i.type}</span></td><td>${esc(i.auth)}${i.authtype ? `<span class="sub">${esc(i.authtype)}</span>` : ''}</td><td><b>${rate(i)}</b></td>
         <td><span class="vis">${i.vis === 'hidden' ? IC.eyeoff : IC.eye} ${VIS[i.vis][0]}</span></td>
         <td><span class="pill ${i.st}">${STATUS[i.st]}</span>${pend ? `<span class="sub">Sent ${fmtD(i.sent)}</span>` : ''}</td>
@@ -15870,7 +15912,7 @@
       applyBank(); ENTER = S.enter ? ' enter' : ''; S.enter = false;
       const ms = document.querySelector('.modal'), mt = ms ? ms.scrollTop : 0;
       if (!allowed(S.view)) S.view = NAV.map(n => n[0]).find(allowed) || 'settings';
-      const T = { dashboard: 'Dashboard', projects: 'Projects', hours: 'Hours', invoices: 'Invoices', payments: 'Payments', company: 'Company', compliance: 'Forms & Compliance', team: 'Team', settings: 'Settings' }, W = who();
+      const T = { dashboard: 'Consultants', projects: 'Projects', hours: 'Hours', invoices: 'Invoices', payments: 'Payments', company: 'Company', compliance: 'Forms & Compliance', team: 'Team', settings: 'Settings' }, W = who();
       $('#app').innerHTML = `<aside class="side ${S.collapsed ? 'c' : ''}">
         <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${IC.chev}</button></div>
 
@@ -15922,7 +15964,7 @@
       location.href = 'index.html?consultant_invite=' + id + (ACC ? '&account=' + ACC : '');
     }
     document.addEventListener('click', ev => {
-      const go = ev.target.closest('[data-go]'); if (go) { S.view = go.dataset.go; S.tsFrom = null; if (S.view === 'hours') S.ts = null; S.dv = null; S.sg = null; S.dvw = null; S.menu = null; S.pop = false; S.edit = null; S.enter = true; render(); return }
+      const go = ev.target.closest('[data-go]'); if (go) { S.view = go.dataset.go; S.tsFrom = null; if (S.view === 'hours') S.ts = null; S.dv = null; S.sg = null; S.dvw = null; S.cprof = null; S.menu = null; S.pop = false; S.edit = null; S.enter = true; render(); return }
       const el = ev.target.closest('[data-a]');
       if (!el) { if (S.menu || (S.pop && !ev.target.closest('.pop'))) { S.menu = null; S.pop = false; render() } return }
       const a = el.dataset.a, v = el.dataset.v;
@@ -15932,6 +15974,9 @@
       else if (a === 'close') { S.modal = null; render() }
       else if (a === 'pick') { S.form[el.dataset.k] = v; delete S.err[el.dataset.k]; render() }
       else if (a === 'submit') submit();
+      else if (a === 'cprof') { S.cprof = v; S.menu = null; S.enter = true; render(); window.scrollTo(0, 0) }
+      else if (a === 'cexp') { S.cexp = !S.cexp; render() }
+      else if (a === 'cback') { S.cexp = false; S.cprof = null; S.enter = true; render() }
       else if (a === 'filter') { S.filter = v; render() }
       else if (a === 'menu') { ev.stopPropagation(); const r = el.getBoundingClientRect(), up = r.bottom + 250 > innerHeight; S.mpos = { r: Math.round(innerWidth - r.right), up, y: Math.round(up ? innerHeight - r.top + 4 : r.bottom + 4) }; S.menu = S.menu === v ? null : v; render() }
       else if (a === 'resend') { invites.find(x => x.id === v).sent = day(0); persist(); toast('Invitation resent') }
