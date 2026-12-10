@@ -3805,6 +3805,7 @@
       text-align: right
     }
 
+    .tsrej { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--danger-tint); border: 1px solid rgba(180, 70, 47, .25) } .tsrej small { color: var(--muted); display: block } .tsrej p { margin: 4px 0 }
     .pill.sm {
       font-size: 10.5px;
       padding: 2px 8px
@@ -6432,6 +6433,51 @@
     :root[data-theme=dark] .brandlogo .lg-d { display: block }
     .side.c .brandlogo { width: 40px; height: 28px; overflow: hidden }
     .side.c .brandlogo img { height: 28px; max-width: none }
+
+
+.paytb tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--line) 50%, var(--surface)) }
+.paytb tbody tr:hover td { background: var(--slate-tint) }
+
+/* invoice filters, striped tables and status-tinted summary cards */
+.ivrw td:first-child { white-space: normal; min-width: 240px; max-width: 340px } .ivrw { cursor: pointer } .ivrw:focus-visible { outline: 2px solid var(--slate); outline-offset: -2px }
+.invfb { display: inline-flex; align-items: center; gap: 6px } .invfb.on { border-color: var(--slate); color: var(--slate-d) } .invfb em { font-style: normal; background: var(--slate); color: #fff; border-radius: 99px; min-width: 18px; height: 18px; display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; padding: 0 5px }
+.invfl { padding: 14px 18px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--line) 18%, var(--surface)) }
+.invfl-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 14px } .invfl-f { display: flex; flex-direction: column; gap: 4px } .invfl-f span { font-size: 12px; font-weight: 600; color: var(--muted) } .invfl-f .in { width: 100% }
+.invfl-a { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px }
+.invfc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line) }
+.invfc { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 99px; background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d); font-size: 12px } .invfc button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 15px; line-height: 1; width: 20px; height: 20px; border-radius: 50% } .invfc button:hover { background: color-mix(in srgb, var(--slate) 20%, transparent) }
+.invfc-clr { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline }
+.invst .stat { border: 1px solid color-mix(in srgb, var(--ac, var(--line)) 30%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--ac, transparent) 9%, var(--surface)), color-mix(in srgb, var(--ac, transparent) 3%, var(--surface))); padding: 18px 20px; box-shadow: 0 1px 2px color-mix(in srgb, var(--ac, #000) 8%, transparent) }
+.invst .stat small { display: flex; align-items: center; gap: 8px; font-size: 12.5px; letter-spacing: .01em } .invst .stat small::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ac, var(--faint)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac, var(--faint)) 20%, transparent); flex: none }
+.invst .stat b { font-size: 30px; letter-spacing: -.01em }
+.invst .stat:nth-child(1) { --ac: var(--ok) } .invst .stat:nth-child(2) { --ac: var(--ok) } .invst .stat:nth-child(3) { --ac: var(--slate) } .invst .stat:nth-child(4) { --ac: var(--amber) }
+.invst.a .stat:nth-child(1) { --ac: var(--ok) } .invst.a .stat:nth-child(2) { --ac: var(--faint) } .invst.a .stat:nth-child(4) { --ac: var(--slate) }
+.pill.bl { background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d) } :root[data-theme=dark] .pill.bl { color: var(--slate) }
+.paytb tbody tr:nth-child(even) td, .otb tbody tr:nth-child(even) td, .dpt2 tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--line) 50%, var(--surface)) }
+.paytb tbody tr:hover td, .otb tbody tr:hover td, .dpt2 tbody tr:hover td { background: var(--slate-tint) }
+.paytb tbody tr td.hl { background: var(--slate-tint) } .paytb.hrt tbody tr td.hl { background: transparent } .paytb.hrt tbody tr:nth-child(even) td.hl { background: color-mix(in srgb, var(--line) 50%, var(--surface)) } .paytb.hrt tbody tr:hover td.hl { background: var(--slate-tint) }
+
+.npay { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-bottom: 14px; border: 1px solid color-mix(in srgb, var(--slate) 28%, var(--line)); border-radius: var(--r, 14px); background: linear-gradient(90deg, color-mix(in srgb, var(--slate) 9%, var(--surface)), color-mix(in srgb, var(--slate) 3%, var(--surface))) }
+.npay .npi { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--slate) 16%, var(--surface)); color: var(--slate-d); flex: none } .npay .npi svg { width: 20px; height: 20px }
+.npay .npm { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 } .npay .npm small { font-size: 12.5px; font-weight: 600; color: var(--muted) } .npay .npm b { font: 800 26px Manrope, sans-serif; letter-spacing: -.01em } .npay .npm span { font-size: 13px; color: var(--muted) }
+.npay .npr { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12.5px; color: var(--muted) } .npay .npo { color: var(--danger); background: var(--danger-tint); border-radius: 99px; padding: 3px 10px; font-weight: 700 }
+.invst .stsub, .invst .stat span.stsub { display: block; font-size: 12px; color: var(--faint); margin-top: 2px }
+.exx { display: block; color: var(--muted) } .dgx { color: var(--danger) !important } .okx { color: var(--ok) !important } .amx { color: var(--amber) !important } .paytb td small.dgx, .paytb td small.okx, .paytb td small.amx { display: block }
+.ivlk { border: 0; background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d); border-radius: 6px; padding: 2px 8px; font: 600 12.5px inherit; cursor: pointer } .ivlk:hover { background: color-mix(in srgb, var(--slate) 22%, var(--surface)) }
+
+.ivrw td:nth-child(2) { white-space: normal; max-width: 140px } .paytb th { white-space: normal }
+
+/* invoice & payment status colours: one colour per status, shared by every portal */
+.pill.ivs-paid { background: var(--ok-tint); color: var(--ok) }
+.pill.ivs-partial { background: #efeafb; color: #6d4fc2 }
+.pill.ivs-open { background: #e4eefb; color: #2f64b5 }
+.pill.ivs-sched { background: var(--track, #eef1f3); color: var(--muted) }
+.pill.ivs-proc { background: #e0f3f6; color: #17808f }
+.pill.ivs-wait { background: var(--amber-tint); color: var(--amber, #b7791f) }
+.pill.ivs-over { background: var(--danger-tint); color: var(--danger, #b4462f) }
+:root[data-theme=dark] .pill.ivs-partial { background: #2c2541; color: #b9a5f5 }
+:root[data-theme=dark] .pill.ivs-open { background: #1f2d42; color: #8ab4ec }
+:root[data-theme=dark] .pill.ivs-proc { background: #17343a; color: #6fd0dc }
 </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
@@ -6491,7 +6537,7 @@
     const VEN = (ONB && ONB.vendor) || null;
     const ME = { first: (ONB && ONB.first) || 'John', last: (ONB && ONB.last) || 'Davis', email: (ONB && ONB.email) || 'john.davis@email.com' };
     ME.name = ME.first + ' ' + ME.last; ME.ini = ((ME.first[0] || '') + (ME.last[0] || '')).toUpperCase() || 'CC';
-    const NAV = [['profile', 'My Profile', IC.user], ['interviews', 'Interviews', IC.chat], ['offers', 'Offers', IC.offer], ['projects', 'Projects', IC.brief], ['payments', 'Payments', IC.dollar], ['referrals', 'Referrals', IC.users]];
+    const NAV = [['profile', 'My Profile', IC.user], ['interviews', 'Interviews', IC.chat], ['offers', 'Offers', IC.offer], ['projects', 'Projects', IC.brief], ['payments', 'Invoices & Payments', IC.dollar], ['referrals', 'Referrals', IC.users]];
     const NARROW = window.matchMedia('(max-width:1024px)');
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -6838,7 +6884,7 @@
   <div class="pl">${L.map((n, i) => `<button class="it" data-a="notif" data-v="${i}"><i class="dot ${n.u ? '' : 'rd'}"></i><div><b>${n.t}</b><span>${n.s}</span><small>${n.w}</small></div></button>`).join('')}</div></div>`
     }
 
-    const TITLES = { profile: 'My Profile', interviews: 'Interviews', offers: 'Offers', projects: 'Projects', timesheet: 'Timesheet', payments: 'Payments', referrals: 'Referrals', settings: 'Settings' };
+    const TITLES = { profile: 'My Profile', interviews: 'Interviews', offers: 'Offers', projects: 'Projects', timesheet: 'Timesheet', payments: 'Invoices & Payments', referrals: 'Referrals', settings: 'Settings' };
     const PT = { resume: 'CC Resume', logistics: 'Work Preferences', documents: 'Documents', references: 'References' };
     function crumb() { if (S.view === 'profile') return `My Profile / <b>${PT[S.ptab]}</b>`; if (S.view === 'timesheet') return 'Projects / <b>Timesheet</b>'; return `<b>${TITLES[S.view]}</b>` }
     const badge = k => k === 'interviews' && nInv() ? `<i class="bd">${nInv()}</i>` : k === 'offers' && nOff() ? `<i class="bd">${nOff()}</i>` : '';
@@ -7028,7 +7074,7 @@
     <div class="meta"><span>${IC.pin} Time zone <b>${o.loc}</b></span><span><b>${o.hpw}</b> hrs/week</span>${emp ? '' : `<span><b>$${o.rate}</b>/hr</span>`}<span>${fmtLong(o.start)} – ${fmtLong(o.end)}</span><span><b>${o.mode}</b></span></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${act ? `<button class="btn p" data-a="mopen" data-v="oacc:${o.id}">Accept offer</button><button class="btn" data-a="mopen" data-v="oreq:${o.id}">Request changes / Ask questions</button><button class="btn" data-a="mopen" data-v="decl:${o.id}">Decline offer</button>` : cs === 'ready' && !emp ? `<button class="btn p" data-a="mopen" data-v="osign:${o.id}">Review &amp; sign agreement</button>` : cs === 'awaitClient' && !emp && !cf ? `<button class="btn p" data-a="mopen" data-v="onb:${o.id}">Confirm contract details</button>` : `<button class="btn" data-a="csnext" data-v="${o.id}" title="Prototype only: simulates the next step happening on Cloud Club’s side">Preview next step</button>`}<span class="sp" style="flex:1"></span><button class="btn jdx-t" data-a="jdtog" data-v="of${o.id}" aria-expanded="${!!S.jd['of' + o.id]}">${IC.offer} ${S.jd['of' + o.id] ? 'Hide job details' : 'View job details'} <i>${S.jd['of' + o.id] ? '▴' : '▾'}</i></button></div>
   </div>${S.jd['of' + o.id] ? offerJd(o) : ''}` }).join('') : FRESH ? emptyCard(IC.offer, 'No offers yet', 'Offers arrive after a client interviews you. Complete your profile and work preferences so Cloud Club can start matching you.', `<button class="btn p" data-go="profile">Complete my profile</button>`) : `<div class="card" style="margin-bottom:20px"><div class="empty">No new offers right now. Keep your profile and work preferences up to date to get matched.</div></div>`}
-  <div class="card tw" style="margin-top:20px"><h3 style="padding:0 0 0">Offer history</h3><table style="margin-top:12px"><thead><tr><th>Role</th><th>Client</th><th>Terms</th><th>Dates</th><th>Status</th></tr></thead><tbody>
+  <div class="card tw" style="margin-top:20px"><h3 style="padding:0 0 0">Offer history</h3><table class="otb" style="margin-top:12px"><thead><tr><th>Role</th><th>Client</th><th>Terms</th><th>Dates</th><th>Status</th></tr></thead><tbody>
    ${old.map((o, i) => `<tr style="animation-delay:${i * .05}s"><td><b>${esc(o.role)}</b></td><td>${esc(o.co)}</td><td>${o.hpw} hrs/wk${viaEmployer() ? '' : ' · $' + o.rate + '/hr'}</td><td>${fmtLong(o.start)} – ${fmtLong(o.end)}</td><td><span class="pill ${o.st === 'accepted' ? 'ok' : o.st === 'withdrawn' ? 'am' : 'dg'}"><i></i>${o.st === 'accepted' ? 'Accepted' : o.st === 'withdrawn' ? 'Offer Withdrawn' : 'Offer Declined'}</span>${o.reason ? `<small style="display:block;color:var(--muted);margin-top:4px">${esc(o.reason)}</small>` : ''}</td></tr>`).join('') || '<tr><td colspan="5"><div class="empty">No past offers yet.</div></td></tr>'}</tbody></table></div>`
     }
 
@@ -7047,36 +7093,96 @@
     }
 
     function vTimesheet() {
-      const t = S.ts; if (!t) return vProjects(); const p = PROJ.find(x => x.id === t.p), maxW = maxWk(p), mon = addD(monOf(D(0)), t.w * 7), sun = addD(mon, 6), st = wkSt(p.id, mon), tot = wkSum(p.id, mon), lock = st !== 'draft' || p.st === 'Completed', td = iso(D(0));
+      const t = S.ts; if (!t) return vProjects(); const p = PROJ.find(x => x.id === t.p), maxW = maxWk(p), mon = addD(monOf(D(0)), t.w * 7), sun = addD(mon, 6), st = wkSt(p.id, mon), tot = wkSum(p.id, mon), lock = (st !== 'draft' && st !== 'changes') || p.st === 'Completed', td = iso(D(0));
       if (!t.d || iso(mon) > t.d || iso(sun) < t.d) t.d = (iso(mon) <= td && td <= iso(sun)) ? td : iso(mon);
       const days = [...Array(7)].map((_, i) => addD(mon, i)), ents = S.logs[p.id + '|' + t.d] || [], selD = pd(t.d), fut = t.d > td;
       const weeks = [...Array(14)].map((_, i) => { const m = addD(monOf(D(0)), -i * 7), h = wkSum(p.id, m); return { m, h, st: wkSt(p.id, m) } }).filter(w => iso(w.m) >= iso(monOf(pd(p.start))) && iso(w.m) <= p.end);
-      const SP = { draft: ['', 'Draft'], submitted: ['pu', 'Hours submitted — waiting for approval'], approved: ['ok', 'Week hours have been approved'] };
+      const SP = { draft: ['', 'Draft'], submitted: ['am', 'Hours submitted — waiting for approval'], approved: ['ok', 'Week hours have been approved'], changes: ['dg', 'Needs correction'] };
       return `<div class="ph"><div><button class="tsback" data-a="tsback">‹ Projects</button><h1>${esc(p.t)}</h1><p class="tsmeta"><span><b>Start date</b> ${fmtLong(p.start)}</span><span><b>End date</b> ${fmtLong(p.end)}</span><span><b>Est. hours/week</b> ${p.hpw}</span><span><b>Rate</b> $${p.rate}/hr</span></p></div></div>
   <div class="card ts"><div class="ptabs" style="margin-bottom:0"><button class="${t.tab === 'log' ? 'on' : ''}" data-a="tstab" data-v="log">Work log</button><button class="${t.tab === 'bill' ? 'on' : ''}" data-a="tstab" data-v="bill">Billable hours</button></div>
   ${t.tab === 'log' ? `<div class="wkn"><button class="btn sm" data-a="tswk" data-v="-1" ${iso(addD(mon, -7)) < iso(monOf(pd(p.start))) ? 'disabled' : ''}>‹ Previous week</button><b>${dShort(mon)} – ${dShort(sun)}, ${sun.getFullYear()}</b><button class="btn sm" data-a="tswk" data-v="1" ${t.w >= maxW ? 'disabled' : ''}>Next week ›</button><button class="btn sm" data-a="tswk" data-v="max" ${t.w === maxW ? 'disabled' : ''}>${p.st === 'Active' ? 'This week' : 'Last week'}</button></div>
    <div class="tsdays">${days.map(d => { const k = iso(d), h = (S.logs[p.id + '|' + k] || []).reduce((a, e) => a + e.h, 0); return `<div class="${k === t.d ? 'sel' : ''} ${k > td ? 'fut' : ''}" data-a="tsday" data-v="${k}" tabindex="0" role="button"><small>${d.toLocaleDateString('en-US', { weekday: 'short' })}</small><b>${dShort(d)}</b><em>${h ? fmtH(h) : '—'}</em></div>` }).join('')}<div class="tt"><small>Week</small><b>${fmtH(tot)}</b><em>total</em></div></div>
    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h4 class="tsh" style="margin:0;flex:1">${dFull(selD)}</h4><button class="btn p sm" data-a="mopen" data-v="entry" ${lock || fut ? 'disabled' : ''} title="${lock ? 'This week is locked' : fut ? 'You can’t log future days' : ''}">${IC.plus} Log hours</button></div>
    <div class="tsents">${ents.length ? ents.map((e, i) => `<div class="ent"><div><b>${esc(e.task)}</b>${[].concat(e.tech || []).length ? `<small>Technologies: ${esc([].concat(e.tech).join(', '))}</small>` : ''}${e.note ? `<small>${esc(e.note)}</small>` : ''}</div><span class="h">${fmtH(e.h)}</span><span class="eb"><button class="ib" data-a="mopen" data-v="entry:${i}" ${lock ? 'disabled' : ''} aria-label="Edit">${IC.edit}</button><button class="ib dg" data-a="entdel" data-v="${i}" ${lock ? 'disabled' : ''} aria-label="Delete">${IC.trash}</button></span></div>`).join('') + `<div class="tse tot"><span class="tsd">Day total</span><span class="tst"></span><b class="h">${fmtH(ents.reduce((a, e) => a + e.h, 0))}</b></div>` : `<div class="empty">${fut ? 'This day hasn’t happened yet.' : 'No hours logged for this day.'}</div>`}</div>
-   <div class="tsact"><span class="pill ${SP[st][0]}"><i></i>${SP[st][1]}</span><span class="sp"></span>${st === 'draft' ? `<small style="color:var(--muted)">Week total ${fmtH(tot)}</small><button class="btn p" data-a="tssubmit" ${tot ? '' : 'disabled'}>Submit week hours</button>` : st === 'submitted' ? `<button class="btn" data-a="tsapprove">Simulate client approval</button>` : ''}</div>`
-          : `<div class="tw"><table><thead><tr><th>Work week</th><th>Hours</th><th>Rate</th><th>Gross</th><th>Status</th></tr></thead><tbody>${weeks.map((w, i) => `<tr style="animation-delay:${i * .04}s"><td><b>${dShort(w.m)} – ${dShort(addD(w.m, 6))}</b></td><td>${fmtH(w.h)}</td><td>$${p.rate}</td><td><b>${money(w.h * p.rate)}</b></td><td><span class="pill ${SP[w.st][0]}"><i></i>${w.st === 'draft' ? 'Draft' : w.st === 'submitted' ? 'Awaiting approval' : 'Approved'}</span></td></tr>`).join('') || '<tr><td colspan="5"><div class="empty">No hours yet.</div></td></tr>'}</tbody></table></div>
+   ${st === 'changes' ? `<div class="tsrej"><small>Note from ${esc(p.co)}</small><p>Tuesday’s hours don’t match the QA task. Please correct and resubmit.</p><small>Correct the hours below and submit this week again.</small></div>` : ''}
+   <div class="tsact"><span class="pill ${SP[st][0]}"><i></i>${SP[st][1]}</span><span class="sp"></span>${st === 'draft' || st === 'changes' ? `<small style="color:var(--muted)">Week total ${fmtH(tot)}</small><button class="btn p" data-a="tssubmit" ${tot ? '' : 'disabled'}>${st === 'changes' ? 'Resubmit week hours' : 'Submit week hours'}</button>` : st === 'submitted' ? `<button class="btn" data-a="tsreject">Simulate client rejection</button><button class="btn" data-a="tsapprove">Simulate client approval</button>` : ''}</div>`
+          : `<div class="tw"><table><thead><tr><th>Work week</th><th>Hours</th><th>Rate</th><th>Gross</th><th>Status</th></tr></thead><tbody>${weeks.map((w, i) => `<tr style="animation-delay:${i * .04}s"><td><b>${dShort(w.m)} – ${dShort(addD(w.m, 6))}</b></td><td>${fmtH(w.h)}</td><td>$${p.rate}</td><td><b>${money(w.h * p.rate)}</b></td><td><span class="pill ${SP[w.st][0]}"><i></i>${w.st === 'draft' ? 'Draft' : w.st === 'submitted' ? 'Awaiting approval' : w.st === 'changes' ? 'Needs correction' : 'Approved'}</span></td></tr>`).join('') || '<tr><td colspan="5"><div class="empty">No hours yet.</div></td></tr>'}</tbody></table></div>
    <small style="color:var(--muted)">Approved weeks are grouped into one invoice and appear under Payments.</small>`}</div>`
     }
 
     /* ================= PAYMENTS ================= */
     const PAYS = FRESH ? [] : (() => {
       const m0 = monOf(D(0)), R = []; let n = 0;
-      [[PROJ[1], -11], [PROJ[1], -10], [PROJ[1], -9], [PROJ[1], -8], [PROJ[1], -7], [PROJ[1], -6], [PROJ[1], -5], [PROJ[0], -3], [PROJ[0], -2]].forEach(([p, w], i, a) => { const mon = addD(m0, w * 7), h = p.id === 'p2' ? p.hpw : p.hpw, pay = addD(mon, 13); n++; R.push({ no: 'CCI-' + String(n).padStart(4, '0'), p: p.t, co: p.co, rate: p.rate, per: dShort(mon) + ' – ' + dShort(addD(mon, 6)) + ', ' + mon.getFullYear(), h, amt: h * p.rate, pay: dLong(pay), st: w === -2 ? 'Upcoming' : w === -3 && pay > D(0) ? 'Upcoming' : 'Received' }) });
+      [[PROJ[1], -11], [PROJ[1], -10], [PROJ[1], -9], [PROJ[1], -8], [PROJ[1], -7], [PROJ[1], -6], [PROJ[1], -5], [PROJ[0], -3], [PROJ[0], -2]].forEach(([p, w], i, a) => { const mon = addD(m0, w * 7), h = p.id === 'p2' ? p.hpw : p.hpw, pay = addD(mon, 13); n++; R.push({ no: 'CCI-' + String(n).padStart(4, '0'), p: p.t, co: p.co, rate: p.rate, per: dShort(mon) + ' – ' + dShort(addD(mon, 6)) + ', ' + mon.getFullYear(), h, amt: h * p.rate, pay: dLong(pay), pd: pay, ws: mon, we: addD(mon, 6), st: w === -2 ? 'Upcoming' : w === -3 && pay > D(0) ? 'Upcoming' : 'Received' }) });
       return R.reverse()
     })();
+    /* payments derived from the invoices: actual payments (including partial payments and one payment covering several invoices) and expected dates */
+    const CPM = (() => {
+      const T = D(0), asc = PAYS.slice().reverse(), pays = [], skip = new Set(), r2 = x => Math.round(x * 100) / 100; let n = 0;
+      const mk = (date, alloc) => { n++; pays.push({ id: 'PAY-' + (5000 + n), date, amt: r2(alloc.reduce((a, x) => a + x.amt, 0)), alloc }) };
+      asc.forEach((r, i) => {
+        if (skip.has(r.no) || r.st !== 'Received') return;
+        const nx = asc.slice(i + 1).find(x => x.st === 'Received' && !skip.has(x.no));
+        if (i % 4 === 1 && nx) { skip.add(nx.no); mk(nx.pd, [{ no: r.no, amt: r.amt }, { no: nx.no, amt: nx.amt }]) }
+        else if (i % 4 === 3) { const a = r2(r.amt * .6); mk(addD(r.pd, -4), [{ no: r.no, amt: a }]); mk(r.pd, [{ no: r.no, amt: r2(r.amt - a) }]) }
+        else mk(r.pd, [{ no: r.no, amt: r.amt }]);
+      });
+      const info = {}; PAYS.forEach(r => { info[r.no] = { paid: 0, last: null, pays: [], exp: r.st === 'Received' || r.pd > T ? r.pd : addD(T, 2), proc: r.pd <= T } });
+      pays.forEach(p => p.alloc.forEach(a => { const x = info[a.no]; x.paid = r2(x.paid + a.amt); x.pays.push(p); if (!x.last || p.date > x.last) x.last = p.date }));
+      PAYS.forEach(r => { const x = info[r.no]; x.bal = Math.max(0, r2(r.amt - x.paid)); x.pst = x.bal < .005 ? 'Paid' : x.paid > 0 ? 'Partially paid' : x.proc ? 'Processing' : 'Scheduled'; x.pays.sort((a, b) => a.date - b.date) });
+      const open = PAYS.filter(r => info[r.no].bal > 0).sort((a, b) => info[a.no].exp - info[b.no].exp), f = open[0], fd = f && info[f.no].exp, same = f ? open.filter(r => +info[r.no].exp === +fd) : [];
+      return { pays: pays.sort((a, b) => b.date - a.date), info, next: f ? { date: fd, n: same.length, amt: same.reduce((a, r) => a + info[r.no].bal, 0) } : null };
+    })();
+    /* invoice filters: billing period, client, project (combine with the status tabs) */
+    const PF = () => S.pay.fl = S.pay.fl || { per: 'all', sub: '', from: '', to: '', client: '', proj: '', open: false };
+    const pfOpts = per => {
+      const t = D(0), cy = t.getFullYear();
+      if (per === 'month') return Array.from({ length: 12 }, (_, i) => { const d = new Date(cy, t.getMonth() - i, 1); return [d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })] });
+      if (per === 'quarter') return Array.from({ length: 6 }, (_, i) => { let q = Math.floor(t.getMonth() / 3) - i, y = cy; while (q < 0) { q += 4; y-- } return [y + '-Q' + (q + 1), 'Q' + (q + 1) + ' ' + y] });
+      if (per === 'year') return [[String(cy), String(cy)]];
+      if (per === 'prev') return [1, 2, 3].map(i => [String(cy - i), String(cy - i)]);
+      return [];
+    };
+    const pfRange = f => {
+      if (f.per === 'custom') return [f.from ? pd(f.from) : null, f.to ? pd(f.to) : null];
+      if (f.per === 'all' || !f.sub) return null;
+      if (f.per === 'month') { const [y, m] = f.sub.split('-').map(Number); return [new Date(y, m - 1, 1), new Date(y, m, 0)] }
+      if (f.per === 'quarter') { const [y, q] = f.sub.split('-Q').map(Number); return [new Date(y, (q - 1) * 3, 1), new Date(y, q * 3, 0)] }
+      return [new Date(+f.sub, 0, 1), new Date(+f.sub, 11, 31)];
+    };
+    const pfMatch = (r, f) => { const g = pfRange(f); if (g && ((g[0] && r.we < g[0]) || (g[1] && r.ws > g[1]))) return false; return (!f.client || r.co === f.client) && (!f.proj || r.p === f.proj) };
+    const pfLabel = f => { if (f.per === 'all') return ''; if (f.per === 'custom') return 'Custom range'; const o = pfOpts(f.per).find(x => x[0] === f.sub); return o ? o[1] : '' };
+    const pfChips = f => { const a = []; if (f.per !== 'all') a.push(['per', 'Period', f.per === 'custom' ? (f.from ? dLong(pd(f.from)) : 'Any') + ' – ' + (f.to ? dLong(pd(f.to)) : 'Any') : pfLabel(f)]); if (f.client) a.push(['client', 'Client', f.client]); if (f.proj) a.push(['proj', 'Project', f.proj]); if (S.pay.f !== 'All') a.push(['st', 'Status', S.pay.f]); return a };
+    const pfSel = (k, label, val, opts, all) => `<label class="invfl-f"><span>${label}</span><select class="in" data-pff="${k}" aria-label="${label}">${all === '' ? '' : `<option value="">${all}</option>`}${opts.map(o => { const a = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(a[0])}" ${a[0] === val ? 'selected' : ''}>${esc(a[1])}</option>` }).join('')}</select></label>`;
+    const PSTC = { Paid: 'ivs-paid', Received: 'ivs-paid', 'Partially paid': 'ivs-partial', Processing: 'ivs-proc', Scheduled: 'ivs-sched', Upcoming: 'ivs-sched' };
+    const payDateCell = (r, x) => x.pst === 'Paid' ? `${dLong(x.last)}<small class="okx">Received${x.pays.length > 1 ? ' · ' + x.pays.length + ' payments' : ''}</small>` : x.pst === 'Partially paid' ? `${dLong(x.exp)}<small class="amx">Balance ${money(x.bal)} · expected</small>` : `${dLong(x.exp)}<small class="exx">${x.pst === 'Processing' ? 'Processing' : 'Expected'}</small>`;
+    function payDetail(r, showRate) {
+      const x = CPM.info[r.no], m = (l, v) => `<div style="min-width:150px"><small style="display:block;color:var(--muted);font-size:12px">${l}</small><b>${v}</b></div>`;
+      return `<div class="ph"><div><button class="btn sm" data-a="payback" style="margin-bottom:10px">‹ All invoices</button><h1>Invoice ${r.no}</h1><p>${esc(r.co)} · ${esc(r.p)} · ${r.per}</p></div><div class="r"><button class="btn" data-a="toast" data-v="Downloading ${r.no}.pdf">Download PDF</button></div></div>
+  <div class="card" style="margin-bottom:18px"><div style="display:flex;flex-wrap:wrap;gap:18px 32px">${m('Invoice number', r.no)}${m('Client', esc(r.co))}${m('Project', esc(r.p))}${m('Work period', r.per)}${m('Billable hours', r.h + ' hrs')}${showRate ? m('Pay rate', money(r.rate) + '/hr') : ''}${m('Gross payment', money(r.amt))}${m('Received to date', money(x.paid))}${m('Balance', money(x.bal))}${m('Payment status', `<span class="pill ${PSTC[x.pst] || 'ivs-sched'}"><i></i>${x.pst}</span>`)}</div></div>
+  <div class="card tw"><h3 style="padding:18px 12px 0;margin:0">Line items</h3><table class="paytb"><thead><tr><th>Consultant</th><th>Client</th><th>Project</th><th>Work period</th><th class="hl">Billable hours</th>${showRate ? '<th>Pay rate</th>' : ''}<th>Amount</th></tr></thead><tbody><tr><td><b>${esc(ME.name)}</b></td><td>${esc(r.co)}</td><td>${esc(r.p)}</td><td>${r.per}</td><td class="hl">${r.h} hrs</td>${showRate ? `<td>${money(r.rate)}/hr</td>` : ''}<td><b>${money(r.amt)}</b></td></tr></tbody></table></div>
+  <div class="card tw" style="margin-top:18px"><h3 style="padding:18px 12px 0;margin:0">Payments</h3><p style="padding:6px 12px 0;margin:0;color:var(--muted);font-size:13px">${x.pst === 'Paid' ? 'Paid in full on ' + dLong(x.last) + '.' : x.pst === 'Partially paid' ? 'Partially paid: ' + money(x.paid) + ' received, balance ' + money(x.bal) + ' expected ' + dLong(x.exp) + '.' : 'No payment received yet. Expected ' + dLong(x.exp) + '.'}</p>
+  <table class="paytb"><thead><tr><th>Payment</th><th>Date</th><th>Method</th><th>Applied to this invoice</th><th>Payment total</th><th>Status</th></tr></thead><tbody>${x.pays.length ? x.pays.map(p => { const a = p.alloc.find(z => z.no === r.no); return `<tr><td><b>${p.id}</b></td><td>${dLong(p.date)}</td><td>Bank transfer</td><td><b>${money(a.amt)}</b>${a.amt < r.amt - .005 ? '<small class="amx">Partial payment</small>' : ''}</td><td>${money(p.amt)}${p.alloc.length > 1 ? `<small style="display:block;color:var(--muted)">Also covers ${p.alloc.filter(z => z.no !== r.no).map(z => z.no).join(', ')}</small>` : ''}</td><td><span class="pill ok"><i></i>Received</span></td></tr>` }).join('') : '<tr><td colspan="6"><div class="empty">No payments yet.</div></td></tr>'}</tbody></table></div>`;
+    }
     function vPayments() {
-      const P = S.pay, showRate = !(S.lg.engage || []).some(x => x === 'C2C — Through My Employer' || x === 'C2C — Through Another Corporation'), projs = [...new Set(PAYS.map(r => r.p))], list = PAYS.filter(r => (P.f === 'All' || r.st === P.f) && (P.proj === 'All' || r.p === P.proj)), pages = Math.max(1, Math.ceil(list.length / P.per)); if (P.page >= pages) P.page = pages - 1; const rows = list.slice(P.page * P.per, P.page * P.per + P.per), sum = f => PAYS.filter(f).reduce((a, r) => a + r.amt, 0);
-      return `<div class="ph"><div><h1>Your Invoices &amp; Payments</h1><p>Track your billable hours, upcoming payments, and payment history. Download invoices for your records.</p></div></div>
-  <div class="grid g3 stagger" style="margin-bottom:20px">${[['Received to date', money(sum(r => r.st === 'Received'))], ['Upcoming', money(sum(r => r.st === 'Upcoming'))], ['Billable hours', PAYS.reduce((a, r) => a + r.h, 0)]].map(s => `<div class="card stat"><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>
+      const P = S.pay, FL = PF(), showRate = !(S.lg.engage || []).some(x => x === 'C2C — Through My Employer' || x === 'C2C — Through Another Corporation');
+      const open = P.open && PAYS.find(r => r.no === P.open); if (open) return payDetail(open, showRate);
+      const base = PAYS.filter(r => pfMatch(r, FL)), list = base.filter(r => P.f === 'All' || r.st === P.f), pages = Math.max(1, Math.ceil(list.length / P.per)); if (P.page >= pages) P.page = pages - 1;
+      const rows = list.slice(P.page * P.per, P.page * P.per + P.per), I = CPM.info, sum = f => base.filter(f).reduce((a, r) => a + r.amt, 0), pt = pfLabel(FL) ? ' · ' + pfLabel(FL) : '';
+      const paid = base.reduce((a, r) => a + I[r.no].paid, 0), bal = base.reduce((a, r) => a + I[r.no].bal, 0), nx = CPM.next;
+      const hist = CPM.pays.filter(p => p.alloc.some(x => base.some(r => r.no === x.no))).slice(0, 8);
+      const chips = pfChips(FL), projs = [...new Set(PAYS.map(r => r.p))], clients = [...new Set(PAYS.map(r => r.co))];
+      const nfl = chips.length;
+      return `<div class="ph"><div><h1>Invoices &amp; Payments</h1><p>Track your billable hours, expected and received payments, and payment history. Download invoices for your records.</p></div></div>
+  ${FRESH ? '' : `<div class="npay"><span class="npi">${IC.dollar}</span><div class="npm"><small>Next expected payment</small><b>${nx ? money(nx.amt) : 'Nothing due'}</b><span>${nx ? dLong(nx.date) + ' · ' + nx.n + ' invoice' + (nx.n === 1 ? '' : 's') : 'All invoices are paid'}</span></div><div class="npr">${S.payd.bank ? `<small>Paid to ${esc(S.payd.bank)} ${esc((S.payd.acct || '').slice(-4) ? '••' + S.payd.acct.slice(-4) : '')}</small>` : ''}<button class="btn sm" data-a="mopen" data-v="bank">Payment details</button></div></div>`}
+  <div class="grid g4 stagger invst" style="margin-bottom:20px">${[['Total invoiced' + pt, money(sum(() => true)), base.length + ' invoice' + (base.length === 1 ? '' : 's')], ['Received to date' + pt, money(paid), hist.length + ' payment' + (hist.length === 1 ? '' : 's')], ['Awaiting payment' + pt, money(bal), nx ? 'Next ' + dShort(nx.date) : 'Nothing due'], ['Billable hours' + pt, base.reduce((a, r) => a + r.h, 0), 'Across ' + new Set(base.map(r => r.p)).size + ' project' + (new Set(base.map(r => r.p)).size === 1 ? '' : 's')]].map(s => `<div class="card stat"><small>${s[0]}</small><b>${s[1]}</b><span class="stsub">${s[2]}</span></div>`).join('')}</div>
   ${FRESH ? emptyCard(IC.dollar, 'No invoices yet', 'Once the client approves your weekly hours they are grouped into one invoice and appear here with the expected pay date.', `<button class="btn" data-a="mopen" data-v="bank">Add payment details</button><button class="btn p" data-go="projects">Go to projects</button>`) : ''}
-  <div class="card tw" ${FRESH ? 'hidden' : ''}><div class="payf">${['All', 'Upcoming', 'Received'].map(f => `<button class="fchip ${P.f === f ? 'active' : ''}" data-a="payf" data-v="${f}">${f}</button>`).join('')}<span style="flex:1"></span><label style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)">Project<select class="in" style="height:32px;width:auto;padding:0 28px 0 10px" data-payproj><option>All</option>${projs.map(x => `<option ${P.proj === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label></div>
-  <table class="paytb"><thead><tr><th>Invoice number</th><th>Client</th><th>Project</th><th>Work period</th><th class="hl">Billable hours</th>${showRate ? '<th>Pay rate</th>' : ''}<th>Gross payment</th><th>Anticipated pay date</th><th>Status</th><th></th></tr></thead><tbody>${rows.length ? rows.map((r, i) => `<tr style="animation-delay:${i * .05}s"><td><b>${r.no}</b></td><td>${esc(r.co)}</td><td>${esc(r.p)}</td><td>${r.per}</td><td class="hl">${r.h} hrs</td>${showRate ? `<td>${money(r.rate)}/hr</td>` : ''}<td><b>${money(r.amt)}</b></td><td>${r.pay}</td><td><span class="pill ${r.st === 'Received' ? 'ok' : 'am'}"><i></i>${r.st}</span></td><td><button class="ib" data-a="toast" data-v="Downloading ${r.no}.pdf" aria-label="Download invoice">${IC.down}</button></td></tr>`).join('') : '<tr><td colspan="10"><div class="empty">No invoices match these filters.</div></td></tr>'}</tbody></table>
-  <div class="payp"><label>Rows per page <select class="in" data-payper>${[5, 10].map(n => `<option ${P.per === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span>${list.length ? P.page * P.per + 1 : 0}–${Math.min(list.length, P.page * P.per + P.per)} of ${list.length}</span><button class="btn sm" data-a="paypg" data-v="-1" ${P.page <= 0 ? 'disabled' : ''} aria-label="Previous page">‹</button><button class="btn sm" data-a="paypg" data-v="1" ${P.page >= pages - 1 ? 'disabled' : ''} aria-label="Next page">›</button></div></div>`
+  <div class="card tw" ${FRESH ? 'hidden' : ''}><div class="payf">${['All', 'Upcoming', 'Received'].map(f => `<button class="fchip ${P.f === f ? 'active' : ''}" data-a="payf" data-v="${f}">${f}</button>`).join('')}<span style="flex:1"></span><button class="btn sm invfb ${FL.open || nfl ? 'on' : ''}" data-a="payfl" aria-expanded="${!!FL.open}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filters${nfl ? `<em>${nfl}</em>` : ''}</button></div>
+  ${FL.open ? `<div class="invfl"><div class="invfl-g">${pfSel('per', 'Billing period', FL.per, [['all', 'All time'], ['month', 'Month'], ['quarter', 'Quarter'], ['year', 'Year'], ['prev', 'Previous years'], ['custom', 'Custom date range']], '')}${pfOpts(FL.per).length ? pfSel('sub', FL.per === 'month' ? 'Month' : FL.per === 'quarter' ? 'Quarter' : 'Year', FL.sub, pfOpts(FL.per), '') : ''}${FL.per === 'custom' ? `<label class="invfl-f"><span>From</span><input class="in" type="date" data-pff="from" value="${esc(FL.from)}"></label><label class="invfl-f"><span>To</span><input class="in" type="date" data-pff="to" value="${esc(FL.to)}"></label>` : ''}${clients.length > 1 || FL.client ? pfSel('client', 'Client', FL.client, clients, 'All clients') : ''}${pfSel('proj', 'Project', FL.proj, projs, 'All projects')}${pfSel('st', 'Status', P.f, ['Upcoming', 'Received'], 'All statuses')}</div><div class="invfl-a"><button class="btn sm" data-a="payflc">Clear all</button><button class="btn sm p" data-a="payfl">Done</button></div></div>` : ''}
+  ${chips.length ? `<div class="invfc-row">${chips.map(x => `<span class="invfc">${x[1]}: <b>${esc(x[2])}</b><button data-a="payflr" data-v="${x[0]}" aria-label="Remove ${x[1]} filter">×</button></span>`).join('')}<button class="invfc-clr" data-a="payflc">Clear all</button></div>` : ''}
+  <table class="paytb"><thead><tr><th>Invoice number</th><th>Client</th><th>Project</th><th>Work period</th><th class="hl">Billable hours</th>${showRate ? '<th>Pay rate</th>' : ''}<th>Gross payment</th><th>Payment date</th><th>Status</th><th></th></tr></thead><tbody>${rows.length ? rows.map((r, i) => `<tr class="ivrw" tabindex="0" role="button" data-a="payopen" data-v="${r.no}" style="animation-delay:${i * .05}s"><td><b>${r.no}</b></td><td>${esc(r.co)}</td><td>${esc(r.p)}</td><td>${r.per}</td><td class="hl">${r.h} hrs</td>${showRate ? `<td>${money(r.rate)}/hr</td>` : ''}<td><b>${money(r.amt)}</b></td><td>${payDateCell(r, I[r.no])}</td><td>${(() => { const ps = I[r.no] && I[r.no].pst, l = r.st === 'Received' ? 'Received' : ps === 'Partially paid' || ps === 'Processing' ? ps : r.st; return `<span class="pill ${PSTC[l] || 'ivs-sched'}"><i></i>${l}</span>` })()}</td><td><button class="ib" data-a="toast" data-v="Downloading ${r.no}.pdf" aria-label="Download invoice">${IC.down}</button></td></tr>`).join('') : '<tr><td colspan="10"><div class="empty">No invoices match these filters.</div></td></tr>'}</tbody></table>
+  <div class="payp"><label>Rows per page <select class="in" data-payper>${[5, 10].map(n => `<option ${P.per === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span>${list.length ? P.page * P.per + 1 : 0}–${Math.min(list.length, P.page * P.per + P.per)} of ${list.length}</span><button class="btn sm" data-a="paypg" data-v="-1" ${P.page <= 0 ? 'disabled' : ''} aria-label="Previous page">‹</button><button class="btn sm" data-a="paypg" data-v="1" ${P.page >= pages - 1 ? 'disabled' : ''} aria-label="Next page">›</button></div></div>
+  ${FRESH ? '' : ``}`
     }
 
     /* ================= REFERRALS ================= */
@@ -7411,10 +7517,16 @@
         }
         case 'entdel': { const L = S.logs[S.ts.p + '|' + S.ts.d]; L.splice(+v, 1); render(); toast('Entry deleted'); break }
         case 'tssubmit': { const mon = addD(monOf(D(0)), S.ts.w * 7); S.wk[S.ts.p + '|' + iso(mon)] = 'submitted'; render(); toast('Week hours submitted for approval'); break }
+        case 'tsreject': { const mon = addD(monOf(D(0)), S.ts.w * 7); S.wk[S.ts.p + '|' + iso(mon)] = 'changes'; render(); toast('The client asked for changes to this week'); break }
         case 'tsapprove': { const mon = addD(monOf(D(0)), S.ts.w * 7); S.wk[S.ts.p + '|' + iso(mon)] = 'approved'; render(); toast('The client approved your hours'); break }
         /* payments */
         case 'payf': S.pay.f = v; S.pay.page = 0; render(); break;
         case 'paypg': S.pay.page += +v; render(); break;
+        case 'payopen': S.pay.open = v; render(); window.scrollTo(0, 0); break;
+        case 'payback': S.pay.open = null; render(); break;
+        case 'payfl': PF().open = !PF().open; render(); break;
+        case 'payflc': Object.assign(PF(), { per: 'all', sub: '', from: '', to: '', client: '', proj: '' }); S.pay.f = 'All'; S.pay.page = 0; render(); break;
+        case 'payflr': { const f = PF(); if (v === 'per') Object.assign(f, { per: 'all', sub: '', from: '', to: '' }); else if (v === 'st') S.pay.f = 'All'; else f[v] = ''; S.pay.page = 0; render(); break }
         /* shell */
         case 'collapse': S.collapsed = NARROW.matches ? false : !S.collapsed; save('ccc_c', S.collapsed ? '1' : '0'); render(); break;
         case 'theme': S.theme = v; document.documentElement.dataset.theme = v; save('ccc_t', v); render(); break;
@@ -7434,6 +7546,7 @@
         case 'toast': toast(v); break;
       }
     });
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('tr[data-a=payopen]')) e.target.click() });
     document.addEventListener('input', e => {
       const el = e.target, b = el.dataset && el.dataset.b; if (!b) return; setp(b, el.value);
       if (b === 'docQ') { render(); return }
@@ -7452,6 +7565,7 @@
       if (['resumefile', 'c2cfile', 'onbfile'].includes(el.id)) { const f = el.files && el.files[0]; fileIn(f, el); el.value = ''; return }
       if (el.dataset && el.dataset.payper !== undefined) { S.pay.per = +el.value; S.pay.page = 0; render(); return }
       if (el.dataset && el.dataset.payproj !== undefined) { S.pay.proj = el.value; S.pay.page = 0; render(); return }
+      if (el.dataset && el.dataset.pff !== undefined) { const f = PF(), k = el.dataset.pff, v = el.value; if (k === 'st') S.pay.f = v || 'All'; else if (k === 'per') { f.per = v; f.from = f.to = ''; f.sub = (pfOpts(v)[0] || [''])[0] } else f[k] = v; S.pay.page = 0; render(); return }
       if (b) { setp(b, el.value); if (S.err[b]) { delete S.err[b]; el.closest('.fld')?.classList.remove('err') } }
     });
     /* searchable country picker (same pattern as the onboarding flow) */
