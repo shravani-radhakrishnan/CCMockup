@@ -657,3 +657,14 @@ Every Invoices & Payments table (admin, client, vendor, consultant) uses one col
 - **Scenarios card**: every scenario has a switch, and its inputs sit in a fixed column. Inputs stay visible but greyed out while the scenario is off. "Clients pay late" defaults to 30 days when switched on.
 - **Weekly cash view**: covers the next 13 weeks (one quarter), the usual window for a short-term cash forecast.
 - **Tables**: numbers are right-aligned.
+
+## Update: Consultant bank details (consultant portal)
+
+Independent C2C and 1099 consultants now follow the same bank-change rules as vendors.
+
+- **Before verification:** the consultant can add or edit payment details directly in Settings. The card shows *Missing* or *Pending verification*.
+- **After verification:** details are locked and shown as *Verified*. The only action is **Request a change**: the consultant gives a reason and the new details, and can book a verification video call (Hunter's calendar).
+- **While a request is pending:** the card shows *Change pending* with the new bank and last four digits, a **Schedule verification video call** button and **Cancel request**. The current details stay active until Cloud Club approves.
+- **Contract onboarding:** when bank details are verified, the "Complete details" step shows them read-only instead of asking for them again.
+
+Demo limitation: requests are held in the consultant page only. Admin approval is not wired yet, because the admin Forms & Compliance page lists vendors only (see the cross-portal gaps).
