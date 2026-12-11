@@ -4395,11 +4395,8 @@
       margin-top: 8px
     }
 
-    .stg {
-      display: grid;
-      gap: 18px;
-      max-width: 760px
-    }
+    .stg { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch } .stg .card { padding: 22px }
+    @media (max-width: 1280px) { .stg { grid-template-columns: minmax(0, 1fr); max-width: 760px } }
 
 
     .stl {
@@ -6478,11 +6475,25 @@
 :root[data-theme=dark] .pill.ivs-partial { background: #2c2541; color: #b9a5f5 }
 :root[data-theme=dark] .pill.ivs-open { background: #1f2d42; color: #8ab4ec }
 :root[data-theme=dark] .pill.ivs-proc { background: #17343a; color: #6fd0dc }
+
+/* Stat cards on every tab: tinted accent style (matches Invoices & Payments). Colour rotates per card; cards with their own accent keep it. */
+.stat { --ac: var(--slate); border: 1px solid color-mix(in srgb, var(--ac) 30%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--ac) 9%, var(--surface)), color-mix(in srgb, var(--ac) 3%, var(--surface))); box-shadow: 0 1px 2px color-mix(in srgb, var(--ac) 8%, transparent) }
+.stat:where(:nth-child(4n+1)) { --ac: var(--slate) } .stat:where(:nth-child(4n+2)) { --ac: var(--ok) } .stat:where(:nth-child(4n+3)) { --ac: var(--amber) } .stat:where(:nth-child(4n+4)) { --ac: #7b5fd0 }
+.stat small { display: flex; align-items: center; gap: 8px; letter-spacing: .01em } .stat small::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 20%, transparent); flex: none }
+
+    /* sidebar hover labels: rendered as a fixed floating label so a scrolling sidebar can't clip them */
+    .side [data-tip]::after, .side [data-tip]:hover::after { display: none !important }
+    #navTip { position: fixed; z-index: 9999; background: #0d1114; color: #fff; font: 500 12px/1.3 inherit; padding: 6px 10px; border-radius: 7px; white-space: nowrap; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: opacity .12s; box-shadow: 0 6px 18px rgba(0,0,0,.25) }
+    #navTip.on { opacity: 1 }
 </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/favicon-192.png">
   <script src="theme-picker.js"></script>
+  <link rel="stylesheet" href="resume-document.css">
+  <script src="resume-document.js"></script>
+  <link rel="stylesheet" href="sidebar-icons.css">
+  <script src="sidebar-icons.js"></script>
 </head>
 
 <body>
@@ -6537,7 +6548,7 @@
     const VEN = (ONB && ONB.vendor) || null;
     const ME = { first: (ONB && ONB.first) || 'John', last: (ONB && ONB.last) || 'Davis', email: (ONB && ONB.email) || 'john.davis@email.com' };
     ME.name = ME.first + ' ' + ME.last; ME.ini = ((ME.first[0] || '') + (ME.last[0] || '')).toUpperCase() || 'CC';
-    const NAV = [['profile', 'My Profile', IC.user], ['interviews', 'Interviews', IC.chat], ['offers', 'Offers', IC.offer], ['projects', 'Projects', IC.brief], ['payments', 'Invoices & Payments', IC.dollar], ['referrals', 'Referrals', IC.users]];
+    const NAV = [['profile', 'My Profile', PortalIcons.icon('profile')], ['interviews', 'Interviews', PortalIcons.icon('interviews')], ['offers', 'Offers', PortalIcons.icon('offers')], ['projects', 'Projects', PortalIcons.icon('projects')], ['payments', 'Invoices & Payments', PortalIcons.icon('invoices')], ['referrals', 'Referrals', PortalIcons.icon('referrals')]];
     const NARROW = window.matchMedia('(max-width:1024px)');
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -6701,7 +6712,7 @@
         { id: 3, role: 'Marketing Cloud Specialist', co: 'Consumer Brands Corporation', loc: 'ART', hpw: 20, rate: 95, len: '3 months', mode: 'Remote', clouds: ['Marketing Cloud', 'Pardot'], tech: ['AMPscript', 'SQL', 'HTML'], method: 'slots', slots: [], st: 'accepted', when: [D(2), '11:00 AM'], link: 'meet.cloudclub.com/iv/cc-4821' }],
       offers: [{ id: 1, role: 'Salesforce Senior Engineer', co: 'Pharmaceutical Distributor Company', loc: 'ART', hpw: 40, rate: 100, start: iso(D(14)), end: iso(D(14 + 120)), mode: 'Remote', st: 'new' },
       { id: 0, role: 'Service Cloud Developer', co: 'Regional Health Network', loc: 'ART', hpw: 30, rate: 90, start: '2026-06-01', end: '2026-08-31', mode: 'Remote', st: 'declined', reason: 'Rate is below my minimum' }],
-      logs: {}, wk: {}, ts: null, pay: { f: 'All', proj: 'All', page: 0, per: 5 },
+      logs: {}, wk: {}, ts: null, pay: { f: 'All', proj: 'All', page: 0, per: 5, q: '' },
       payd: { bank: 'Banco Galicia', addr: 'Av. Corrientes 456, Buenos Aires', acct: '•••• •••• 3122', route: '•••• 5521', swift: 'GABAARBA' }, payv: true, payreq: null,
       prefs: { o: 1, i: 1, h: 1, p: 1, r: 1, tfa: 0 },
       rl: [{ who: 'aisha.bello@gmail.com', type: 'Consultant', code: 'CC-7KQ2-M9XA', d: 'Aug 12, 2026', st: 'Signed up' }, { who: 'ops@northwind.com', type: 'Client', code: 'CC-4TRN-8HWB', d: 'Jul 03, 2026', st: 'Invited' }]
@@ -6892,16 +6903,16 @@
       morphHTML($('#app'), `
   <aside class="side ${S.collapsed || NARROW.matches ? 'c' : ''}">
     <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div>
-      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar">${IC.chev}</button></div>
+      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar">${PortalIcons.icon('collapse')}</button></div>
     <button class="cta ${S.open ? '' : 'off'}" data-a="avail" aria-pressed="${S.open}" data-tip="${S.open ? 'Open to work' : 'Not available'}"><i class="od"></i><span>${S.open ? 'Open to new work' : 'Not available'}</span></button>
     <div class="lbl">Workspace</div>
     <nav class="nav">${NAV.map(([k, l, i]) => `<button class="ni ${S.view === k || (k === 'projects' && S.view === 'timesheet') ? 'on' : ''}" data-go="${k}" data-tip="${l}">${i}<span>${l}</span>${badge(k)}</button>`).join('')}</nav>
     <div class="sp"></div>
     <div class="foot">
-      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
-      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${IC.bell}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
-      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
-      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ME.ini}</span><span class="who"><b>${esc(ME.name)}</b><i>${esc(ME.email)}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${IC.out}</button></div>
+      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${PortalIcons.icon('sun')}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${PortalIcons.icon('moon')}<span>Dark</span></button></div>
+      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${PortalIcons.icon('notifications')}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
+      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${PortalIcons.icon('settings')}<span>Settings</span></button>
+      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ME.ini}</span><span class="who"><b>${esc(ME.name)}</b><i>${esc(ME.email)}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${PortalIcons.icon('signout')}</button></div>
     </div>
   </aside>
   ${S.pop ? notifPop() : ''}
@@ -7170,14 +7181,14 @@
       const x = CPM.info[r.no], m = (l, v) => `<div style="min-width:150px"><small style="display:block;color:var(--muted);font-size:12px">${l}</small><b>${v}</b></div>`;
       return `<div class="ph"><div><button class="btn sm" data-a="payback" style="margin-bottom:10px">‹ All invoices</button><h1>Invoice ${r.no}</h1><p>${esc(r.co)} · ${esc(r.p)} · ${r.per}</p></div><div class="r"><button class="btn" data-a="toast" data-v="Downloading ${r.no}.pdf">Download PDF</button></div></div>
   <div class="card" style="margin-bottom:18px"><div style="display:flex;flex-wrap:wrap;gap:18px 32px">${m('Invoice number', r.no)}${m('Client', esc(r.co))}${m('Project', esc(r.p))}${m('Work period', r.per)}${m('Billable hours', r.h + ' hrs')}${showRate ? m('Pay rate', money(r.rate) + '/hr') : ''}${m('Gross payment', money(r.amt))}${m('Received to date', money(x.paid))}${m('Balance', money(x.bal))}${m('Payment status', `<span class="pill ${PSTC[x.pst] || 'ivs-sched'}"><i></i>${x.pst}</span>`)}</div></div>
-  <div class="card tw"><h3 style="padding:18px 12px 0;margin:0">Line items</h3><table class="paytb"><thead><tr><th>Consultant</th><th>Client</th><th>Project</th><th>Work period</th><th class="hl">Billable hours</th>${showRate ? '<th>Pay rate</th>' : ''}<th>Amount</th></tr></thead><tbody><tr><td><b>${esc(ME.name)}</b></td><td>${esc(r.co)}</td><td>${esc(r.p)}</td><td>${r.per}</td><td class="hl">${r.h} hrs</td>${showRate ? `<td>${money(r.rate)}/hr</td>` : ''}<td><b>${money(r.amt)}</b></td></tr></tbody></table></div>
+  <div class="card tw"><h3 style="padding:18px 12px 0;margin:0">Line items</h3><table class="paytb"><thead><tr><th>Consultant</th><th>Client</th><th>Project</th><th>Work period</th><th>Billable hours</th>${showRate ? '<th>Pay rate</th>' : ''}<th>Amount</th></tr></thead><tbody><tr><td><b>${esc(ME.name)}</b></td><td>${esc(r.co)}</td><td>${esc(r.p)}</td><td>${r.per}</td><td>${r.h} hrs</td>${showRate ? `<td>${money(r.rate)}/hr</td>` : ''}<td><b>${money(r.amt)}</b></td></tr></tbody></table></div>
   <div class="card tw" style="margin-top:18px"><h3 style="padding:18px 12px 0;margin:0">Payments</h3><p style="padding:6px 12px 0;margin:0;color:var(--muted);font-size:13px">${x.pst === 'Paid' ? 'Paid in full on ' + dLong(x.last) + '.' : x.pst === 'Partially paid' ? 'Partially paid: ' + money(x.paid) + ' received, balance ' + money(x.bal) + ' expected ' + dLong(x.exp) + '.' : 'No payment received yet. Expected ' + dLong(x.exp) + '.'}</p>
   <table class="paytb"><thead><tr><th>Payment</th><th>Date</th><th>Method</th><th>Applied to this invoice</th><th>Payment total</th><th>Status</th></tr></thead><tbody>${x.pays.length ? x.pays.map(p => { const a = p.alloc.find(z => z.no === r.no); return `<tr><td><b>${p.id}</b></td><td>${dLong(p.date)}</td><td>Bank transfer</td><td><b>${money(a.amt)}</b>${a.amt < r.amt - .005 ? '<small class="amx">Partial payment</small>' : ''}</td><td>${money(p.amt)}${p.alloc.length > 1 ? `<small style="display:block;color:var(--muted)">Also covers ${p.alloc.filter(z => z.no !== r.no).map(z => z.no).join(', ')}</small>` : ''}</td><td><span class="pill ok"><i></i>Received</span></td></tr>` }).join('') : '<tr><td colspan="6"><div class="empty">No payments yet.</div></td></tr>'}</tbody></table></div>`;
     }
     function vPayments() {
       const P = S.pay, FL = PF(), showRate = !(S.lg.engage || []).some(x => x === 'C2C — Through My Employer' || x === 'C2C — Through Another Corporation');
       const open = P.open && PAYS.find(r => r.no === P.open); if (open) return payDetail(open, showRate);
-      const base = PAYS.filter(r => pfMatch(r, FL)), list = base.filter(r => P.f === 'All' || r.st === P.f), pages = Math.max(1, Math.ceil(list.length / P.per)); if (P.page >= pages) P.page = pages - 1;
+      const base = PAYS.filter(r => pfMatch(r, FL)), q = (P.q || '').trim().toLowerCase(), list = base.filter(r => (P.f === 'All' || r.st === P.f) && (!q || [r.no, r.co, r.p].some(x => String(x).toLowerCase().includes(q)))), pages = Math.max(1, Math.ceil(list.length / P.per)); if (P.page >= pages) P.page = pages - 1;
       const rows = list.slice(P.page * P.per, P.page * P.per + P.per), I = CPM.info, sum = f => base.filter(f).reduce((a, r) => a + r.amt, 0), pt = pfLabel(FL) ? ' · ' + pfLabel(FL) : '';
       const paid = base.reduce((a, r) => a + I[r.no].paid, 0), bal = base.reduce((a, r) => a + I[r.no].bal, 0), nx = CPM.next;
       const hist = CPM.pays.filter(p => p.alloc.some(x => base.some(r => r.no === x.no))).slice(0, 8);
@@ -7187,10 +7198,10 @@
   ${FRESH ? '' : `<div class="npay"><span class="npi">${IC.dollar}</span><div class="npm"><small>Next expected payment</small><b>${nx ? money(nx.amt) : 'Nothing due'}</b><span>${nx ? dLong(nx.date) + ' · ' + nx.n + ' invoice' + (nx.n === 1 ? '' : 's') : 'All invoices are paid'}</span></div><div class="npr">${S.payd.bank ? `<small>Paid to ${esc(S.payd.bank)} ${esc((S.payd.acct || '').slice(-4) ? '••' + S.payd.acct.slice(-4) : '')}</small>` : ''}<button class="btn sm" data-a="mopen" data-v="bank">Payment details</button></div></div>`}
   <div class="grid g4 stagger invst" style="margin-bottom:20px">${[['Total invoiced' + pt, money(sum(() => true)), base.length + ' invoice' + (base.length === 1 ? '' : 's')], ['Received to date' + pt, money(paid), hist.length + ' payment' + (hist.length === 1 ? '' : 's')], ['Awaiting payment' + pt, money(bal), nx ? 'Next ' + dShort(nx.date) : 'Nothing due'], ['Billable hours' + pt, base.reduce((a, r) => a + r.h, 0), 'Across ' + new Set(base.map(r => r.p)).size + ' project' + (new Set(base.map(r => r.p)).size === 1 ? '' : 's')]].map(s => `<div class="card stat"><small>${s[0]}</small><b>${s[1]}</b><span class="stsub">${s[2]}</span></div>`).join('')}</div>
   ${FRESH ? emptyCard(IC.dollar, 'No invoices yet', 'Once the client approves your weekly hours they are grouped into one invoice and appear here with the expected pay date.', `<button class="btn" data-a="mopen" data-v="bank">Add payment details</button><button class="btn p" data-go="projects">Go to projects</button>`) : ''}
-  <div class="card tw" ${FRESH ? 'hidden' : ''}><div class="payf">${['All', 'Upcoming', 'Received'].map(f => `<button class="fchip ${P.f === f ? 'active' : ''}" data-a="payf" data-v="${f}">${f}</button>`).join('')}<span style="flex:1"></span><button class="btn sm invfb ${FL.open || nfl ? 'on' : ''}" data-a="payfl" aria-expanded="${!!FL.open}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filters${nfl ? `<em>${nfl}</em>` : ''}</button></div>
+  <div class="card tw" ${FRESH ? 'hidden' : ''}><div class="payf" style="align-items:center">${['All', 'Upcoming', 'Received'].map(f => `<button class="fchip ${P.f === f ? 'active' : ''}" data-a="payf" data-v="${f}">${f}</button>`).join('')}<span style="margin-left:auto;display:flex;gap:8px;align-items:center"><button class="btn sm invfb ${FL.open || nfl ? 'on' : ''}" data-a="payfl" aria-expanded="${!!FL.open}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filters${nfl ? `<em>${nfl}</em>` : ''}</button><input class="in" data-b="pay.q" placeholder="Search by invoice number, client or project" value="${esc(P.q || '')}" style="width:300px;flex:0 0 auto" aria-label="Search invoices"></span></div>
   ${FL.open ? `<div class="invfl"><div class="invfl-g">${pfSel('per', 'Billing period', FL.per, [['all', 'All time'], ['month', 'Month'], ['quarter', 'Quarter'], ['year', 'Year'], ['prev', 'Previous years'], ['custom', 'Custom date range']], '')}${pfOpts(FL.per).length ? pfSel('sub', FL.per === 'month' ? 'Month' : FL.per === 'quarter' ? 'Quarter' : 'Year', FL.sub, pfOpts(FL.per), '') : ''}${FL.per === 'custom' ? `<label class="invfl-f"><span>From</span><input class="in" type="date" data-pff="from" value="${esc(FL.from)}"></label><label class="invfl-f"><span>To</span><input class="in" type="date" data-pff="to" value="${esc(FL.to)}"></label>` : ''}${clients.length > 1 || FL.client ? pfSel('client', 'Client', FL.client, clients, 'All clients') : ''}${pfSel('proj', 'Project', FL.proj, projs, 'All projects')}${pfSel('st', 'Status', P.f, ['Upcoming', 'Received'], 'All statuses')}</div><div class="invfl-a"><button class="btn sm" data-a="payflc">Clear all</button><button class="btn sm p" data-a="payfl">Done</button></div></div>` : ''}
   ${chips.length ? `<div class="invfc-row">${chips.map(x => `<span class="invfc">${x[1]}: <b>${esc(x[2])}</b><button data-a="payflr" data-v="${x[0]}" aria-label="Remove ${x[1]} filter">×</button></span>`).join('')}<button class="invfc-clr" data-a="payflc">Clear all</button></div>` : ''}
-  <table class="paytb"><thead><tr><th>Invoice number</th><th>Client</th><th>Project</th><th>Work period</th><th class="hl">Billable hours</th>${showRate ? '<th>Pay rate</th>' : ''}<th>Gross payment</th><th>Payment date</th><th>Status</th><th></th></tr></thead><tbody>${rows.length ? rows.map((r, i) => `<tr class="ivrw" tabindex="0" role="button" data-a="payopen" data-v="${r.no}" style="animation-delay:${i * .05}s"><td><b>${r.no}</b></td><td>${esc(r.co)}</td><td>${esc(r.p)}</td><td>${r.per}</td><td class="hl">${r.h} hrs</td>${showRate ? `<td>${money(r.rate)}/hr</td>` : ''}<td><b>${money(r.amt)}</b></td><td>${payDateCell(r, I[r.no])}</td><td>${(() => { const ps = I[r.no] && I[r.no].pst, l = r.st === 'Received' ? 'Received' : ps === 'Partially paid' || ps === 'Processing' ? ps : r.st; return `<span class="pill ${PSTC[l] || 'ivs-sched'}"><i></i>${l}</span>` })()}</td><td><button class="ib" data-a="toast" data-v="Downloading ${r.no}.pdf" aria-label="Download invoice">${IC.down}</button></td></tr>`).join('') : '<tr><td colspan="10"><div class="empty">No invoices match these filters.</div></td></tr>'}</tbody></table>
+  <table class="paytb"><thead><tr><th>Invoice number</th><th>Client</th><th>Project</th><th>Work period</th><th>Billable hours</th>${showRate ? '<th>Pay rate</th>' : ''}<th>Gross payment</th><th>Payment date</th><th>Status</th><th></th></tr></thead><tbody>${rows.length ? rows.map((r, i) => `<tr class="ivrw" tabindex="0" role="button" data-a="payopen" data-v="${r.no}" style="animation-delay:${i * .05}s"><td><b>${r.no}</b></td><td>${esc(r.co)}</td><td>${esc(r.p)}</td><td>${r.per}</td><td>${r.h} hrs</td>${showRate ? `<td>${money(r.rate)}/hr</td>` : ''}<td><b>${money(r.amt)}</b></td><td>${payDateCell(r, I[r.no])}</td><td>${(() => { const ps = I[r.no] && I[r.no].pst, l = r.st === 'Received' ? 'Received' : ps === 'Partially paid' || ps === 'Processing' ? ps : r.st; return `<span class="pill ${PSTC[l] || 'ivs-sched'}"><i></i>${l}</span>` })()}</td><td><button class="ib" data-a="toast" data-v="Downloading ${r.no}.pdf" aria-label="Download invoice">${IC.down}</button></td></tr>`).join('') : '<tr><td colspan="10"><div class="empty">No invoices match these filters.</div></td></tr>'}</tbody></table>
   <div class="payp"><label>Rows per page <select class="in" data-payper>${[5, 10].map(n => `<option ${P.per === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span>${list.length ? P.page * P.per + 1 : 0}–${Math.min(list.length, P.page * P.per + P.per)} of ${list.length}</span><button class="btn sm" data-a="paypg" data-v="-1" ${P.page <= 0 ? 'disabled' : ''} aria-label="Previous page">‹</button><button class="btn sm" data-a="paypg" data-v="1" ${P.page >= pages - 1 ? 'disabled' : ''} aria-label="Next page">›</button></div></div>
   ${FRESH ? '' : ``}`
     }
@@ -7200,11 +7211,12 @@
     const genRef = () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = n => Array.from({ length: n }, () => A[Math.floor(Math.random() * A.length)]).join(''), az = v => String(v || '').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase(), f = (az(ME.first) + az(ME.last)).slice(0, 4); return 'CC-' + (f + r(4 - f.length)) + '-' + r(4) };
     function vReferrals() {
       const R = S.rl; S.refcode = S.refcode || genRef();
+      const RP = S.rp = S.rp || { page: 0, per: 5 }, RPN = Math.max(1, Math.ceil(R.length / RP.per)); if (RP.page >= RPN) RP.page = RPN - 1; const RR = R.slice(RP.page * RP.per, RP.page * RP.per + RP.per);
       return `<div class="ph"><div><h1>Earn Rewards with Cloud Club Referrals</h1><p>That’s why we’re offering attractive referral rewards when you help grow our network.</p></div></div>
   <div class="grid g2 stagger"><div class="card"><h3>Your one-time referral code</h3><div style="display:flex;gap:10px"><input class="in" readonly value="${S.refcode}" style="font-weight:700;letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace"><button class="btn p" data-a="refcopy">${IC.copy} Copy</button></div><p style="color:var(--muted);margin:10px 0 12px">${S.refShared ? '<b>Shared</b> — this code is now reserved for one person and can be used only once.' : 'Unique to this invite — it works for <b>one person only</b> and can be used once.'}</p><button class="btn sm" data-a="refnew">${S.refShared ? 'Generate a new code for someone else' : 'Generate a different code'}</button></div>
    <div class="card"><h3>Invite by email</h3><div style="display:flex;gap:10px"><input class="in" id="refmail" placeholder="Gmail or company email, e.g. name@gmail.com"><button class="btn" data-a="refsend">Send</button></div><p style="color:var(--muted);margin:10px 0 0">Each invitation is sent with its own one-time code.</p></div></div>
   <div class="grid g3 stagger" style="margin:20px 0">${[['Invites sent', R.length], ['Signed up', R.filter(r => r.st !== 'Invited').length], ['Hired', R.filter(r => r.st === 'Hired').length]].map(x => `<div class="card stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
-  <div class="card tw"><h3 style="padding:18px 18px 0">Referral history</h3><table><thead><tr><th>Referred</th><th>One-time code</th><th>Date invited</th><th>Status</th></tr></thead><tbody>${R.map((r, i) => `<tr style="animation-delay:${i * .05}s"><td><b>${esc(r.who)}</b></td><td style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(r.code || '—')}</td><td>${r.d}</td><td><span class="pill ${r.st === 'Hired' ? 'ok' : r.st === 'Signed up' ? 'am' : ''}"><i></i>${r.st}</span></td></tr>`).join('') || '<tr><td colspan="4"><div class="empty">No referrals yet — share your one-time code or invite someone by email.</div></td></tr>'}</tbody></table></div>`
+  <div class="card tw"><h3 style="padding:18px 12px 6px;margin:0">Referral history</h3><table class="paytb"><thead><tr><th>Referred</th><th>One-time code</th><th>Date invited</th><th>Status</th></tr></thead><tbody>${RR.map((r, i) => `<tr style="animation-delay:${i * .05}s"><td><b>${esc(r.who)}</b></td><td style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(r.code ? 'CC-' + S.refcode.split('-')[1] + '-' + r.code.split('-').pop() : '—')}</td><td>${r.d}</td><td><span class="pill ${r.st === 'Hired' ? 'ok' : r.st === 'Signed up' ? 'am' : ''}"><i></i>${r.st}</span></td></tr>`).join('') || '<tr><td colspan="4"><div class="empty">No referrals yet — share your one-time code or invite someone by email.</div></td></tr>'}</tbody></table>${R.length ? `<div class="payp"><label>Rows per page <select class="in" data-refper>${[5, 10].map(n => `<option ${RP.per === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span>${R.length ? RP.page * RP.per + 1 : 0}–${Math.min(R.length, RP.page * RP.per + RP.per)} of ${R.length}</span><button class="btn sm" data-a="refpg" data-v="-1" ${RP.page <= 0 ? 'disabled' : ''} aria-label="Previous page">‹</button><button class="btn sm" data-a="refpg" data-v="1" ${RP.page >= RPN - 1 ? 'disabled' : ''} aria-label="Next page">›</button></div>` : ''}</div>`
     }
 
     /* ================= SETTINGS ================= */
@@ -7217,7 +7229,6 @@
     <div class="kv" style="margin-top:16px"><div><small>Full name</small><b>${esc(ME.name)}</b></div><div><small>Email</small><b>${esc(ME.email)}</b></div><div><small>Phone number</small><b>${S.phone ? esc(S.phone) : 'Not set'}</b></div><div><small>Role</small><b>${S.prof.headline ? esc(S.prof.headline) : 'Not set'}</b></div></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn sm" data-a="mopen" data-v="accd">Edit profile</button><button class="btn sm" data-a="toast" data-v="Password reset link sent to ${esc(ME.email)}">Change password</button></div></div>
    <div class="card">${payCard()}<div class="kv">${[['Bank name', 'bank'], ['Bank address', 'addr'], ['Account number', 'acct'], ['Routing number', 'route'], ['SWIFT code', 'swift']].map(([l, k]) => `<div><small>${l}</small><b>${S.payd[k] ? esc(S.payd[k]) : '<span style="color:var(--faint);font-weight:500">Not set</span>'}</b></div>`).join('')}</div></div>
-   <div class="card"><h3>Linked accounts</h3><div class="acc">${[['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['trail', 'Trailblazer']].map(([k, n]) => `<div class="a"><b>${n}</b><small>${L[k] ? esc(L[k]) : 'Not connected'}</small>${L[k] ? `<button class="btn sm" data-a="unlink" data-v="${k}">Disconnect</button>` : `<button class="btn sm" data-a="${k === 'trail' ? 'mopen' : 'toast'}" data-v="${k === 'trail' ? 'trail' : n + ' connection opens in a new window'}">Connect</button>`}</div>`).join('')}</div></div>
    <div class="card"><h3>Email notifications</h3><div class="stl">${PREFS.map(([k, t, d]) => `<div class="str"><div><b>${t}</b><small>${d}</small></div>${sw(k)}</div>`).join('')}</div></div>
    <div class="card"><h3>Appearance</h3><p style="color:var(--muted);margin:4px 0 12px">Choose how Cloud Club looks on this device.</p><div class="thm">${[['light', 'Light', 'Bright and clean — best in well-lit rooms'], ['dark', 'Dark', 'Easier on the eyes in low light']].map(([k, l, d]) => `<button class="thc ${S.theme === k ? 'on' : ''}" data-a="theme" data-v="${k}" role="radio" aria-checked="${S.theme === k}"><span class="thp ${k}"><i></i><i></i><i></i><u></u></span><span class="tht"><b>${l}</b><small>${d}</small></span><span class="thk">${IC.check}</span></button>`).join('')}</div></div>
    <div class="card"><h3>Security &amp; legal</h3><div class="stl"><div class="str"><div><b>Two-step verification</b><small>Ask for a code when you sign in on a new device</small></div>${sw('tfa')}</div>
@@ -7301,17 +7312,9 @@
   <div class="docs" style="margin-top:8px;max-height:200px">${S.c2c.map((f, i) => `<div class="doc"><div class="fi">${IC.offer}</div><div class="t"><b>${esc(f[0])}</b>${f[1] ? `<small style="color:var(--amber);font-weight:600">${esc(f[1])}</small>` : '<small>Uploaded</small>'}</div><button class="ib" data-a="toast" data-v="Downloading ${esc(f[0])}" aria-label="Download">${IC.down}</button><button class="ib dg" data-a="c2cdel" data-v="${i}" aria-label="Delete">${IC.trash}</button></div>`).join('') || '<div class="empty">No files yet</div>'}</div>
   <div class="mact"><button class="btn p" data-a="mclose">Done</button></div>`);
         case 'resumes': {
-          const P = S.prof, mo = x => x ? x.slice(0, 7).replace(/^(\d{4})-(\d{2})$/, (m, y, mm) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+mm - 1] + ' ' + y) : 'Present';
-          if (!S.resume) return box(`<h3>Resumes</h3><p>No resume uploaded yet.</p><div class="mact"><button class="btn" data-a="mclose">Close</button><button class="btn p" data-a="mopen" data-v="resume">${IC.up} Upload resume</button></div>`);
-          return box(`<h3>Resumes</h3><p>1 file</p>
-  <div class="doc" style="margin-bottom:14px"><div class="fi">${IC.offer}</div><div class="t"><b>${esc(S.resume)}</b><small>Uploaded</small></div><button class="ib" data-a="toast" data-v="Downloading ${esc(S.resume)}" aria-label="Download">${IC.down}</button></div>
-  <div class="rvp"><h4>${esc(ME.first + ' ' + ME.last)}</h4><div class="rvs">${esc(P.headline || '')}${P.loc ? ' · ' + esc(P.loc) : ''}</div>
-  ${P.about ? `<h5>Summary</h5><p>${esc(P.about)}</p>` : ''}
-  ${P.jobs.length ? `<h5>Experience</h5>${P.jobs.map(j => `<div class="rvj"><b>${esc(j.role)}</b> · ${esc(j.emp)}<small>${mo(j.start)} – ${mo(j.end)}${j.client ? ' · Client: ' + esc(j.client) : ''}</small>${j.resp ? `<span>${esc(j.resp)}</span>` : ''}</div>`).join('')}` : ''}
-  ${P.skills.length ? `<h5>Skills</h5><p>${P.skills.map(k => esc(k[1].join(', '))).join(', ')}</p>` : ''}
-  ${P.certs.length ? `<h5>Certifications</h5><p>${P.certs.map(c => esc(c.n + (c.i ? ' (' + c.i + ')' : ''))).join(' · ')}</p>` : ''}
-  ${P.edu.length ? `<h5>Education</h5><p>${P.edu.map(e => esc(e[0] + ', ' + e[1])).join(' · ')}</p>` : ''}</div>
-  <div class="mact"><button class="btn" data-a="mclose">Close</button><button class="btn" data-a="mopen" data-v="resume">${IC.up} Upload new resume</button><button class="btn p" data-a="toast" data-v="Downloading ${esc(S.resume)}">${IC.down} Download</button></div>`, 'rvm') }
+          const P = S.prof, mo = x => x ? new Date(x.slice(0,10) + (x.length === 7 ? '-01' : '') + 'T00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}) : 'Present';
+          return CCResumeDocument({closeAction:'mclose',file:S.resume ? (S.resumeDocument || {file:S.resume}) : null,profile:{name:ME.first+' '+ME.last,role:P.headline,location:P.loc,summary:P.about,jobs:P.jobs.map(j=>({role:j.role,employer:j.emp,period:mo(j.start)+' – '+mo(j.end)+(j.client?' · Client: '+j.client:''),bullets:j.resp?[j.resp]:[]})),skills:P.skills.flatMap(k=>k[1]),certs:P.certs.map(c=>c.n+(c.i?' ('+c.i+')':'')),education:P.edu.map(e=>e.join(', '))},onUpload:file=>{S.resume=file.file;S.resumeDocument=file;render();}});
+        }
         case 'accd': return box(`<h3>Edit profile</h3><p>Update your account details. Your headline is shown on your profile and as your role.</p><div class="row2">${fld('First name', 'mf.f', { req: 1 })}${fld('Last name', 'mf.l', { req: 1 })}</div>${fld('Email', 'mf.em', { req: 1, type: 'email', bad: 'Enter a valid email' })}${fld('Phone number', 'mf.ph', { type: 'tel', ph: '+1 555 0100' })}${fld('Role', 'mf.role', { max: 80, ph: 'e.g. SF Senior Engineer' })}${acts('msave', 'Save changes')}`);
         case 'pdocs': { const pr = PROJ.find(z => z.id === p); return box(`<h3>Contracts and documents</h3><p>${esc(pr.t)}</p><div class="docs" style="max-height:260px">${pr.docs.map(d => `<div class="doc"><div class="fi">${IC.offer}</div><div class="t"><b>${esc(d)}</b></div><button class="ib" data-a="toast" data-v="Downloading ${esc(d)}" aria-label="Download">${IC.down}</button></div>`).join('')}</div><div class="mact"><button class="btn p" data-a="mclose">Close</button></div>`) }
         case 'ref': { const r = S.refs[+p]; return box(`<h3>Your reference</h3><div class="kv" style="margin:14px 0"><div><small>Referee’s name</small><b>${esc(r.n)}</b></div><div><small>Working relationship</small><b>${esc(r.r)}</b></div></div><small style="color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em">Reference letter</small><p style="color:var(--body);margin:6px 0 0">${esc(r.t)}</p><div class="mact"><button class="btn p" data-a="mclose">Close</button></div>`) }
@@ -7537,6 +7540,7 @@
         /* payments */
         case 'payf': S.pay.f = v; S.pay.page = 0; render(); break;
         case 'paypg': S.pay.page += +v; render(); break;
+        case 'refpg': S.rp.page += +v; render(); break;
         case 'payopen': S.pay.open = v; render(); window.scrollTo(0, 0); break;
         case 'payback': S.pay.open = null; render(); break;
         case 'payfl': PF().open = !PF().open; render(); break;
@@ -7565,6 +7569,7 @@
     document.addEventListener('input', e => {
       const el = e.target, b = el.dataset && el.dataset.b; if (!b) return; setp(b, el.value);
       if (b === 'docQ') { render(); return }
+      if (b === 'pay.q') { S.pay.page = 0; render(); return }
       if (S.err[b]) { delete S.err[b]; el.closest('.fld')?.classList.remove('err') }
     });
     const a_p = a => a.dataset.p;
@@ -7578,6 +7583,7 @@
         const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), n = 192; c.width = c.height = n; const x = c.getContext('2d'), m = Math.min(im.width, im.height); x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, n, n); S.avatar = c.toDataURL('image/jpeg', .85); save('ccc_av', S.avatar); render(); toast('Profile photo updated') }; im.onerror = () => toast('Could not read that image'); im.src = r.result }; r.readAsDataURL(f); return
       }
       if (['resumefile', 'c2cfile', 'onbfile'].includes(el.id)) { const f = el.files && el.files[0]; fileIn(f, el); el.value = ''; return }
+      if (el.dataset && el.dataset.refper !== undefined) { S.rp.per = +el.value; S.rp.page = 0; render(); return }
       if (el.dataset && el.dataset.payper !== undefined) { S.pay.per = +el.value; S.pay.page = 0; render(); return }
       if (el.dataset && el.dataset.payproj !== undefined) { S.pay.proj = el.value; S.pay.page = 0; render(); return }
       if (el.dataset && el.dataset.pff !== undefined) { const f = PF(), k = el.dataset.pff, v = el.value; if (k === 'st') S.pay.f = v || 'All'; else if (k === 'per') { f.per = v; f.from = f.to = ''; f.sub = (pfOpts(v)[0] || [''])[0] } else f[k] = v; S.pay.page = 0; render(); return }
@@ -7629,6 +7635,18 @@
     if (lcDays() >= 60) { S.reconSeen = true; openModal('recon') }
     render();
   </script>
+<script>
+  (() => {
+    let tip; const get = () => tip || (tip = Object.assign(document.createElement('div'), { id: 'navTip', role: 'tooltip' }), document.body.appendChild(tip), tip);
+    const show = b => { const r = b.getBoundingClientRect(), t = get(); t.textContent = b.dataset.tip; t.style.left = (r.right + 12) + 'px'; t.style.top = (r.top + r.height / 2) + 'px'; t.classList.add('on') };
+    const hide = () => { if (tip) tip.classList.remove('on') };
+    const pick = e => e.target.closest && e.target.closest('.side.c [data-tip]');
+    document.addEventListener('mouseover', e => { const b = pick(e); b ? show(b) : hide() });
+    document.addEventListener('focusin', e => { const b = pick(e); b ? show(b) : hide() });
+    document.addEventListener('focusout', hide); document.addEventListener('click', hide, true);
+    document.addEventListener('scroll', hide, true); window.addEventListener('resize', hide);
+  })();
+</script>
 </body>
 
 </html>

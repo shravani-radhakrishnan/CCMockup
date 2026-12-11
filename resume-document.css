@@ -1,0 +1,20 @@
+.resume-dialog { width:min(880px,100%); max-height:94vh; background:var(--surface,#fff); border-radius:20px; padding:32px; position:relative; display:flex; flex-direction:column; box-shadow:0 24px 80px #172b3a33; color:var(--ink,#262b2f) }
+.resume-dialog { padding-top:72px }
+.resume-dialog .resume-count { margin:0 0 24px; color:var(--muted,#687681) }
+.resume-dialog .resume-close { position:absolute; right:18px; top:18px; border:0; border-radius:50%; background:var(--track,#eef3f6); color:var(--muted,#687681); width:40px; height:40px; cursor:pointer; font-size:24px }
+.resume-file { display:flex; gap:15px; align-items:center; padding:18px 16px; border:1px solid var(--line,#dfe4e8); border-radius:14px; margin-bottom:18px; flex-shrink:0 }
+.resume-file > div { min-width:0; flex:1 } .resume-file b { overflow-wrap:anywhere } .resume-file small { display:block; color:var(--muted,#687681); margin-top:5px }
+.resume-file-icon,.resume-download { display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; background:var(--track,#eef3f6); color:var(--slate,#557b95); border:0; border-radius:12px } .resume-download { cursor:pointer }
+.resume-dialog svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.resume-preview { min-height:100px; max-height:52vh; overflow:auto; padding:30px 34px; border:1px solid #dfe4e8; border-radius:14px; background:#fff; color:#1f2933; font-size:15px; line-height:1.6; box-shadow:inset 0 1px 3px #00000008 }
+.resume-preview h4 { margin:12px 0; color:#3e566a; font-size:17px } .resume-subtitle { color:#5b6770; margin-bottom:20px }
+.resume-preview h5 { margin:22px 0 8px; padding-bottom:5px; border-bottom:1px solid #dfe4e8; font-size:13px; letter-spacing:.07em; text-transform:uppercase; color:#3e566a }
+.resume-preview p { margin:0; color:#1f2933 } .resume-job { margin-bottom:20px; color:#5b6770; font-size:14.5px } .resume-job b { color:#1f2933; font-size:16px; font-weight:700 } .resume-job small { display:block; color:#7a8691; font-size:13px; margin-top:2px } .resume-job ul { padding-left:20px; margin:10px 0 0; color:#3d4852; font-size:14px; font-weight:400 } .resume-job li { margin-bottom:4px } .resume-job li::marker { color:#9aa5ae }
+.resume-actions { display:flex; justify-content:flex-end; gap:12px; padding-top:24px; flex-wrap:wrap } .resume-actions .btn { display:inline-flex; gap:9px; align-items:center }
+@media(max-width:600px) { .resume-dialog { padding:64px 18px 24px } .resume-preview { padding:18px } .resume-actions { gap:8px } }
+/* Keep document chrome identical regardless of the portal's button/modal rules. */
+.resume-overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(24,35,43,.5); backdrop-filter:blur(3px); overflow:auto }
+.resume-dialog { font-family:Manrope,Arial,sans-serif; font-size:14px; box-sizing:border-box; flex-shrink:0 }
+.resume-dialog .btn { appearance:none; border:1px solid var(--line,#dfe4e8); background:var(--surface,#fff); color:var(--ink,#262b2f); border-radius:12px; padding:11px 16px; font:600 14px Manrope,Arial,sans-serif; line-height:1.4; cursor:pointer; text-decoration:none; box-shadow:none }
+.resume-dialog .btn.primary { background:var(--slate,#3e566a); border-color:var(--slate,#3e566a); color:#fff }
+.resume-dialog button:focus-visible { outline:2px solid var(--slate,#557b95); outline-offset:3px }
