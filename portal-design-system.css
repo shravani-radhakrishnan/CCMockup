@@ -1,0 +1,568 @@
+/* Shared portal foundations. Loaded by admin, consultant, client and vendor.
+   Component geometry is shared across roles; feature layouts stay in their portal.
+   :where() scopes variants without increasing the original selector specificity.
+   theme-picker.js remains the shared source for optional palette overrides. */
+:root {
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-heading: Manrope, sans-serif;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-11: 11px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-99: 99px;
+}
+
+:root { --brand: #547691;
+      --brand-d: #3e566a;
+      --brand-dd: #2c3e4c;
+      --brand-h: #4d6d87;
+      --brand-rgb: 84, 118, 145;
+      --brand-d-rgb: 62, 86, 106;
+      --brand-dd-rgb: 44, 62, 76;
+      --brand-hi: #c5e4d9;
+      --brand-hi2: #cfe0ec;
+      --brand-soft: #c3d1dc;
+      --bg: #f8fafb;
+      --surface: #fff;
+      --surface-2: #f8fafb;
+      --ink: #262b2f;
+      --body: #495259;
+      --muted: #68727a;
+      --faint: #8b949b;
+      --line: #dfe4e8;
+      --line-2: #d3dade;
+      --track: #e7edf1;
+      --slate: #547691;
+      --slate-d: #3e566a;
+      --slate-dd: #2c3e4c;
+      --slate-tint: #eef3f6;
+      --slate-tint-2: #e2ebf0;
+      --accent: #547691;
+      --accent-tint: #e2ebf0;
+      --ok: #3f9e83;
+      --ok-tint: #e5f4ee;
+      --amber: #c98a2e;
+      --amber-tint: #faf1e2;
+      --danger: #b4462f;
+      --danger-tint: #f7e6e1;
+      --pc-1: #b4462f;
+      --pc-2: #c98a2e;
+      --pc-3: #547691;
+      --pc-4: #2f7fa8;
+      --pc-5: #3f9e83;
+      --shadow: 0 24px 64px rgba(65, 82, 96, .08);
+      --shadow-lg: 0 32px 80px -12px rgba(44, 62, 76, .22);
+      --r: 16px; }
+
+:root[data-theme=dark] { --bg: #12171b;
+      --surface: #1b2227;
+      --surface-2: #1f282e;
+      --ink: #e8edf0;
+      --body: #b9c3ca;
+      --muted: #8f9aa2;
+      --faint: #707b83;
+      --line: #2b343b;
+      --line-2: #34404a;
+      --track: #27313a;
+      --slate: #7fa3bf;
+      --slate-d: #4f7390;
+      --slate-dd: #e2ebf0;
+      --slate-tint: #232d35;
+      --slate-tint-2: #2b3842;
+      --accent: #7fa3bf;
+      --accent-tint: #2b3842;
+      --ok: #4fb596;
+      --ok-tint: #1d3a31;
+      --amber-tint: #3a2f1c;
+      --danger-tint: #3d2420;
+      --pc-1: #d9705a;
+      --pc-2: #e0a24a;
+      --pc-3: #7fa3bf;
+      --pc-4: #5aa9d1;
+      --pc-5: #4fb596;
+      --shadow: 0 24px 64px rgba(0, 0, 0, .35);
+      --shadow-lg: 0 32px 80px -12px rgba(0, 0, 0, .55);
+      color-scheme: dark }
+
+* { box-sizing: border-box }
+
+html:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) { scroll-behavior: smooth }
+
+.pill {display: inline-flex; align-items: center; white-space: nowrap;}
+
+.in { border: 1px solid var(--line-2); background: var(--surface); width: 100% }
+
+.card {background: var(--surface); border: 1px solid var(--line);}
+
+.fld.err .in { border-color: var(--danger) }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; transition: background .3s, color .3s }
+
+h1, h2, h3, h4 { font-family: var(--font-heading); margin: 0; letter-spacing: -.01em }
+
+button { font: inherit; cursor: pointer }
+
+input, select, textarea { font: inherit; color: var(--ink) }
+
+svg { flex: 0 0 auto }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .card h3 { font-size: 15px; margin-bottom: var(--space-14); display: flex; align-items: center; gap: var(--space-8) }
+
+.pill {background: var(--slate-tint-2); color: var(--slate);}
+
+.pill.ok {background: var(--ok-tint); color: var(--ok);}
+
+.pill.am {background: var(--amber-tint); color: var(--amber);}
+
+.pill.dg {background: var(--danger-tint); color: var(--danger);}
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld.aif .in, :where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld.aif .ms-box, :where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld.aif .opt.on { border-color: var(--accent) }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld { display: flex; flex-direction: column; gap: var(--space-6); margin-bottom: var(--space-16) }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld>label { font-size: 12.5px; font-weight: 600; color: var(--body) }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld>label .rq { color: var(--danger); margin-left: 2px }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .in { height: 44px; padding: 0 var(--space-14); border-radius: var(--radius-11); outline: 0; transition: .18s }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) select.in { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b949b' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) textarea.in { height: auto; min-height: 90px; padding: var(--space-12) var(--space-14); resize: vertical }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .in:focus { border-color: var(--slate); box-shadow: 0 0 0 4px color-mix(in srgb, var(--slate) 18%, transparent) }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld.err .in { animation: shake .35s both }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld .em { display: none; color: var(--danger); font-size: 12px }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld.err .em { display: block }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld.err .opts { outline: 1.5px solid var(--danger); outline-offset: 4px; border-radius: 13px }
+
+table { width: 100%; border-collapse: collapse }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) th { text-align: left; font-size: 11.5px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: .05em; padding: 0 var(--space-14) var(--space-10) }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) td { padding: var(--space-14); border-top: 1px solid var(--line); font-size: 13.5px }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) tbody tr { transition: .15s; animation: up .5s both }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) tbody tr:hover { background: var(--slate-tint) }
+
+.tw { overflow-x: auto }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .fld.err .msb { border-color: var(--danger) }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .mov { position: fixed; inset: 0; z-index: 150; background: rgba(10, 16, 20, .55); backdrop-filter: blur(4px); display: grid; place-items: center; padding: var(--space-20); animation: fade .2s both }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .mbox { position: relative; width: min(480px, 100%); max-height: 90vh; overflow: auto; background: var(--surface); border-radius: var(--radius-20); padding: var(--space-28); box-shadow: var(--shadow-lg); animation: pop .3s both }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .mbox h3 { font-size: 20px; margin-bottom: var(--space-6) }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .mbox p { color: var(--muted); margin: 0 0 var(--space-18) }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .mbox .x { position: absolute; right: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--slate-tint); color: var(--muted); font-size: 18px; line-height: 1 }
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .mact { display: flex; justify-content: flex-end; gap: var(--space-10); margin-top: var(--space-20); flex-wrap: wrap }
+
+:where([data-portal="client"]:not([data-account="vendor"])) .in:disabled { opacity: .55; cursor: not-allowed }
+
+.pill.cd {background: rgba(123, 138, 150, .18); color: #55646f;}
+
+:where([data-portal="client"]:not([data-account="vendor"])) .btn.sent svg { width: 14px; height: 14px }
+
+.pill.rd {background: rgba(180, 70, 47, .12); color: var(--danger);}
+
+:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) .in:hover { border-color: var(--line-2) }
+
+.pill.bl {background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d);}
+
+:root[data-theme=dark] .pill.bl {color: var(--slate);}
+
+.pill.ivs-paid {background: var(--ok-tint); color: var(--ok);}
+
+.pill.ivs-partial {background: #efeafb; color: #6d4fc2;}
+
+.pill.ivs-open {background: #e4eefb; color: #2f64b5;}
+
+.pill.ivs-sched {background: var(--track, #eef1f3); color: var(--muted);}
+
+.pill.ivs-proc {background: #e0f3f6; color: #17808f;}
+
+.pill.ivs-wait {background: var(--amber-tint); color: var(--amber, #b7791f);}
+
+.pill.ivs-over {background: var(--danger-tint); color: var(--danger, #b4462f);}
+
+:root[data-theme=dark] .pill.ivs-partial {background: #2c2541; color: #b9a5f5;}
+
+:root[data-theme=dark] .pill.ivs-open {background: #1f2d42; color: #8ab4ec;}
+
+:root[data-theme=dark] .pill.ivs-proc {background: #17343a; color: #6fd0dc;}
+
+:where([data-account="vendor"]) select.in { appearance:none;-webkit-appearance:none;padding:var(--space-10) 40px var(--space-10) var(--space-14);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center }
+
+:where([data-account="vendor"],[data-portal="admin"]) .card h3 { font-size: 15px; margin-bottom: var(--space-12) }
+
+:where([data-account="vendor"],[data-portal="admin"]) th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 600; padding: var(--space-10) var(--space-16); border-bottom: 1px solid var(--line); white-space: nowrap }
+
+:where([data-account="vendor"],[data-portal="admin"]) td { padding: 13px var(--space-16); border-bottom: 1px solid var(--line); vertical-align: middle }
+
+:where([data-account="vendor"],[data-portal="admin"]) tr:last-child td { border-bottom: 0 }
+
+:where([data-account="vendor"],[data-portal="admin"]) tbody tr:hover { background: var(--surface-2) }
+
+.pill.invited {background: var(--amber-tint); color: var(--amber);}
+
+.pill.onboarding {background: var(--slate-tint-2); color: var(--slate-d);}
+
+:root[data-theme=dark] .pill.onboarding {color: var(--slate);}
+
+.pill.active {background: var(--ok-tint); color: var(--ok);}
+
+.pill.revoked {background: var(--danger-tint); color: var(--danger);}
+
+:where([data-account="vendor"],[data-portal="admin"]) .mov { position: fixed; inset: 0; background: rgba(20, 28, 34, .5); backdrop-filter: blur(3px); display: grid; place-items: center; padding: var(--space-20); z-index: 50 }
+
+:where([data-account="vendor"],[data-portal="admin"]) .mov.enter { animation: fade .18s both }
+
+:where([data-account="vendor"],[data-portal="admin"]) .mov.enter .modal { animation: up .25s both }
+
+:where([data-account="vendor"],[data-portal="admin"]) .modal { background: var(--surface); border-radius: var(--radius-20); width: 100%; max-width: 540px; max-height: calc(100vh - 40px); overflow: auto; box-shadow: var(--shadow-lg) }
+
+:where([data-account="vendor"],[data-portal="admin"]) .mh { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-12); padding: var(--space-18) var(--space-22) 2px }
+
+:where([data-account="vendor"],[data-portal="admin"]) .mh h2 { font-size: 18px }
+
+:where([data-account="vendor"],[data-portal="admin"]) .mh p { margin: 3px 0 0; color: var(--muted); font-size: 13px }
+
+:where([data-account="vendor"],[data-portal="admin"]) .mh .x { border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted) }
+
+:where([data-account="vendor"],[data-portal="admin"]) .mb { padding: var(--space-8) var(--space-22) 2px }
+
+:where([data-account="vendor"],[data-portal="admin"]) .mf { display: flex; justify-content: flex-end; gap: var(--space-10); padding: var(--space-12) var(--space-22) var(--space-16); border-top: 1px solid var(--line); margin-top: var(--space-6) }
+
+:where([data-account="vendor"],[data-portal="admin"]) .fld { margin-bottom: 9px }
+
+:where([data-account="vendor"],[data-portal="admin"]) .fld label { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: var(--space-4) }
+
+:where([data-account="vendor"],[data-portal="admin"]) .fld label .req { color: var(--danger); margin-left: 2px }
+
+:where([data-account="vendor"],[data-portal="admin"]) .fld label .opt-t { color: var(--faint); font-weight: 500 }
+
+:where([data-account="vendor"],[data-portal="admin"]) .in { padding: var(--space-8) 11px; font-size: 13.5px; border-radius: var(--radius-10) }
+
+:where([data-account="vendor"],[data-portal="admin"]) .in:focus { border-color: var(--slate); outline: none; box-shadow: 0 0 0 3px rgba(var(--brand-rgb), .15) }
+
+:where([data-account="vendor"],[data-portal="admin"]) .in:disabled { background: var(--surface-2); color: var(--muted) }
+
+:where([data-account="vendor"]) textarea.in { font: inherit; resize: vertical; min-height: 78px }
+
+.pill.out {background: none; border: 1.5px solid var(--ok); color: var(--ok);}
+
+.pill.out.sl {border-color: var(--slate); color: var(--slate);}
+
+.pill.out.vi {border-color: #8a63b8; color: #8a63b8;}
+
+:where([data-portal="consultant"]) .mbox .sg { display: block; padding: var(--space-14) 0 }
+
+:where([data-portal="consultant"]) .mbox .sg>b { margin-bottom: var(--space-10) }
+
+.pills { margin-bottom: var(--space-12) }
+
+:where([data-portal="consultant"]) .mbox .row2 { align-items: end }
+
+:where([data-portal="consultant"]) .mbox.rcm { width: min(560px, 100%) }
+
+:where([data-portal="consultant"]) .mbox.rcm .mic { margin-bottom: var(--space-12) }
+
+:where([data-portal="consultant"]) .mbox.rvm { width: min(680px, 100%) }
+
+:where([data-portal="consultant"]) .mbox.w { width: min(560px, 100%) }
+
+:where([data-portal="consultant"]) .mbox.xw { width: min(640px, 100%) }
+
+:where([data-portal="consultant"]) .mbox .scr { padding: 2px var(--space-4) 2px 2px; margin: 0 -4px 0 -2px }
+
+:where([data-portal="consultant"]) .mbox .fld { margin-bottom: var(--space-12) }
+
+:where([data-portal="consultant"]) .mbox h4 { font: 700 13px Manrope; margin: var(--space-14) 0 var(--space-10); color: var(--slate-d) }
+
+.pill.pu {background: #efe8f7; color: #7a4fa8;}
+
+:root[data-theme=dark] .pill.pu {background: #33283f; color: #c7a8ea;}
+
+:where([data-portal="consultant"]) .fld .in.ro { background: var(--slate-tint); color: var(--muted) }
+
+.pill.hgr {background: var(--track, #eef1f3); color: var(--muted);}
+
+.pill.signed {background: var(--ok-tint); color: var(--ok);}
+
+.pill.ended {background: var(--track); color: var(--muted);}
+
+.pill.suspended {background: var(--danger-tint); color: var(--danger);}
+
+:where([data-portal="admin"]) textarea.in { font: inherit }
+
+:where([data-portal="admin"]) select.in { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center }
+
+.pill.engaged {background: var(--ok-tint); color: var(--ok);}
+
+.pill.interviewing {background: var(--slate-tint-2); color: var(--slate-d);}
+
+.pill.shortlisted {background: var(--amber-tint); color: var(--amber);}
+
+.pill.offered {background: var(--slate-tint-2); color: var(--slate-d);}
+
+:root[data-theme=dark] .pill.offered {color: var(--slate);}
+
+.pill.o-am {background: var(--amber-tint); color: var(--amber);}
+
+.pill.o-sl {background: var(--slate-tint-2); color: var(--slate-d);}
+
+:root[data-theme=dark] .pill.o-sl {color: var(--slate);}
+
+.pill.o-ok {background: var(--ok-tint); color: var(--ok);}
+
+.pill.o-dg {background: var(--danger-tint); color: var(--danger);}
+
+:root[data-theme=dark] .pill.cd {color: #b4c0c9;}
+
+/* Shared motion tokens and surface variants. */
+:root:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]) { --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-io: cubic-bezier(.65, 0, .35, 1); --dur-1: .14s; --dur-2: .22s; --dur-3: .36s; --lift: 0 14px 30px -14px rgba(44, 62, 76, .30) }
+
+:root:where([data-portal="client"]:not([data-account="vendor"]),[data-portal="consultant"]):not([data-theme=dark]) { --shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .05), 0 10px 28px -14px rgba(var(--brand-dd-rgb), .14) }
+:root:where([data-account="vendor"]) { --ease-out: cubic-bezier(.22, 1, .36, 1) }
+
+/* Components share the same geometry and states in every portal. Legacy class
+   aliases remain supported so existing actions and status renderers keep working. */
+:root {
+  --button-height: 38px;
+  --button-height-sm: 30px;
+  --button-height-lg: 44px;
+  --button-font-size: 13px;
+  --button-radius: var(--radius-10);
+  --card-radius: var(--radius-16);
+  --card-padding-default: var(--space-20);
+  --card-shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .06);
+  --card-shadow-raised: 0 8px 24px rgba(var(--brand-dd-rgb), .12);
+  --badge-height: 24px;
+  --badge-font-size: 12px;
+}
+:root[data-theme=dark] { --card-shadow: 0 1px 3px rgba(0, 0, 0, .2); --card-shadow-raised: 0 8px 24px rgba(0, 0, 0, .35) }
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: var(--button-height);
+  min-height: var(--button-height);
+  padding: 0 var(--space-16);
+  border: 1px solid var(--line-2);
+  border-radius: var(--button-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--button-font-size);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+.btn.sm { height: var(--button-height-sm); min-height: var(--button-height-sm); padding-inline: 11px; font-size: 12px }
+.btn.lg { height: var(--button-height-lg); min-height: var(--button-height-lg); padding-inline: var(--space-20); font-size: 14px }
+.btn:is(.p, .primary) { background: var(--slate-d); border-color: var(--slate-d); color: #fff }
+.btn:is(.dg, .dng, .danger) { background: var(--surface); border-color: var(--danger); color: var(--danger) }
+.btn:is(.dgp, .danger-primary) { background: var(--danger); border-color: var(--danger); color: #fff }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--ink) }
+.btn.light { background: #fff; border-color: #fff; color: var(--brand-dd) }
+.btn.sent { background: var(--ok-tint); border-color: var(--ok); color: var(--ok) }
+.btn:where(:not(:disabled, [aria-disabled=true], [aria-busy=true], .loading)):hover { background: var(--slate-tint); border-color: var(--slate) }
+.btn:is(.p, .primary):where(:not(:disabled, [aria-disabled=true], [aria-busy=true], .loading)):hover { background: var(--brand-dd); border-color: var(--brand-dd); color: #fff }
+.btn:is(.dg, .dng, .danger):where(:not(:disabled, [aria-disabled=true], [aria-busy=true], .loading)):hover { background: var(--danger-tint); border-color: var(--danger) }
+.btn:is(.dgp, .danger-primary):where(:not(:disabled, [aria-disabled=true], [aria-busy=true], .loading)):hover { background: color-mix(in srgb, var(--danger) 85%, #000); border-color: var(--danger) }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.btn:is(:disabled, [aria-disabled=true]) { opacity: .5; cursor: not-allowed; transform: none; filter: none; box-shadow: none }
+.btn:is(.loading, [aria-busy=true]) { position: relative; color: transparent; cursor: progress; transform: none; filter: none }
+.btn:is(.loading, [aria-busy=true]) > * { visibility: hidden }
+.btn:is(.loading, [aria-busy=true])::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid var(--line-2);
+  border-top-color: var(--slate);
+  border-radius: 50%;
+  animation: portal-button-spin .7s linear infinite;
+}
+.btn:is(.p, .primary, .dgp, .danger-primary):is(.loading, [aria-busy=true])::after { border-color: rgba(255, 255, 255, .4); border-top-color: #fff }
+@keyframes portal-button-spin {to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+.btn { transition: none }
+.btn:is(.loading, [aria-busy=true])::after { animation: none }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding, var(--card-padding-default));
+  box-shadow: var(--card-elevation, var(--card-shadow));
+}
+.card.card--compact { --card-padding: var(--space-16) }
+.card.card--flush { --card-padding: 0 }
+.card.card--flat { --card-elevation: none }
+.card.card--raised { --card-elevation: var(--card-shadow-raised) }
+.card.card--interactive { transition: border-color .15s, box-shadow .15s }
+.card.card--interactive:is(:hover, :focus-within) { border-color: var(--accent); --card-elevation: 0 0 0 2px var(--slate-tint-2) }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--badge-height);
+  min-height: var(--badge-height);
+  align-self: center;
+  padding: 2px var(--space-10);
+  border: 1px solid transparent;
+  border-radius: var(--radius-99);
+  background: var(--slate-tint-2);
+  color: var(--slate-d);
+  font-family: var(--font-body);
+  font-size: var(--badge-font-size);
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.pill.sm { height: 20px; min-height: 20px; padding: 2px var(--space-8); font-size: 11px; line-height: 14px }
+.pill::before { content: ""; display: block; flex: 0 0 6px; width: 6px; height: 6px; border-radius: 50%; background: currentColor }
+/* Old renderers may still include an empty dot element. Only the generated dot
+   is drawn; meaningful icons and text are preserved. */
+.pill > i:empty { display: none }
+.pill:is(.ok, .active, .signed, .engaged, .ivs-paid, .o-ok) { background: var(--ok-tint); color: var(--ok) }
+.pill:is(.am, .invited, .shortlisted, .ivs-wait, .o-am) { background: var(--amber-tint); color: var(--amber) }
+.pill:is(.dg, .dng, .rd, .revoked, .suspended, .ivs-over, .o-dg) { background: var(--danger-tint); color: var(--danger) }
+.pill:is(.cd, .ended, .hgr, .ivs-sched) { background: var(--track); color: var(--muted) }
+.pill:is(.bl, .onboarding, .interviewing, .offered, .o-sl) { background: var(--slate-tint-2); color: var(--slate-d) }
+.pill.out { border-width: 1px }
+:root[data-theme=dark] .pill { color: var(--slate) }
+:root[data-theme=dark] .pill:is(.ok, .active, .signed, .engaged, .ivs-paid, .o-ok) { color: var(--ok) }
+:root[data-theme=dark] .pill:is(.am, .invited, .shortlisted, .ivs-wait, .o-am) { color: var(--amber) }
+:root[data-theme=dark] .pill:is(.dg, .dng, .rd, .revoked, .suspended, .ivs-over, .o-dg) { color: var(--danger) }
+:root[data-theme=dark] .pill:is(.cd, .ended, .hgr, .ivs-sched) { color: var(--muted) }
+
+:root[data-theme=dark] .pill.out { color: var(--ok) }
+:root[data-theme=dark] .pill.out.sl { color: var(--slate) }
+:root[data-theme=dark] .pill.out.vi { color: #c7a8ea; border-color: currentColor }
+
+/* Shared shell: wide at >1024px, compact rail through 1024px, tighter page
+   spacing through 700px. JS consumes the same 1024px query via PortalUI.narrow. */
+:root { --shell-sidebar: 248px; --shell-rail: 78px; --shell-header: 64px; --shell-gutter: 40px; --dialog-sm: 440px; --dialog-md: 540px; --dialog-lg: 720px }
+html #app { flex-direction: row; min-height: 100dvh }
+#app > .side { background: var(--surface); border-right: 1px solid var(--line); position: sticky; top: 0; width: var(--shell-sidebar); flex: 0 0 var(--shell-sidebar); height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; padding: 18px 14px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; overscroll-behavior: contain }
+#app > .side > * { flex-shrink: 0 }
+#app > .side > .sp { display: block; flex: 1 0 0 }
+#app > .side .nav { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 4px }
+#app > .side .s-head { margin-bottom: 0 }
+#app > .side .profrow { margin-left: 0 }
+#app > .side .tgl { right: 0; top: 0; transform: none; width: 28px; height: 28px }
+#app > .side .brandlogo { padding-left: 0; max-width: calc(100% - 30px); overflow: hidden }
+#app > .side .brandlogo img { max-width: 100%; height: auto }
+#app > .side.c { width: var(--shell-rail); flex-basis: var(--shell-rail) }
+#app > .side.c .brandlogo { max-width: 40px }
+#app > .side.c .brandlogo img { max-width: none; height: 28px }
+#app > .side.c .tgl { top: 34px; right: 0 }
+#app > .side.c .s-head { margin-bottom: 28px }
+#app > .side.c :is(.vtag, .lbl, .who, .ni span, .cta span, .vas) { display: none }
+#app > .side.c .ni { justify-content: center; padding: 10px 0 }
+#app > .side.c .profrow { flex-direction: column; gap: 8px }
+#app > .side.c .seg { display: grid; grid-template-columns: 1fr; margin: 0 }
+#app > .side.c .seg button span { display: none }
+#app > .side.c .seg button { justify-content: center }
+#app > .main { flex: 1; min-width: 0; position: relative }
+#app > .main > .top { position: sticky; top: 0; z-index: 20; min-height: var(--shell-header); height: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px var(--shell-gutter); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); color: var(--muted); font-size: 13px; overflow-wrap: anywhere }
+#app > .main > .page { padding-inline: var(--shell-gutter); min-width: 0 }
+.shell-back { border: 0; padding: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline }
+.shell-back:focus-visible, #app > .side :is(button,a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+@media (max-width: 1024px) {
+  :root { --shell-gutter: 24px }
+  #app > .side { width: var(--shell-rail); flex-basis: var(--shell-rail) }
+  #app > .side .tgl { display: none }
+  #app > .side.c .s-head { margin-bottom: 0 }
+  #app > .side.c :is(.lbl,.vtag) { display: none }
+}
+@media (max-width: 700px) { :root { --shell-gutter: 16px } }
+@media (max-height: 500px) { #app > .side { gap: 8px; padding-block: 10px } }
+
+/* Both dialog renderers are normalized into header/body/footer by portal-ui.js. */
+.mov:has(> .portal-dialog) { padding: 16px; align-items: center }
+[role=dialog].portal-dialog[data-dialog-size] { display: flex; flex-direction: column; position: relative; width: min(var(--dialog-width, var(--dialog-md)), 100%); max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-lg); overflow: hidden; text-align: left }
+[role=dialog].portal-dialog[data-dialog-size=sm] { --dialog-width: var(--dialog-sm) }
+[role=dialog].portal-dialog[data-dialog-size=md] { --dialog-width: var(--dialog-md) }
+[role=dialog].portal-dialog[data-dialog-size=lg] { --dialog-width: var(--dialog-lg) }
+.portal-dialog > .dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px; margin: 0; flex: 0 0 auto; border-bottom: 1px solid var(--line) }
+.portal-dialog .dialog-header :is(h1,h2,h3,h4) { font-family: var(--font-heading); font-size: 20px; line-height: 1.3; margin: 0; padding: 0; color: var(--ink) }
+.portal-dialog .dialog-header p { margin: 6px 0 0; color: var(--muted); font-size: 13px }
+.portal-dialog > .dialog-header .x { position: static; flex: 0 0 32px; margin: -4px -4px 0 auto; width: 32px; height: 32px; border: 0; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: 22px; line-height: 1; display: grid; place-items: center }
+.portal-dialog > .dialog-body { padding: 20px; margin: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; flex: 1 1 auto }
+.portal-dialog > .dialog-footer { padding: 16px 20px; margin: 0; border-top: 1px solid var(--line); flex: 0 0 auto; display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap }
+.portal-dialog > .dialog-footer:empty { display: none }
+
+/* Tables keep domain-specific columns and existing billing/data controls. */
+table.portal-table { width: 100%; border-collapse: collapse; --table-y: 12px; --table-x: 16px }
+table.portal-table[data-density=compact] { --table-y: 8px; --table-x: 12px }
+table.portal-table[data-density] > :is(thead,tbody,tfoot) > tr > :is(th,td) { padding: var(--table-y) var(--table-x); border-top: 0; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.5 }
+table.portal-table[data-density] > thead > tr > th { font-family: var(--font-body); font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; white-space: nowrap; background: var(--surface-2) }
+table.portal-table[data-density] > tbody > tr > td { font-size: 13px }
+table.portal-table > tbody > tr:last-child > td { border-bottom: 0 }
+table.portal-table > tbody > tr:hover { background: var(--surface-2) }
+table.portal-table > tbody > tr:focus-within { background: var(--slate-tint) }
+.tw[role=region] { max-width: 100%; overflow-x: auto; scrollbar-width: thin }
+.tw[role=region]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.ivlk, .table-row-action { display: inline-flex; align-items: center; min-height: 30px; padding: 3px 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--slate-tint); color: var(--slate-d); font-family: var(--font-body); font-size: 12.5px; font-weight: 600; line-height: 1.4; text-align: left; text-decoration: none; cursor: pointer }
+.ivlk:hover, .table-row-action:hover { background: var(--slate-tint-2); border-color: var(--slate) }
+.ivlk:focus-visible, .table-row-action:focus-visible, .table-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.table-toolbar, .table-pagination { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; margin: 0; border-bottom: 1px solid var(--line) }
+.table-toolbar > label, .table-pagination > label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted) }
+.table-toolbar .in { width: auto; max-width: 100%; min-width: 0; height: 34px; padding: 4px 10px }
+.table-pagination { border-bottom: 0; border-top: 1px solid var(--line); justify-content: flex-end; font-size: 12px; color: var(--muted) }
+.table-pagination > label { margin-right: auto }
+.table-pagination .in { width: auto; height: 30px; padding: 2px 8px }
+.table-sort { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; text-align: left }
+.table-sort::after { content: '↕'; opacity: .6 }
+[aria-sort=ascending] > .table-sort::after { content: '↑'; opacity: 1 }
+[aria-sort=descending] > .table-sort::after { content: '↓'; opacity: 1 }
+.portal-table .table-empty-message { padding: 24px 16px; text-align: center; color: var(--muted) }
+
+/* Text-heavy account fields must shrink inside the shared compact shell. */
+#app .stg :is(.card, .str > div, .avrow > div, .kv > div) { min-width: 0; overflow-wrap: anywhere }
+#app .stg div.kv { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+#app .stg .thm { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)) }
+@media (max-width: 700px) { #app .stg div.kv { grid-template-columns: minmax(0, 1fr) } }
+
+/* Navigation glyphs share one registry, stroke weight, and box in every role. */
+#app > .side .sidebar-icon { width: 18px; height: 18px; flex: 0 0 18px; stroke-width: 1.8 }
