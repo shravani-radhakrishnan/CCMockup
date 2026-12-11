@@ -771,6 +771,8 @@
   <link rel="stylesheet" href="consultant-detail.css">
   <link rel="stylesheet" href="vendor-detail.css">
   <script src="resume-document.js"></script>
+  <link rel="stylesheet" href="sidebar-icons.css">
+  <script src="sidebar-icons.js"></script>
 </head>
 
   <div id="app"></div>
@@ -963,18 +965,18 @@
     IC.fin = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>';
     IC.sch = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
     const NAV = [
-      ['overview', 'Overview', IC.grid, ''],
-      ['clients', 'Clients', IC.building, 'People & accounts'],
-      ['candidates', 'Candidates', IC.users, 'People & accounts'],
-      ['vendors', 'Vendors', IC.brief, 'People & accounts'],
-      ['invites', 'Invitations', IC.mail, 'People & accounts'],
-      ['searches', 'Searches', IC.sch, 'Hiring & engagements'],
-      ['offers', 'Offers', IC.offer, 'Hiring & engagements'],
-      ['projects', 'Projects', IC.proj, 'Hiring & engagements'],
-      ['compliance', 'Forms & Compliance', IC.shield, 'Operations & finance'],
-      ['hours', 'Hours', IC.clock || IC.grid, 'Operations & finance'],
-      ['invoices', 'Invoices & Payments', IC.inv, 'Operations & finance'],
-      ['finance', 'Finance', IC.fin, 'Operations & finance']
+      ['overview', 'Overview', PortalIcons.icon('overview'), ''],
+      ['clients', 'Clients', PortalIcons.icon('company'), 'People & accounts'],
+      ['candidates', 'Candidates', PortalIcons.icon('people'), 'People & accounts'],
+      ['vendors', 'Vendors', PortalIcons.icon('company'), 'People & accounts'],
+      ['invites', 'Invitations', PortalIcons.icon('invitations'), 'People & accounts'],
+      ['searches', 'Searches', PortalIcons.icon('searches'), 'Hiring & engagements'],
+      ['offers', 'Offers', PortalIcons.icon('offers'), 'Hiring & engagements'],
+      ['projects', 'Projects', PortalIcons.icon('projects'), 'Hiring & engagements'],
+      ['compliance', 'Forms & Compliance', PortalIcons.icon('compliance'), 'Operations & finance'],
+      ['hours', 'Hours', PortalIcons.icon('hours'), 'Operations & finance'],
+      ['invoices', 'Invoices & Payments', PortalIcons.icon('invoices'), 'Operations & finance'],
+      ['finance', 'Finance', PortalIcons.icon('finance'), 'Operations & finance']
     ];
     const link = i => { const qs = '&n=' + encodeURIComponent(i.name) + '&e=' + encodeURIComponent(i.email) + (i.co ? '&c=' + encodeURIComponent(i.co) : ''); return location.href.replace(/[^/]*$/, '') + 'index.html' + (i.type === 'Vendor' ? '?vendor_invite=' : i.type === 'Client' ? '?client_invite=' : '?candidate_invite=') + i.id + qs };
 
@@ -1961,6 +1963,16 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       return `<span class="pill ${P[0]}">${P[1]}</span>` + (st === 'draft' ? `<div style="margin-top:6px"><button class="btn sm" data-a="hrem" data-v="${esc(sp.cons)}">Send reminder</button></div>` : '') + (st === 'changes' ? `<small style="display:block;color:var(--muted);margin-top:4px;max-width:220px;white-space:normal">${esc(HR_REJ)}</small>` : '');
     }
     const hrGet = (sp, mon) => { const o = HRS[hrKey(sp, mon)]; return o ? o : { h: hrBase(sp, mon), by: 'consultant' } };
+    /* Weekly mock totals are spread evenly over working dates within the engagement. */
+    function hrSlice(sp, mon, a, z) {
+      const g = hrGet(sp, mon), dates = [];
+      for (let k = 0; k < 7; k++) {
+        const d = INVE.add(mon, k), t = INVE.iso(d);
+        if (d.getDay() % 6 && t >= sp.start && t <= sp.end) dates.push(t);
+      }
+      const days = dates.filter(t => t >= a && t <= z).length;
+      return { h: dates.length ? g.h * days / dates.length : 0, exp: days * sp.hpw / 5, by: g.by };
+    }
     function hoursView() {
       const X = S.hx = S.hx || { i: null };
       const HS = HSPEC(), sp = X.i != null ? HS[X.i] : null;
@@ -2165,10 +2177,10 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
     function hoursDash() {
       const F = S.hf = S.hf || { wk: '1', st: 'all', co: '', cons: '', vend: '', sel: {} }, HS = HSPEC(), q = S.q.trim().toLowerCase();
       const isM = String(F.wk)[0] === 'm', T0 = INVE.T0(), MN = isM ? new Date(T0.getFullYear(), T0.getMonth() - +String(F.wk).slice(1), 1) : null;
-      const WKS = isM ? Array.from({ length: 10 }, (_, k) => k + 1).filter(n => { const m = hrMon(n); return m.getMonth() === MN.getMonth() && m.getFullYear() === MN.getFullYear() }) : [+F.wk];
-      const mon = hrMon(WKS[0] || 1), a = INVE.iso(hrMon(WKS[WKS.length - 1] || 1)), z = INVE.iso(INVE.add(mon, 6)), RANK = { changes: 0, draft: 1, submitted: 2, approved: 3 };
+      const WKS = isM ? Array.from({ length: 10 }, (_, k) => k + 1).filter(n => { const m = hrMon(n); return m <= new Date(MN.getFullYear(), MN.getMonth() + 1, 0) && INVE.add(m, 6) >= MN }) : [+F.wk];
+      const mon = hrMon(WKS[0] || 1), a = isM ? INVE.iso(MN) : INVE.iso(mon), z = INVE.iso(isM ? new Date(MN.getFullYear(), MN.getMonth() + 1, 0) : INVE.add(mon, 6)), RANK = { changes: 0, draft: 1, submitted: 2, approved: 3 };
       const venOf = sp => { const v = ISPEC.find(x => x.kind === 'vendor' && x.cons === sp.cons && x.proj === sp.proj); if (v) return (VENDORS.find(z => COMPE.slug(z.company) === COMPE.slug(v.co)) || {}).company || v.co; const o = sp.oid && OFFERS.find(x => x.id === sp.oid); return o && oVendor(o) ? oVendor(o).company : 'Independent' };
-      const R = !WKS.length ? [] : HS.map((sp, i) => ({ sp, i })).filter(({ sp, i }) => sp.kind === 'client' && visS(sp, i) && sp.start <= z && sp.end >= a).map(({ sp, i }) => { const W = WKS.map(n => { const m = hrMon(n), g = hrGet(sp, m); return { n, g, exp: hrBase(sp, m), st: hrSt(sp, n, g.h) } }), g = { h: W.reduce((t, w) => t + w.g.h, 0), by: (W.find(w => w.g.by !== 'consultant') || W[0]).g.by }, st = W.map(w => w.st).sort((x, y) => RANK[x] - RANK[y])[0]; return { sp, i, g, exp: W.reduce((t, w) => t + w.exp, 0), ven: venOf(sp), st, key: hrKey(sp, mon) } });
+      const R = !WKS.length ? [] : HS.map((sp, i) => ({ sp, i })).filter(({ sp, i }) => sp.kind === 'client' && visS(sp, i) && sp.start <= z && sp.end >= a).map(({ sp, i }) => { const W = WKS.map(n => { const m = hrMon(n), full = hrGet(sp, m), g = isM ? hrSlice(sp, m, a, z) : full; return { n, g, exp: isM ? g.exp : hrBase(sp, m), st: hrSt(sp, n, full.h) } }), g = { h: W.reduce((t, w) => t + w.g.h, 0), by: (W.find(w => w.g.by !== 'consultant') || W[0]).g.by }, st = W.map(w => w.st).sort((x, y) => RANK[x] - RANK[y])[0]; return { sp, i, g, exp: W.reduce((t, w) => t + w.exp, 0), ven: venOf(sp), st, key: hrKey(sp, mon) } });
       const pool = R.filter(r => (!F.co || r.sp.co === F.co) && (!F.cons || r.sp.cons === F.cons) && (!F.vend || r.ven === F.vend) && (!q || [r.sp.cons, r.sp.co, r.sp.end_co, r.sp.proj, r.ven].join(' ').toLowerCase().includes(q)));
       const rows = pool.filter(r => F.st === 'all' || r.st === F.st), uniq = x => [...new Set(x)].sort((m, n) => m.localeCompare(n));
       const n = k => pool.filter(r => r.st === k), hs = L => hfmt(L.reduce((s, r) => s + r.g.h, 0));
@@ -2176,11 +2188,11 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       const stc = (k, l, sub) => `<div class="stat clk ${F.st === k ? 'on' : ''}" role="button" tabindex="0" data-a="hft" data-v="${k}"><small>${l}</small><b>${n(k).length}</b><span>${sub}</span></div>`;
       const PGN = pgr('hrs', rows, JSON.stringify([F.wk, F.st, F.co, F.cons, F.vend, q]));
       const pick = PGN.rows.filter(r => r.st !== 'approved'), on = rows.filter(r => r.st !== 'approved' && F.sel[r.key]), act = { draft: 'Remind', changes: 'Remind to correct', submitted: 'Remind client' };
-      return `<div class="ph"><div><h1>Hours</h1><p>Every timesheet for the billing period: what is in, what is missing and what is waiting for the client.${CANHR() ? ' You can log or correct hours.' : ' Only Super Admin and Finance can log or correct hours.'}</p></div></div>
+      return `<div class="ph"><div><h1>Hours</h1><p>Every timesheet for the billing period: what is in, what is missing and what is waiting for the client.${CANHR() ? ' You can log or correct hours.' : ' Only Super Admin and Finance can log or correct hours.'}${isM ? ' Month totals include only dates in this calendar month from completed weeks; weekly mock hours are spread evenly over working days.' : ''}</p></div></div>
       <div class="stats">${stc('draft', 'Missing timesheets', 'Not submitted · ' + hs(n('draft')) + ' hrs logged')}${stc('submitted', 'Awaiting approval', hs(n('submitted')) + ' hrs with the client')}${stc('changes', 'Needs correction', 'Rejected by the client')}${stc('approved', 'Approved', hs(n('approved')) + ' hrs ready to invoice')}</div>
       <div class="card" style="padding:0"><div class="pj-fl">${sel('wk', 'Billing period', [0, 1].map(k => { const d = new Date(T0.getFullYear(), T0.getMonth() - k, 1); return ['m' + k, d.toLocaleString('en-US', { month: 'long', year: 'numeric' }) + (k ? ' (last month)' : ' (this month)')] }).concat([1, 2, 3, 4, 5, 6, 7, 8].map(w => [String(w), 'Week of ' + fmtL(INVE.iso(hrMon(w))) + ' – ' + fmtD(INVE.iso(INVE.add(hrMon(w), 6))) + (w === 1 ? ' (last week)' : '')])))}${sel('co', 'Client', uniq(R.map(r => r.sp.co)), 'All clients')}${sel('cons', 'Consultant', uniq(R.map(r => r.sp.cons)), 'All consultants')}${sel('vend', 'Vendor', uniq(R.map(r => r.ven)), 'All vendors')}${sel('st', 'Status', Object.entries(HST).map(([k, v]) => [k, v[1]]), 'All statuses')}<input class="search" data-search placeholder="Search" value="${esc(S.q)}" aria-label="Search timesheets"></div>
       ${pick.length ? `<div class="hbulk"><label class="chk"><input type="checkbox" data-hall ${on.length === pick.length ? 'checked' : ''}> ${on.length ? on.length + ' selected' : 'Select all on this page that need action (' + pick.length + ')'}</label>${on.length ? `<button class="btn sm primary" data-a="hbulk">Send ${on.length} reminder${on.length === 1 ? '' : 's'}</button>` : ''}</div>` : ''}
-      <div class="tw"><table class="otb htb"><thead><tr><th style="width:34px"></th><th>Consultant</th><th>Client · Project</th><th>Hours</th><th>Status</th><th></th></tr></thead><tbody>${PGN.rows.length ? PGN.rows.map(r => `<tr><td>${r.st !== 'approved' ? `<input type="checkbox" data-hsel="${esc(r.key)}" ${F.sel[r.key] ? 'checked' : ''} aria-label="Select ${esc(r.sp.cons)}">` : ''}</td><td><div class="hwho"><span class="hav">${esc(ini(r.sp.cons))}</span><div><b>${esc(r.sp.cons)}</b><span class="sub">${r.ven === 'Independent' ? 'Independent' : 'via ' + esc(r.ven)}</span></div></div></td><td>${esc(r.sp.end_co || r.sp.co)}<span class="sub">${esc(r.sp.proj)}${r.sp.end_co ? ' · ' + esc(r.sp.co) : ''}</span></td><td><b>${r.g.h}</b> <span class="mut">/ ${r.exp} hrs</span>${hbar(r.g.h, r.exp, r.st)}${r.g.by !== 'consultant' ? `<span class="sub" style="color:var(--amber)">Corrected by ${esc(r.g.by)}</span>` : r.g.h < r.exp ? `<span class="sub">${hfmt(r.exp - r.g.h)} under schedule</span>` : ''}</td><td><span class="pill ${HST[r.st][0]}">${HST[r.st][1]}</span>${r.st === 'changes' ? `<span class="sub" style="max-width:220px;white-space:normal">${esc(HR_REJ)}</span>` : ''}</td><td><div class="acts" style="justify-content:flex-end">${act[r.st] ? `<button class="btn sm" data-a="hrem1" data-v="${esc(r.key)}|${r.st}">${act[r.st]}</button>` : ''}<button class="btn sm" data-a="hopen" data-v="${r.i}">${CANHR() ? 'Edit' : 'View'}</button></div></td></tr>`).join('') : `<tr><td colspan="6"><div class="empty">${WKS.length ? 'No timesheets match.' : '<b>No completed weeks yet</b>Timesheets for this month appear once its first week ends.'}</div></td></tr>`}</tbody></table></div>${PGN.html}</div>`;
+      <div class="tw"><table class="otb htb"><thead><tr><th style="width:34px"></th><th>Consultant</th><th>Client · Project</th><th>Hours</th><th>Status</th><th></th></tr></thead><tbody>${PGN.rows.length ? PGN.rows.map(r => `<tr><td>${r.st !== 'approved' ? `<input type="checkbox" data-hsel="${esc(r.key)}" ${F.sel[r.key] ? 'checked' : ''} aria-label="Select ${esc(r.sp.cons)}">` : ''}</td><td><div class="hwho"><span class="hav">${esc(ini(r.sp.cons))}</span><div><b>${esc(r.sp.cons)}</b><span class="sub">${r.ven === 'Independent' ? 'Independent' : 'via ' + esc(r.ven)}</span></div></div></td><td>${esc(r.sp.end_co || r.sp.co)}<span class="sub">${esc(r.sp.proj)}${r.sp.end_co ? ' · ' + esc(r.sp.co) : ''}</span></td><td><b>${hfmt(r.g.h)}</b> <span class="mut">/ ${hfmt(r.exp)} hrs</span>${hbar(r.g.h, r.exp, r.st)}${r.g.by !== 'consultant' ? `<span class="sub" style="color:var(--amber)">Corrected by ${esc(r.g.by)}</span>` : r.g.h < r.exp ? `<span class="sub">${hfmt(r.exp - r.g.h)} under schedule</span>` : ''}</td><td><span class="pill ${HST[r.st][0]}">${HST[r.st][1]}</span>${r.st === 'changes' ? `<span class="sub" style="max-width:220px;white-space:normal">${esc(HR_REJ)}</span>` : ''}</td><td><div class="acts" style="justify-content:flex-end">${act[r.st] ? `<button class="btn sm" data-a="hrem1" data-v="${esc(r.key)}|${r.st}">${act[r.st]}</button>` : ''}<button class="btn sm" data-a="hopen" data-v="${r.i}">${CANHR() ? 'Edit' : 'View'}</button></div></td></tr>`).join('') : `<tr><td colspan="6"><div class="empty">${WKS.length ? 'No timesheets match.' : '<b>No completed weeks yet</b>Timesheets for this month appear once its first week ends.'}</div></td></tr>`}</tbody></table></div>${PGN.html}</div>`;
     }
     /* ---------- finance: company dashboard (Hunter and Barry only) and each rep's own commissions ---------- */
     const CANFIN = () => ME.id === 'hunter' || ME.id === 'barry', COMM = .10;
@@ -3099,16 +3111,16 @@ ${vs.length ? '' : '<div class="empty"><b>No matches</b>Try a different filter o
       const detailLabel = S.cmp ? 'Forms & compliance' : S.inv ? 'Invoice details' : S.offer ? 'Offer details' : '';
       const pg = S.cmp ? adminDetailPage(compDrawer(), detailLabel) : S.inv ? adminDetailPage(invDrawer(), detailLabel) : S.offer ? adminDetailPage(offerDrawer(), detailLabel) : inPage() ? drawer() : KIND[S.view] ? people(S.view) : S.view === 'searches' ? searchesView() : S.view === 'invites' ? invitesView() : S.view === 'offers' ? offersView() : S.view === 'projects' ? projectsView() : S.view === 'hours' ? hoursView() : S.view === 'invoices' ? invoicesView() : S.view === 'finance' ? financeView() : S.view === 'compliance' ? complianceView() : S.view === 'settings' ? settings() : overview();
       $('#app').innerHTML = `<aside class="side ${S.collapsed ? 'c' : ''}">
-        <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${IC.chev}</button></div>
+        <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${PortalIcons.icon('collapse')}</button></div>
         <div class="lbl">Admin</div>
         <nav class="nav" aria-label="Admin navigation">${NAV.map(([k, l, i]) => {
           l = k === 'finance' && !CANFIN() ? 'My commissions' : l;
           return `<button class="ni ${S.view === k ? 'on' : ''}" data-go="${k}" data-tip="${l}" ${S.view === k ? 'aria-current="page"' : ''}>${i}<span>${l}</span>${badge[k] ? `<i class="bd" style="background:var(--slate-d)">${badge[k]}</i>` : ''}</button>`;
         }).join('')}</nav>
         <div class="sp"></div>
-        <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
-        <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
-        <div class="profrow"><div class="prof" style="cursor:default"><span class="av">${esc(ini(ME.name))}</span><span class="who"><b>${esc(ME.name)}</b><i>${ME.role}</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${IC.out}</button></div>
+        <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${PortalIcons.icon('sun')}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${PortalIcons.icon('moon')}<span>Dark</span></button></div>
+        <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${PortalIcons.icon('settings')}<span>Settings</span></button>
+        <div class="profrow"><div class="prof" style="cursor:default"><span class="av">${esc(ini(ME.name))}</span><span class="who"><b>${esc(ME.name)}</b><i>${ME.role}</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${PortalIcons.icon('signout')}</button></div>
       </aside>
       <main class="main"><div class="top">Admin&nbsp;/&nbsp;${detailLabel ? `<b>${detailLabel}</b>` : inPage() ? `<a role="button" tabindex="0" data-a="close" style="color:var(--muted);cursor:pointer">${T[S.view]}</a>&nbsp;/&nbsp;<b>${esc((x => x.t === 'client' ? x.company : x.name)(ALL.find(x => x.id === S.drawer)))}</b>` : S.view === 'projects' && S.pj ? `<a role="button" tabindex="0" data-a="pjback" style="color:var(--muted);cursor:pointer">Projects</a>&nbsp;/&nbsp;<b>${esc((PROJS().find(x => x.id === S.pj) || {}).proj || '')}</b>` : S.view === 'searches' && S.sid ? `<a role="button" tabindex="0" data-a="sback" style="color:var(--muted);cursor:pointer">Searches</a>&nbsp;/&nbsp;<b>${esc((SRCH.find(x => x.id === S.sid) || {}).title || '')}</b>` : `<b>${T[S.view]}</b>`}</div><div class="page${pe}">${pg}</div></main>
       ${S.drawer && !inPage() && !detailLabel ? drawer() : ''}${S.cdoc ? cdocModal() : ''}${S.modal ? modal() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;

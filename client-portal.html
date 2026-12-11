@@ -12746,6 +12746,8 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
 .admin-embedded #ccp { display:none; }
 .admin-embedded .gf .g-drawer, .admin-embedded .gf .g-scrim { display:none !important; }
 </style>
+  <link rel="stylesheet" href="sidebar-icons.css">
+  <script src="sidebar-icons.js"></script>
 </head>
 
 <body>
@@ -12810,7 +12812,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       clouds: ONB ? ((ONB.techareas || []).map(v => TECH_AREA_LABELS[v] || v)) : ['CRM & Customer Platforms', 'Data, Analytics & AI']
     };
     const NOFAB = ['guided', 'searches', 'intake', 'skai', 'wizard', 'search', 'results', 'cprofile', 'sched'];
-    const NAV = [['profile', 'Profile', IC.building], ['searches', 'Searches', IC.search], ['saved', 'Saved talent', IC.bookmark], ['interviews', 'Interviews', IC.chat], ['projects', 'Projects', IC.brief], ['payments', 'Invoices & Payments', IC.dollar], ['referrals', 'Referrals', IC.users], ['team', 'Team', IC.shield || IC.users]];
+    const NAV = [['profile', 'Profile', PortalIcons.icon('profile')], ['searches', 'Searches', PortalIcons.icon('searches')], ['saved', 'Saved talent', PortalIcons.icon('saved')], ['interviews', 'Interviews', PortalIcons.icon('interviews')], ['projects', 'Projects', PortalIcons.icon('projects')], ['payments', 'Invoices & Payments', PortalIcons.icon('invoices')], ['referrals', 'Referrals', PortalIcons.icon('referrals')], ['team', 'Team', PortalIcons.icon('people')]];
     /* ---------- saved talent: save consultants into technology lists, reuse them for other positions ---------- */
     const TL = [{ n: 'Salesforce', kw: ['salesforce', 'apex', 'lwc', 'marketing cloud', 'service cloud', 'sales cloud', 'cpq'] }, { n: 'AWS & Cloud', kw: ['aws', 'azure', 'gcp', 'cloud', 'terraform', 'kubernetes'] }, { n: 'Data & Analytics', kw: ['snowflake', 'databricks', 'data', 'sql', 'tableau', 'analytics', 'python'] }, { n: 'Integration', kw: ['mulesoft', 'integration', 'api', 'boomi'] }, { n: 'Security', kw: ['security', 'iam', 'soc'] }];
     const SAVED = [{ k: 'CC-128', lists: ['AWS & Cloud', 'Data & Analytics'], pos: [] }, { k: 'CC-117', lists: ['Salesforce'], pos: [] }];
@@ -12924,16 +12926,16 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       morphHTML($('#app'), `
   <aside class="side ${S.collapsed || NARROW.matches ? 'c' : ''}">
     <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div>
-      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar">${IC.chev}</button></div>
+      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar">${PortalIcons.icon('collapse')}</button></div>
     <button class="cta" data-a="newoffer">${IC.plus}<span>New Job Posting</span></button>
     <div class="lbl">Workspace</div>
     <nav class="nav">${NAV.map(([k, l, i]) => `<button class="ni ${S.view === k || (k === 'guided' && S.view === 'intake' && INTAKE && INTAKE.via === 'guided') || (k === 'searches' && ['intake', 'skai', 'wizard'].includes(S.view) && !(S.view === 'intake' && INTAKE && INTAKE.via === 'guided')) || (k === 'searches' && ['search', 'results', 'cprofile', 'sched'].includes(S.view)) || (k === 'offers' && ['__none'].includes(S.view)) || (k === 'interviews' && S.view === 'sched') || (k === 'projects' && S.view === 'timesheet') ? 'on' : ''}" data-go="${k}" data-tip="${l}">${i}<span>${l}</span>${k === 'offers' ? `<i class="cnt">${SEARCHES.filter(x => x.posted).length}</i>` : ''}${k === 'interviews' && S.ivs.length ? '<i class="bd">2</i>' : ''}</button>`).join('')}</nav>
     <div class="sp"></div>
     <div class="foot">
-      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
-      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${IC.bell}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
-      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
-      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ORG.ini}</span><span class="who"><b>${ORG.name}</b><i>${ORG.email}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${IC.out}</button></div>
+      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${PortalIcons.icon('sun')}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${PortalIcons.icon('moon')}<span>Dark</span></button></div>
+      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${PortalIcons.icon('notifications')}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
+      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${PortalIcons.icon('settings')}<span>Settings</span></button>
+      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ORG.ini}</span><span class="who"><b>${ORG.name}</b><i>${ORG.email}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${PortalIcons.icon('signout')}</button></div>
     </div>
   </aside>
   ${S.pop ? notifPop() : ''}
@@ -13694,16 +13696,17 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     function vProjects() {
       const all = PROJ.flatMap(g => g.items), rg = mperRange(), r0 = lid(rg[0]), r1 = lid(rg[1]);
       const inPer = p => { const f = pinfo(p[0]); return p[7] ? inMper(parseAnyDate(f.created)) : !!f.start && f.start <= r1 && f.end >= r0 };
-      const perP = all.filter(inPer), active = perP.filter(p => !p[7] && p[6] !== 'Completed').length, coN = PROJ.filter(g => g.items.some(inPer)).length;
+      const groups = PROJ.map(g => ({ ...g, items: g.items.filter(inPer) })).filter(g => g.items.length);
+      const perP = groups.flatMap(g => g.items), active = perP.filter(p => !p[7] && p[6] !== 'Completed').length, coN = groups.length;
       let hrs = 0; perP.forEach(p => { if (p[7]) return; const f = pinfo(p[0]); f.cons.forEach(cid => { for (let d = new Date(rg[0]); d <= rg[1]; d.setDate(d.getDate() + 1)) hrs += tsHours(f, cid, d) }) });
       if (!all.length) return `<div class="ph"><div><h1>Projects</h1><p>Every engagement, from hiring to delivery — with timesheets for approval.</p></div></div>\n ${emptyCard(IC.brief, 'No projects yet', 'A project starts when you hire a consultant. You’ll track progress, hours and timesheets here.', newPostBtns)}`;
       return `<div class="ph"><div><h1>Projects</h1><p>Every engagement, from hiring to delivery — grouped by company, with timesheets for approval.</p></div></div>
  ${mperRow()}<div class="grid g4 stagger" style="margin-bottom:18px">${[['Companies', coN], ['Projects', perP.length], ['In delivery', active], ['Hours delivered', hrs.toLocaleString('en-US')]].map(x => `<div class="card stat"><small>${x[0]} per ${mperTag()}</small><b>${x[1]}</b></div>`).join('')}</div>
- <div class="pgroups">${PROJ.filter(g => g.items.length).map(g => {
+ <div class="pgroups">${groups.map(g => {
         const open = !(S.pcol || {})[g.co], n = g.items.length, avg = Math.round(g.items.reduce((a, p) => a + p[2], 0) / n), h = g.items.reduce((a, p) => a + p[3], 0), t = g.items.reduce((a, p) => a + p[4], 0);
         return `<section class="card pgrp ${open ? 'open' : ''}" data-f="pg-${esc(g.co)}">
    <button class="pgh" data-a="pgtoggle" data-v="${esc(g.co)}" aria-expanded="${open}"><span class="av">${ini(g.co)}</span>
-    <span class="pgt"><b>${g.co}</b><small>${g.ind} · ${n} project${n > 1 ? 's' : ''} · ${h} / ${t} h</small></span>
+    <span class="pgt"><b>${g.co}</b><small>${g.ind} · ${n} project${n > 1 ? 's' : ''} · ${h} / ${t} h lifetime</small></span>
     <span class="pgavg"><span class="bar"><i style="transform:scaleX(${avg / 100})"></i></span><b>${avg}%</b></span>
     <span class="pgchev">${IC.chev}</span></button>
    ${open ? `<div class="pgbody">${g.items.map(p => {
@@ -13713,7 +13716,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
      <div class="pact">${f.cons.length ? `<details class="hc"><summary>${f.cons.length} consultant${f.cons.length > 1 ? 's' : ''}</summary><div class="hcl">${f.cons.map(id => `<span><i class="av">${ini(cname(id))}</i>${esc(cname(id))}</span>`).join('')}</div></details>` : ''}
       <button class="btn sm" data-a="tsopen" data-v="${esc(p[0])}" ${hire ? 'disabled title="Available once a consultant is hired"' : ''}>${IC.clock} Timesheet</button></div></div>`
         }).join('')}</div>` : ''}
-  </section>`}).join('')}</div>`
+  </section>`}).join('') || '<div class="card empty"><b>No projects in this period</b>Switch between Monthly and Yearly to view a different period.</div>'}</div>`
     }
 
     /* ---------- timesheets (client review & approval) ---------- */
@@ -15603,7 +15606,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
 
     const S = { view: 'dashboard', theme: document.documentElement.dataset.theme || 'light', filter: 'all', q: '', modal: null, menu: null, form: {}, err: {}, mpos: { r: 0, y: 0 }, toast: '', hideBanner: DEMO || (SIGNED_UP && invites.length > 0), collapsed: false, avatar: '', pop: false, read: [], prefs: { accepted: 1, completed: 1, reminder: 1, digest: 0, tfa: 0 } };
     try { S.collapsed = localStorage.getItem('ccv_c' + NS) === '1'; S.avatar = localStorage.getItem('ccv_av' + NS) || ''; S.read = JSON.parse(localStorage.getItem('ccv_read' + NS) || '[]'); S.prefs = Object.assign(S.prefs, JSON.parse(localStorage.getItem('ccv_prefs' + NS) || '{}')) } catch (e) { }
-    const NAV = [['company', 'Company', IC.building], ['dashboard', 'Consultants', IC.users], ['interviews', 'Interviews', IC.mail], ['offers', 'Offers', IC.doc], ['projects', 'Projects', IC.brief], ['hours', 'Hours', IC.clock], ['invoices', 'Invoices & Payments', IC.doc], ['compliance', 'Forms & Compliance', IC.folder], ['team', 'Referrals', IC.shield]];
+    const NAV = [['company', 'Company', PortalIcons.icon('company')], ['dashboard', 'Consultants', PortalIcons.icon('people')], ['interviews', 'Interviews', PortalIcons.icon('interviews')], ['offers', 'Offers', PortalIcons.icon('offers')], ['projects', 'Projects', PortalIcons.icon('projects')], ['hours', 'Hours', PortalIcons.icon('hours')], ['invoices', 'Invoices & Payments', PortalIcons.icon('invoices')], ['compliance', 'Forms & Compliance', PortalIcons.icon('compliance')], ['team', 'Referrals', PortalIcons.icon('referrals')]];
     S.as = null; S.tf = { text: '', role: 'recruiter', roles: {}, err: '' };
 
     /* ---------- team & access (first vendor sign-up = account admin) ---------- */
@@ -16585,15 +16588,15 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       if (!allowed(S.view)) S.view = NAV.map(n => n[0]).find(allowed) || 'settings';
       const T = { dashboard: 'Consultants', interviews: 'Interviews', offers: 'Offers', projects: 'Projects', hours: 'Hours', invoices: 'Invoices & Payments', payments: 'Invoices & Payments', company: 'Company', compliance: 'Forms & Compliance', team: 'Referrals', settings: 'Settings' }, W = who();
       $('#app').innerHTML = `<aside class="side ${S.collapsed ? 'c' : ''}">
-        <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${IC.chev}</button></div>
+        <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${PortalIcons.icon('collapse')}</button></div>
 
         <div class="lbl">Workspace</div>
         <nav class="nav">${NAV.filter(([k]) => allowed(k)).map(([k, l, i]) => `<button class="ni ${S.view === k ? 'on' : ''}" data-go="${k}" data-tip="${l}" ${S.view === k ? 'aria-current="page"' : ''}>${i}<span>${l}</span></button>`).join('')}</nav>
         <div class="sp"></div>
-        <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
-        <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${S.pop}">${IC.bell}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
-        <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
-        <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${esc(W.ini)}</span><span class="who"><b>${esc(W.name)}</b><i>${esc(W.email)}</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${IC.out}</button></div>
+        <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${PortalIcons.icon('sun')}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${PortalIcons.icon('moon')}<span>Dark</span></button></div>
+        <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${S.pop}">${PortalIcons.icon('notifications')}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
+        <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${PortalIcons.icon('settings')}<span>Settings</span></button>
+        <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${esc(W.ini)}</span><span class="who"><b>${esc(W.name)}</b><i>${esc(W.email)}</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${PortalIcons.icon('signout')}</button></div>
       </aside>
       ${S.pop ? notifPop() : ''}
       <main class="main"><div class="top">Client Portal&nbsp;/&nbsp;<b>${T[S.view]}</b></div><div class="page${ENTER}" id="page">${pvb()}${S.view === 'team' ? team() : S.view === 'compliance' ? vComp() : S.view === 'projects' ? vProjects() : S.view === 'hours' ? vHours() : S.view === 'interviews' ? vInterviews() : S.view === 'offers' ? vOffers() : S.view === 'invoices' ? vInvoices() : S.view === 'payments' ? vPayments() : S.view === 'company' ? company() : S.view === 'settings' ? settings() : dashboard()}</div></main>

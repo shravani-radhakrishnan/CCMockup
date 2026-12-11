@@ -6492,6 +6492,8 @@
   <script src="theme-picker.js"></script>
   <link rel="stylesheet" href="resume-document.css">
   <script src="resume-document.js"></script>
+  <link rel="stylesheet" href="sidebar-icons.css">
+  <script src="sidebar-icons.js"></script>
 </head>
 
 <body>
@@ -6546,7 +6548,7 @@
     const VEN = (ONB && ONB.vendor) || null;
     const ME = { first: (ONB && ONB.first) || 'John', last: (ONB && ONB.last) || 'Davis', email: (ONB && ONB.email) || 'john.davis@email.com' };
     ME.name = ME.first + ' ' + ME.last; ME.ini = ((ME.first[0] || '') + (ME.last[0] || '')).toUpperCase() || 'CC';
-    const NAV = [['profile', 'My Profile', IC.user], ['interviews', 'Interviews', IC.chat], ['offers', 'Offers', IC.offer], ['projects', 'Projects', IC.brief], ['payments', 'Invoices & Payments', IC.dollar], ['referrals', 'Referrals', IC.users]];
+    const NAV = [['profile', 'My Profile', PortalIcons.icon('profile')], ['interviews', 'Interviews', PortalIcons.icon('interviews')], ['offers', 'Offers', PortalIcons.icon('offers')], ['projects', 'Projects', PortalIcons.icon('projects')], ['payments', 'Invoices & Payments', PortalIcons.icon('invoices')], ['referrals', 'Referrals', PortalIcons.icon('referrals')]];
     const NARROW = window.matchMedia('(max-width:1024px)');
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -6901,16 +6903,16 @@
       morphHTML($('#app'), `
   <aside class="side ${S.collapsed || NARROW.matches ? 'c' : ''}">
     <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div>
-      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar">${IC.chev}</button></div>
+      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar">${PortalIcons.icon('collapse')}</button></div>
     <button class="cta ${S.open ? '' : 'off'}" data-a="avail" aria-pressed="${S.open}" data-tip="${S.open ? 'Open to work' : 'Not available'}"><i class="od"></i><span>${S.open ? 'Open to new work' : 'Not available'}</span></button>
     <div class="lbl">Workspace</div>
     <nav class="nav">${NAV.map(([k, l, i]) => `<button class="ni ${S.view === k || (k === 'projects' && S.view === 'timesheet') ? 'on' : ''}" data-go="${k}" data-tip="${l}">${i}<span>${l}</span>${badge(k)}</button>`).join('')}</nav>
     <div class="sp"></div>
     <div class="foot">
-      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
-      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${IC.bell}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
-      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
-      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ME.ini}</span><span class="who"><b>${esc(ME.name)}</b><i>${esc(ME.email)}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${IC.out}</button></div>
+      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${PortalIcons.icon('sun')}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${PortalIcons.icon('moon')}<span>Dark</span></button></div>
+      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${PortalIcons.icon('notifications')}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
+      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${PortalIcons.icon('settings')}<span>Settings</span></button>
+      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ME.ini}</span><span class="who"><b>${esc(ME.name)}</b><i>${esc(ME.email)}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${PortalIcons.icon('signout')}</button></div>
     </div>
   </aside>
   ${S.pop ? notifPop() : ''}
