@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-portal="client">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -9,8 +9,124 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="portal-design-system.css">
   <style data-for="client">
+    :root {
+      --brand: #547691;
+      --brand-d: #3e566a;
+      --brand-dd: #2c3e4c;
+      --brand-h: #4d6d87;
+      --brand-rgb: 84, 118, 145;
+      --brand-d-rgb: 62, 86, 106;
+      --brand-dd-rgb: 44, 62, 76;
+      --brand-hi: #c5e4d9;
+      --brand-hi2: #cfe0ec;
+      --brand-soft: #c3d1dc;
+      --bg: #f8fafb;
+      --surface: #fff;
+      --surface-2: #f8fafb;
+      --ink: #262b2f;
+      --body: #495259;
+      --muted: #68727a;
+      --faint: #8b949b;
+      --line: #dfe4e8;
+      --line-2: #d3dade;
+      --track: #e7edf1;
+      --slate: #547691;
+      --slate-d: #3e566a;
+      --slate-dd: #2c3e4c;
+      --slate-tint: #eef3f6;
+      --slate-tint-2: #e2ebf0;
+      --accent: #547691;
+      --accent-tint: #e2ebf0;
+      --ok: #3f9e83;
+      --ok-tint: #e5f4ee;
+      --amber: #c98a2e;
+      --amber-tint: #faf1e2;
+      --danger: #b4462f;
+      --danger-tint: #f7e6e1;
+      --pc-1: #b4462f;
+      --pc-2: #c98a2e;
+      --pc-3: #547691;
+      --pc-4: #2f7fa8;
+      --pc-5: #3f9e83;
+      --shadow: 0 24px 64px rgba(65, 82, 96, .08);
+      --shadow-lg: 0 32px 80px -12px rgba(44, 62, 76, .22);
+      --r: 16px;
+    }
+
+    :root[data-theme=dark] {
+      --bg: #12171b;
+      --surface: #1b2227;
+      --surface-2: #1f282e;
+      --ink: #e8edf0;
+      --body: #b9c3ca;
+      --muted: #8f9aa2;
+      --faint: #707b83;
+      --line: #2b343b;
+      --line-2: #34404a;
+      --track: #27313a;
+      --slate: #7fa3bf;
+      --slate-d: #4f7390;
+      --slate-dd: #e2ebf0;
+      --slate-tint: #232d35;
+      --slate-tint-2: #2b3842;
+      --accent: #7fa3bf;
+      --accent-tint: #2b3842;
+      --ok: #4fb596;
+      --ok-tint: #1d3a31;
+      --amber-tint: #3a2f1c;
+      --danger-tint: #3d2420;
+      --pc-1: #d9705a;
+      --pc-2: #e0a24a;
+      --pc-3: #7fa3bf;
+      --pc-4: #5aa9d1;
+      --pc-5: #4fb596;
+      --shadow: 0 24px 64px rgba(0, 0, 0, .35);
+      --shadow-lg: 0 32px 80px -12px rgba(0, 0, 0, .55);
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.5 "DM Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s, color .3s
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: Manrope, sans-serif;
+      margin: 0;
+      letter-spacing: -.01em
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: var(--ink)
+    }
+
+    svg {
+      flex: 0 0 auto
+    }
 
     @keyframes up {
       from {
@@ -52,7 +168,8 @@
 
     @keyframes float {
 
-      0%, 100% {
+      0%,
+      100% {
         transform: translateY(0)
       }
 
@@ -154,7 +271,23 @@
       min-height: 100vh
     }
 
-.side.c {
+    .side {
+      width: 248px;
+      flex: 0 0 248px;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 18px 14px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      transition: width .25s, flex-basis .25s;
+      z-index: 30
+    }
+
+    .side.c {
       width: 78px;
       flex-basis: 78px
     }
@@ -349,7 +482,12 @@
       padding: 1px 8px
     }
 
-    .side.c .lbl, .side.c .brand, .side.c .ni span, .side.c .cta span, .side.c .who, .side.c .cnt {
+    .side.c .lbl,
+    .side.c .brand,
+    .side.c .ni span,
+    .side.c .cta span,
+    .side.c .who,
+    .side.c .cnt {
       display: none
     }
 
@@ -399,7 +537,13 @@
     }
 
     @media(max-height:800px) {
-.side::-webkit-scrollbar {
+      .side {
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none
+      }
+
+      .side::-webkit-scrollbar {
         display: none
       }
 
@@ -694,7 +838,8 @@
 
     @media(max-width:700px) {
 
-      .pop.fx, .pop.fx.c {
+      .pop.fx,
+      .pop.fx.c {
         left: 12px;
         right: 12px;
         width: auto;
@@ -736,7 +881,13 @@
       flex: 0 0 8px
     }
 
-.top {
+    .main {
+      flex: 1;
+      min-width: 0;
+      position: relative
+    }
+
+    .top {
       height: 64px;
       display: flex;
       align-items: center;
@@ -822,6 +973,22 @@
       gap: 10px
     }
 
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: 22px
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
     .card h3 .r {
       margin-left: auto
     }
@@ -845,18 +1012,23 @@
 
     @media(max-width:1000px) {
 
-      .g2, .g3, .g4 {
+      .g2,
+      .g3,
+      .g4 {
         grid-template-columns: 1fr 1fr
       }
     }
 
     @media(max-width:700px) {
 
-      .g2, .g3, .g4 {
+      .g2,
+      .g3,
+      .g4 {
         grid-template-columns: 1fr
       }
 
-      .page, .top {
+      .page,
+      .top {
         padding-left: 18px;
         padding-right: 18px
       }
@@ -865,10 +1037,90 @@
         display: none
       }
 
-      .page, .top {
+      .page,
+      .top {
         padding-left: 14px;
         padding-right: 14px
       }
+    }
+
+    .btn {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--slate-dd);
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: .18s;
+      white-space: nowrap
+    }
+
+    .btn:hover {
+      background: var(--slate-tint);
+      transform: translateY(-1px)
+    }
+
+    .btn.p {
+      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -8px rgba(var(--brand-d-rgb), .7)
+    }
+
+    .btn.p:hover {
+      filter: brightness(1.08)
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      pointer-events: none
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 24px;
+      white-space: nowrap;
+      padding: 0 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--slate-tint-2);
+      color: var(--slate)
+    }
+
+    .pill.ok {
+      background: var(--ok-tint);
+      color: var(--ok)
+    }
+
+    .pill.am {
+      background: var(--amber-tint);
+      color: var(--amber)
+    }
+
+    .pill.dg {
+      background: var(--danger-tint);
+      color: var(--danger)
+    }
+
+    .pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor
     }
 
     .skfill {
@@ -897,7 +1149,14 @@
       font-size: 13px
     }
 
-    .skfill .btn {justify-content: center;}
+    .skfill .btn {
+      justify-content: center
+    }
+
+    .skfill .btn[disabled] {
+      opacity: .7;
+      cursor: progress
+    }
 
     .skmsg {
       font-size: 12.5px;
@@ -917,12 +1176,19 @@
       border-radius: 99px;
       background: var(--slate-tint-2);
       color: var(--slate);
-      font: 700 10.5px var(--font-heading);
+      font: 700 10.5px Manrope, sans-serif;
       letter-spacing: .02em;
       vertical-align: middle
     }
 
-    .skai .sk2-hbtns, .sk2-hbtns {
+    .fld.aif .in,
+    .fld.aif .ms-box,
+    .fld.aif .opt.on {
+      border-color: var(--accent)
+    }
+
+    .skai .sk2-hbtns,
+    .sk2-hbtns {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -938,6 +1204,10 @@
       cursor: default;
       transition: border-color .18s, transform .18s;
       position: relative
+    }
+
+    .sq:hover {
+      border-color: var(--accent)
     }
 
     .sq-meta {
@@ -971,6 +1241,11 @@
       height: 38px;
       flex: 1;
       max-width: 520px
+    }
+
+    .sq-ttl .btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed
     }
 
     .sq-pen {
@@ -1016,7 +1291,8 @@
       display: none
     }
 
-    .sq-ef:hover, .sq-ef:focus-visible {
+    .sq-ef:hover,
+    .sq-ef:focus-visible {
       background: var(--slate-tint-2);
       outline: none
     }
@@ -1068,7 +1344,8 @@
       z-index: 20
     }
 
-    .sq-info:hover::after, .sq-info:focus-visible::after {
+    .sq-info:hover::after,
+    .sq-info:focus-visible::after {
       opacity: 1
     }
 
@@ -1158,7 +1435,8 @@
       position: relative
     }
 
-    .pgrp:has(.hc[open]), .pgrp:focus-within {
+    .pgrp:has(.hc[open]),
+    .pgrp:focus-within {
       z-index: 10
     }
 
@@ -1264,7 +1542,9 @@
       font-size: 12px
     }
 
-    .prow .pill {justify-self: end;}
+    .prow .pill {
+      justify-self: end
+    }
 
     @media(max-width:760px) {
       .pgavg {
@@ -1277,7 +1557,9 @@
         padding-left: 20px
       }
 
-      .prow .pill {justify-self: start;}
+      .prow .pill {
+        justify-self: start
+      }
     }
 
     .chip {
@@ -1359,6 +1641,17 @@
       justify-content: center;
       position: relative;
       flex-wrap: wrap
+    }
+
+    .hero .btn {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .25)
+    }
+
+    .hero .btn.p {
+      background: #fff;
+      color: var(--brand-dd)
     }
 
     .steps3 {
@@ -1458,7 +1751,8 @@
       transition: border-color .15s, box-shadow .15s
     }
 
-    .pcard:hover, .pcard:focus-visible {
+    .pcard:hover,
+    .pcard:focus-visible {
       border-color: var(--accent);
       outline: none
     }
@@ -1475,7 +1769,8 @@
       color: var(--slate-d)
     }
 
-    .pcm.still, .pcm.still .mbox {
+    .pcm.still,
+    .pcm.still .mbox {
       animation: none
     }
 
@@ -1676,7 +1971,8 @@
       transition: .15s
     }
 
-    .pcph:hover .pcphi, .pcph:focus-visible .pcphi {
+    .pcph:hover .pcphi,
+    .pcph:focus-visible .pcphi {
       opacity: 1
     }
 
@@ -1724,7 +2020,7 @@
       justify-content: center;
       white-space: nowrap;
       letter-spacing: -.02em;
-      font-family: var(--font-heading);
+      font-family: Manrope, sans-serif;
       font-weight: 800;
       line-height: 1
     }
@@ -1740,6 +2036,69 @@
     }
 
     /* fields */
+    .fld {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px
+    }
+
+    .fld>label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--body)
+    }
+
+    .fld>label .rq {
+      color: var(--danger);
+      margin-left: 2px
+    }
+
+    .in {
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line-2);
+      border-radius: 11px;
+      background: var(--surface);
+      outline: 0;
+      transition: .18s;
+      width: 100%
+    }
+
+    select.in {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b949b' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px
+    }
+
+    textarea.in {
+      height: auto;
+      min-height: 90px;
+      padding: 12px 14px;
+      resize: vertical
+    }
+
+    .in:focus {
+      border-color: var(--slate);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--slate) 18%, transparent)
+    }
+
+    .fld.err .in {
+      border-color: var(--danger);
+      animation: shake .35s both
+    }
+
+    .fld .em {
+      display: none;
+      color: var(--danger);
+      font-size: 12px
+    }
+
+    .fld.err .em {
+      display: block
+    }
 
     @keyframes shake {
       25% {
@@ -1810,6 +2169,12 @@
       color: var(--accent);
       font-weight: 800;
       animation: pop .3s both
+    }
+
+    .fld.err .opts {
+      outline: 1.5px solid var(--danger);
+      outline-offset: 4px;
+      border-radius: 13px
     }
 
     .hst { display: flex; gap: 8px; flex-wrap: wrap }
@@ -2058,6 +2423,39 @@
     }
 
     /* tables */
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: 0 14px 10px
+    }
+
+    td {
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px
+    }
+
+    tbody tr {
+      transition: .15s;
+      animation: up .5s both
+    }
+
+    tbody tr:hover {
+      background: var(--slate-tint)
+    }
+
+    .tw {
+      overflow-x: auto
+    }
 
     .mini {
       display: flex;
@@ -2094,7 +2492,8 @@
       cursor: pointer
     }
 
-    .drop:hover, .drop.ov {
+    .drop:hover,
+    .drop.ov {
       border-color: var(--accent);
       background: var(--accent-tint);
       color: var(--accent)
@@ -2361,11 +2760,17 @@
       animation: fade .3s both
     }
 
+    .fld.err .msb {
+      border-color: var(--danger)
+    }
+
     .ms {
       position: relative
     }
 
-    .fld:has(.ms.open), .fu:has(.ms.open), .ms.open {
+    .fld:has(.ms.open),
+    .fu:has(.ms.open),
+    .ms.open {
       position: relative;
       z-index: 40
     }
@@ -2385,7 +2790,8 @@
       transition: .18s
     }
 
-    .msb:hover, .ms.open .msb {
+    .msb:hover,
+    .ms.open .msb {
       border-color: var(--slate)
     }
 
@@ -2513,6 +2919,7 @@
       overflow: auto;
       animation: pop .2s both
     }
+
 
     .mhd {
       margin: 6px 0 2px;
@@ -2753,6 +3160,61 @@
     }
 
     /* modals */
+    .mov {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(10, 16, 20, .55);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      animation: fade .2s both
+    }
+
+    .mbox {
+      position: relative;
+      width: min(480px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      animation: pop .3s both
+    }
+
+    .mbox h3 {
+      font-size: 20px;
+      margin-bottom: 6px
+    }
+
+    .mbox p {
+      color: var(--muted);
+      margin: 0 0 18px
+    }
+
+    .mbox .x {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--slate-tint);
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1
+    }
+
+    .mact {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap
+    }
 
     .mic {
       width: 56px;
@@ -2784,7 +3246,8 @@
       transition: .2s
     }
 
-    .dz:hover, .dz.ov {
+    .dz:hover,
+    .dz.ov {
       border-color: var(--slate);
       background: var(--slate-tint);
       color: var(--slate-d)
@@ -3009,15 +3472,25 @@
       animation: up .55s both
     }
 
-    .rc>.card {flex: 1; min-width: 0; transition: .25s;}
+    .rc>.card {
+      flex: 1;
+      min-width: 0;
+      padding: 20px;
+      transition: .25s
+    }
 
     .rc>.cbx {
       margin-top: 26px
     }
 
-    .rc.on>.card {border-color: var(--slate); --card-elevation: 0 0 0 3px var(--slate-tint-2);}
+    .rc.on>.card {
+      border-color: var(--slate);
+      box-shadow: 0 0 0 3px var(--slate-tint-2), var(--shadow)
+    }
 
-    .rc>.card:hover {transform: translateY(-2px);}
+    .rc>.card:hover {
+      transform: translateY(-2px)
+    }
 
     .chd {
       display: flex;
@@ -3176,6 +3649,18 @@
       box-shadow: var(--shadow-lg);
       animation: up .35s both;
       white-space: nowrap
+    }
+
+    .selbar .btn {
+      background: rgba(255, 255, 255, .12);
+      color: inherit;
+      border-color: rgba(255, 255, 255, .2)
+    }
+
+    .selbar .btn.p {
+      background: var(--slate);
+      border-color: transparent;
+      color: #fff
     }
 
     /* consultant profile */
@@ -3361,12 +3846,14 @@
       --card-shadow-lg: var(--shadow-lg);
       --r-card: 16px;
       --slate-text: var(--slate);
-      font-family: var(--font-body);
+      font-family: "DM Sans", system-ui, sans-serif;
       color: var(--ink)
     }
 
-    .skai h1, .skai h2, .skai h3 {
-      font-family: var(--font-heading);
+    .skai h1,
+    .skai h2,
+    .skai h3 {
+      font-family: Manrope, sans-serif;
       margin: 0;
       letter-spacing: -.01em
     }
@@ -3375,7 +3862,11 @@
       box-sizing: border-box
     }
 
-    .skai h1, .skai h2, .skai h3, .skai .brand, .skai .headline {
+    .skai h1,
+    .skai h2,
+    .skai h3,
+    .skai .brand,
+    .skai .headline {
       font-family: "Manrope", "Manrope Variable", sans-serif
     }
 
@@ -3457,9 +3948,62 @@
       max-width: 520px
     }
 
-    .skai .btn {display: inline-flex; align-items: center;}
+    .skai .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      transition: transform .12s, box-shadow .12s, background .12s
+    }
 
-    .skai .card {background: var(--surface); border: 1px solid var(--line);}
+    .skai .btn:active {
+      transform: scale(.97)
+    }
+
+    .skai .btn.primary {
+      background: var(--slate-d);
+      color: #fff
+    }
+
+    .skai .btn.primary:hover {
+      background: var(--slate-dd);
+      box-shadow: 0 14px 26px -12px rgba(var(--brand-d-rgb), .5)
+    }
+
+    .skai .btn.primary:disabled {
+      background: #b7c2c9;
+      cursor: not-allowed;
+      box-shadow: none
+    }
+
+    .skai .btn.ghost {
+      background: var(--surface);
+      color: var(--slate-d);
+      border-color: var(--line-2)
+    }
+
+    .skai .btn.ghost:hover {
+      border-color: var(--slate);
+      color: var(--slate-dd)
+    }
+
+    .skai .btn.sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 9px
+    }
+
+    .skai .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      padding: 20px 22px;
+      box-shadow: var(--card-shadow)
+    }
 
     .skai .badge {
       display: inline-flex;
@@ -3826,7 +4370,9 @@
 
     @keyframes sk-bounce {
 
-      0%, 60%, 100% {
+      0%,
+      60%,
+      100% {
         transform: translateY(0);
         opacity: .5
       }
@@ -4538,7 +5084,9 @@
       margin-bottom: 5px
     }
 
-    .skai .field input, .skai .field select, .skai .field textarea {
+    .skai .field input,
+    .skai .field select,
+    .skai .field textarea {
       width: 100%;
       border: 1.5px solid var(--line-2);
       border-radius: 10px;
@@ -4549,7 +5097,9 @@
       transition: border-color .15s
     }
 
-    .skai .field input:focus, .skai .field select:focus, .skai .field textarea:focus {
+    .skai .field input:focus,
+    .skai .field select:focus,
+    .skai .field textarea:focus {
       border-color: var(--slate)
     }
 
@@ -4724,7 +5274,8 @@
       border-radius: 999px
     }
 
-    .skai .interview-row, .skai .pay-row {
+    .skai .interview-row,
+    .skai .pay-row {
       display: grid;
       grid-template-columns: 2fr 1.4fr 1fr 1fr;
       gap: 12px;
@@ -4734,7 +5285,8 @@
       font-size: 13px
     }
 
-    .skai .interview-row:last-child, .skai .pay-row:last-child {
+    .skai .interview-row:last-child,
+    .skai .pay-row:last-child {
       border-bottom: none
     }
 
@@ -4909,7 +5461,9 @@
       color: var(--faint)
     }
 
-    .skai .isec.err .iin, .skai .isec.err .sit-opt, .skai .isec.err .irad {
+    .skai .isec.err .iin,
+    .skai .isec.err .sit-opt,
+    .skai .isec.err .irad {
       border-color: var(--danger)
     }
 
@@ -4929,7 +5483,8 @@
       gap: 8px
     }
 
-    .skai .sit-opt, .skai .irad {
+    .skai .sit-opt,
+    .skai .irad {
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -4945,17 +5500,20 @@
       transition: border-color .18s, background .18s, transform .18s
     }
 
-    .skai .sit-opt:hover, .skai .irad:hover {
+    .skai .sit-opt:hover,
+    .skai .irad:hover {
       border-color: var(--slate);
       transform: translateY(-1px)
     }
 
-    .skai .sit-opt.on, .skai .irad.on {
+    .skai .sit-opt.on,
+    .skai .irad.on {
       border-color: var(--slate);
       background: var(--slate-tint)
     }
 
-    .skai .sit-opt b, .skai .irad b {
+    .skai .sit-opt b,
+    .skai .irad b {
       display: block;
       font-size: 13px
     }
@@ -4967,7 +5525,8 @@
       margin-top: 1px
     }
 
-    .skai .cbx2, .skai .rdo {
+    .skai .cbx2,
+    .skai .rdo {
       flex: 0 0 18px;
       width: 18px;
       height: 18px;
@@ -5139,7 +5698,8 @@
       margin-left: 0
     }
 
-    .skai .ihelp, .skai .ierr {
+    .skai .ihelp,
+    .skai .ierr {
       margin-left: 0
     }
 
@@ -5192,7 +5752,8 @@
         grid-column: 1/-1
       }
 
-      .skai .sit-grid, .skai .ibud {
+      .skai .sit-grid,
+      .skai .ibud {
         grid-template-columns: 1fr
       }
     }
@@ -5208,7 +5769,8 @@
       font-weight: 700
     }
 
-    .skai .idiv::before, .skai .idiv::after {
+    .skai .idiv::before,
+    .skai .idiv::after {
       content: "";
       flex: 1;
       height: 1px;
@@ -5293,7 +5855,8 @@
       margin-top: 12px
     }
 
-    .skai .inote a, .skai .inote button {
+    .skai .inote a,
+    .skai .inote button {
       border: 0;
       background: none;
       color: var(--slate-d);
@@ -5432,7 +5995,8 @@
       }
     }
 
-    .page, .skai {
+    .page,
+    .skai {
       overflow-anchor: none
     }
 
@@ -5675,7 +6239,8 @@
       grid-column: 1/-1
     }
 
-    .sk2-f>span, .sk2-list>span {
+    .sk2-f>span,
+    .sk2-list>span {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .05em;
@@ -6010,6 +6575,11 @@
       color: var(--slate-dd)
     }
 
+    .in:disabled {
+      opacity: .55;
+      cursor: not-allowed
+    }
+
     .ivadd { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center }
     @media (max-width: 640px) { .ivadd { grid-template-columns: 1fr } }
     .ivch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
@@ -6038,8 +6608,6 @@
     .dtts { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; max-height: 192px; overflow-y: auto; padding: 2px 4px 2px 0; box-sizing: border-box; scrollbar-width: thin; overscroll-behavior: contain }
     .dterr { display: flex; gap: 8px; align-items: flex-start; padding: 9px 12px; border: 1px solid #e3b4b0; background: #fbefee; color: #8f2f28; border-radius: 10px; font-size: 12.5px; line-height: 1.45 }
     .dterr b { font-weight: 700 }
-    .dtt-wrap { position: relative; min-width: 0 }
-    .dtt-wrap .dtt { width: 100%; text-align: left; font-family: inherit }
     .dtt { height: 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; position: relative; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); padding: 8px 28px 8px 10px; cursor: pointer; min-width: 0; transition: .12s }
     .dtt b { display: block; font-size: 13px; color: var(--ink) }
     .dtt small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
@@ -6187,7 +6755,10 @@
       grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) 140px 240px
     }
 
-    .prow .pill {justify-self: start; white-space: nowrap;}
+    .prow .pill {
+      justify-self: start;
+      white-space: nowrap
+    }
 
     @media(max-width:1000px) {
       .prow {
@@ -6217,6 +6788,11 @@
       gap: 10px;
       justify-content: flex-end;
       flex-wrap: wrap
+    }
+
+    .pact .btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed
     }
 
     .hc {
@@ -6266,7 +6842,8 @@
       font-weight: 600
     }
 
-    .hcl span>i.av, .hcl .av {
+    .hcl span>i.av,
+    .hcl .av {
       flex: none !important;
       width: 28px !important;
       height: 28px !important;
@@ -6427,6 +7004,7 @@
 .tsn { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px }
 .tsrej { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--danger, #c0392b) 7%, var(--surface)); border: 1px solid color-mix(in srgb, var(--danger, #c0392b) 25%, transparent) } .tsrej small { color: var(--muted); display: block } .tsrej p { margin: 4px 0 }
 
+
     .tsr {
       font-weight: 700;
       font-size: 13px
@@ -6446,6 +7024,11 @@
     .tsw b {
       font: 800 20px Manrope;
       text-align: right
+    }
+
+    .pill.sm {
+      font-size: 10.5px;
+      padding: 2px 8px
     }
 
     .tsdays {
@@ -6625,7 +7208,8 @@
       border-color: var(--slate)
     }
 
-    .paytb th, .paytb td {
+    .paytb th,
+    .paytb td {
       padding-left: 12px;
       padding-right: 12px
     }
@@ -6655,7 +7239,8 @@
       padding: 16px 16px 4px
     }
 
-    .paytb td, .paytb th {
+    .paytb td,
+    .paytb th {
       white-space: nowrap
     }
 
@@ -6771,7 +7356,24 @@
       line-height: 1.5
     }
 
-    .ivt2 .btn[data-a=ivadd], .fld .btn[data-a=addiv], .fld .btn[data-a=addh] {justify-self: start; align-self: flex-start; width: auto; border-style: dashed;}
+    .ivt2 .btn[data-a=ivadd],
+    .fld .btn[data-a=addiv],
+    .fld .btn[data-a=addh] {
+      justify-self: start;
+      align-self: flex-start;
+      width: auto;
+      height: 36px;
+      padding: 0 14px;
+      border-style: dashed;
+      color: var(--slate-d)
+    }
+
+    .ivt2 .btn[data-a=ivadd]:hover,
+    .fld .btn[data-a=addiv]:hover,
+    .fld .btn[data-a=addh]:hover {
+      background: var(--slate-tint);
+      border-color: var(--slate)
+    }
 
     .ivt2 {
       display: grid;
@@ -6982,7 +7584,9 @@
       background: var(--slate-tint-2)
     }
 
-    .ivact .btn:last-child {margin-left: auto;}
+    .ivact .btn:last-child {
+      margin-left: auto
+    }
 
     /* multi-round interview tracker: inline timeline */
     .rnd {
@@ -7150,14 +7754,14 @@
     .psub { margin: -4px 0 4px !important; font-size: 13px; color: var(--muted) }
     .pbody { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-height: 0; padding: 2px 2px 6px }
     .pfoot { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 0 16px; border-top: 1px solid var(--line-2) }
-
+    .pfoot .btn { height: 38px }
     .pass .chip { height: 26px; padding: 0 10px; font-size: 12px }
     .pass .in { height: 34px; padding: 0 10px; font-size: 13px; border-radius: 9px }
     .pass textarea.in { height: auto; padding: 8px 10px }
     .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 10px }
     .plink { align-self: flex-start; background: none; border: 0; padding: 0; font-size: 12.5px; font-weight: 600; color: var(--slate-d); cursor: pointer }
     .plink:hover { text-decoration: underline }
-
+    .pass .rr .btn { height: 32px }
     .pfu { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink) }
     .pfu em { font-style: normal; font-size: 11px; color: var(--muted); margin-left: 4px }
     .pfu em.rq { color: #b4423a; margin-left: 2px; font-size: 13px }
@@ -7338,8 +7942,9 @@
       margin-top: 8px
     }
 
-    .stg { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch }
+    .stg { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch } .stg .card { padding: 22px }
     @media (max-width: 1280px) { .stg { grid-template-columns: minmax(0, 1fr); max-width: 760px } }
+
 
     .stl {
       display: grid;
@@ -7471,7 +8076,8 @@
       cursor: pointer
     }
 
-    .sk-ctx button:hover, .sk-ctx button:focus-visible {
+    .sk-ctx button:hover,
+    .sk-ctx button:focus-visible {
       background: var(--slate-tint);
       outline: none
     }
@@ -7680,6 +8286,11 @@
       margin-top: 4px
     }
 
+    .slot-act .btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
     .sk2-composer:focus-within {
       border-color: var(--slate);
       box-shadow: 0 0 0 4px rgba(var(--brand-rgb), .14)
@@ -7749,7 +8360,8 @@
       margin-bottom: 0
     }
 
-    .sk2-fix>.mhead, .sk2-fix>.sqtabs {
+    .sk2-fix>.mhead,
+    .sk2-fix>.sqtabs {
       margin: 0
     }
 
@@ -7950,7 +8562,8 @@
       transition: opacity .2s
     }
 
-    .cmp td.same .badge, .cmp td.same b {
+    .cmp td.same .badge,
+    .cmp td.same b {
       filter: grayscale(1)
     }
 
@@ -8010,7 +8623,8 @@
       min-width: max-content
     }
 
-    .cmp th, .cmp td {
+    .cmp th,
+    .cmp td {
       padding: 14px 16px;
       border: 0;
       border-bottom: 1px solid var(--line);
@@ -8035,11 +8649,13 @@
       padding-bottom: 16px
     }
 
-    .cmp tr:last-child th, .cmp tr:last-child td {
+    .cmp tr:last-child th,
+    .cmp tr:last-child td {
       border-bottom: 0
     }
 
-    .cmp tbody tr:hover td, .cmp tbody tr:hover th {
+    .cmp tbody tr:hover td,
+    .cmp tbody tr:hover th {
       background: var(--slate-tint)
     }
 
@@ -8425,7 +9041,8 @@
       margin-top: 14px
     }
 
-    .sq-foot .sq-facts, .sq-foot .sq-prog {
+    .sq-foot .sq-facts,
+    .sq-foot .sq-prog {
       margin-top: 0
     }
 
@@ -8469,7 +9086,7 @@
 
     .inf { position: relative; display: inline-grid; place-items: center; color: var(--muted); cursor: help; outline: none; font-weight: 400 }
     .inf svg { width: 15px; height: 15px } .inf:hover, .inf:focus-visible { color: var(--ink) }
-    .inf em { position: absolute; left: -8px; bottom: calc(100% + 8px); width: 280px; padding: 9px 11px; border-radius: 9px; background: var(--brand-dd, #222); color: #fff; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.5; font-style: normal; text-transform: none; letter-spacing: 0; text-align: left; white-space: normal; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 50; box-shadow: 0 6px 18px rgba(0, 0, 0, .25) } .inf:hover em, .inf:focus-visible em { opacity: 1 }
+    .inf em { position: absolute; left: -8px; bottom: calc(100% + 8px); width: 280px; padding: 9px 11px; border-radius: 9px; background: var(--brand-dd, #222); color: #fff; font: 500 12px/1.5 inherit; font-style: normal; text-transform: none; letter-spacing: 0; text-align: left; white-space: normal; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 50; box-shadow: 0 6px 18px rgba(0, 0, 0, .25) } .inf:hover em, .inf:focus-visible em { opacity: 1 }
     .sqi::after {
       content: attr(data-tip);
       position: absolute;
@@ -8488,7 +9105,8 @@
       transition: opacity .15s, transform .15s
     }
 
-    .sqi:hover::after, .sqi:focus-visible::after {
+    .sqi:hover::after,
+    .sqi:focus-visible::after {
       opacity: 1;
       transform: none
     }
@@ -8588,6 +9206,22 @@
       transform: none
     }
 
+    .sq.dl .sqa .btn[disabled],
+    .sq.cl .sqa .btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed;
+      pointer-events: auto
+    }
+
+    .pill.cd {
+      background: rgba(123, 138, 150, .18);
+      color: #55646f
+    }
+
+    .pill.cd i {
+      background: #7b8a96
+    }
+
     .rmail {
       text-align: left;
       border: 1px solid var(--line);
@@ -8615,11 +9249,28 @@
 
     .rmail pre {
       white-space: pre-wrap;
-      font-family: inherit; font-size: 12.5px; font-weight: normal; line-height: 1.55;
+      font: 12.5px/1.55 inherit;
       font-family: inherit;
       margin: 10px 0 0;
       padding-top: 10px;
       border-top: 1px solid var(--line)
+    }
+
+    .btn.sent,
+    .btn.sent:disabled {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+      opacity: 1;
+      cursor: default;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .btn.sent svg {
+      width: 14px;
+      height: 14px
     }
 
     .sq.dl {
@@ -8646,7 +9297,9 @@
       background: linear-gradient(135deg, #7d3b2d, #a65745)
     }
 
-    .sq.dl .sqa.ok small, .sq.dl .sqa.ok .sqa-t, .sq.dl .sqa.ok .sqa-s {
+    .sq.dl .sqa.ok small,
+    .sq.dl .sqa.ok .sqa-t,
+    .sq.dl .sqa.ok .sqa-s {
       color: rgba(255, 255, 255, .55)
     }
 
@@ -8655,7 +9308,12 @@
       filter: grayscale(.5)
     }
 
-    .sq.dl .sqa.dr, .sq.dl .sqa.none {
+    .sq.dl .sqa.ok .btn[disabled] {
+      color: rgba(90, 40, 30, .6)
+    }
+
+    .sq.dl .sqa.dr,
+    .sq.dl .sqa.none {
       background: rgba(180, 70, 47, .08);
       border-color: rgba(180, 70, 47, .35)
     }
@@ -8671,6 +9329,15 @@
 
     .sq.dl .sqi[disabled] {
       border-color: rgba(180, 70, 47, .3)
+    }
+
+    .pill.rd {
+      background: rgba(180, 70, 47, .12);
+      color: var(--danger)
+    }
+
+    .pill.rd i {
+      background: var(--danger)
     }
 
     .skstat {
@@ -8817,7 +9484,8 @@
       padding: 0 4px 4px
     }
 
-    .wiz-sk .st:not(:last-child)::after, .wiz-sk .st:not(:last-child)::before {
+    .wiz-sk .st:not(:last-child)::after,
+    .wiz-sk .st:not(:last-child)::before {
       left: calc(50% + 24px);
       right: calc(-50% + 24px);
       top: 14px;
@@ -8887,7 +9555,7 @@
     }
 
     .aib b {
-      font-family: var(--font-heading);
+      font-family: Manrope, sans-serif;
       font-size: 15px
     }
 
@@ -8898,7 +9566,10 @@
       line-height: 1.5
     }
 
-    .aib .btn {flex: none; white-space: nowrap;}
+    .aib .btn {
+      flex: none;
+      white-space: nowrap
+    }
 
     .ph .aib {
       align-self: center;
@@ -8996,7 +9667,7 @@
     }
 
     .jpe h2 {
-      font: 700 20px var(--font-heading);
+      font: 700 20px Manrope, sans-serif;
       margin: 0 0 4px
     }
 
@@ -9040,7 +9711,8 @@
       table-layout: fixed
     }
 
-    .cmp.cmp-2 th, .cmp.cmp-2 td {
+    .cmp.cmp-2 th,
+    .cmp.cmp-2 td {
       min-width: 0;
       max-width: none
     }
@@ -9096,7 +9768,7 @@
       border: 0;
       background: var(--slate-tint-2);
       color: var(--slate-d);
-      font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: normal;
+      font: 600 11.5px inherit;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer
@@ -9119,7 +9791,8 @@
       grid-template-columns: minmax(0, 1fr)
     }
 
-    .dtrows>*, .dtr {
+    .dtrows>*,
+    .dtr {
       min-width: 0
     }
 
@@ -9184,7 +9857,7 @@
       background: var(--surface);
       border-radius: 10px;
       padding: 8px 6px;
-      font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: normal;
+      font: 600 12.5px inherit;
       color: var(--body);
       cursor: pointer;
       transition: border-color .15s, background .15s
@@ -9495,7 +10168,8 @@
       gap: 20px
     }
 
-    .nmx-req, .nmx-alt {
+    .nmx-req,
+    .nmx-alt {
       padding: 24px;
       display: flex;
       flex-direction: column;
@@ -9543,7 +10217,8 @@
       padding-top: 4px
     }
 
-    .nmx-req h4, .nmx-alt h4 {
+    .nmx-req h4,
+    .nmx-alt h4 {
       margin: 0;
       font-size: 16px
     }
@@ -9738,6 +10413,7 @@
       color: var(--body)
     }
 
+
     .sqm {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 250px;
@@ -9767,7 +10443,9 @@
       opacity: .8
     }
 
-    .sqa .btn {margin-top: 4px;}
+    .sqa .btn {
+      margin-top: 4px
+    }
 
     .sqa.ok {
       background: linear-gradient(135deg, var(--brand-dd) 0%, var(--brand-d) 55%, var(--brand) 100%);
@@ -9776,7 +10454,7 @@
     }
 
     .sqa-n {
-      font: 800 38px var(--font-heading);
+      font: 800 38px Manrope, sans-serif;
       line-height: 1
     }
 
@@ -9791,7 +10469,7 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font: 700 9.5px var(--font-heading);
+      font: 700 9.5px Manrope, sans-serif;
       font-style: normal;
       background: #e2ebf0;
       color: var(--brand-dd);
@@ -9811,6 +10489,16 @@
       margin-left: 10px
     }
 
+    .btn.light {
+      background: #fff;
+      color: var(--brand-dd);
+      border-color: #fff
+    }
+
+    .btn.light:hover {
+      background: #e2ebf0
+    }
+
     .sqa.none {
       background: var(--amber-tint);
       border: 1px solid rgba(201, 138, 46, .4)
@@ -9827,7 +10515,7 @@
     }
 
     .sqa-t {
-      font: 700 16px var(--font-heading)
+      font: 700 16px Manrope, sans-serif
     }
 
     .sqa-s {
@@ -9869,7 +10557,11 @@
       border-radius: 14px
     }
 
-    .sqa .btn {margin-top: 0; width: 100%; justify-content: center;}
+    .sqa .btn {
+      margin-top: 0;
+      width: 100%;
+      justify-content: center
+    }
 
     .sqa-row {
       display: flex;
@@ -10029,7 +10721,9 @@
 
     @keyframes gDot {
 
-      0%, 80%, 100% {
+      0%,
+      80%,
+      100% {
         opacity: .3;
         transform: translateY(0)
       }
@@ -10086,7 +10780,7 @@
     }
 
     .gf .g-title b {
-      font: 700 15px var(--font-heading);
+      font: 700 15px Manrope, sans-serif;
       color: var(--ink)
     }
 
@@ -10149,7 +10843,7 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font: 700 10.5px var(--font-heading);
+      font: 700 10.5px Manrope, sans-serif;
       background: var(--card, #fff);
       color: var(--muted)
     }
@@ -10160,12 +10854,12 @@
     }
 
     .gf .g-segs .gs b {
-      font: 600 12px var(--font-heading);
+      font: 600 12px Manrope, sans-serif;
       color: inherit
     }
 
     .gf .g-segs .gs em {
-      font: 500 11px var(--font-heading);
+      font: 500 11px Manrope, sans-serif;
       font-style: normal;
       opacity: .7
     }
@@ -10175,7 +10869,8 @@
       color: var(--ink)
     }
 
-    .gf .g-segs .gs.on .d, .gf .g-segs .gs.done .d {
+    .gf .g-segs .gs.on .d,
+    .gf .g-segs .gs.done .d {
       background: var(--slate);
       color: #fff
     }
@@ -10234,7 +10929,7 @@
       place-items: center;
       background: var(--slate-d);
       color: #fff;
-      font: 800 11px var(--font-heading)
+      font: 800 11px Manrope, sans-serif
     }
 
     .gf .g-bub {
@@ -10293,7 +10988,8 @@
       font-size: 13px
     }
 
-    .gf textarea:focus, .gf input:focus {
+    .gf textarea:focus,
+    .gf input:focus {
       outline: none;
       border-color: var(--slate);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--slate) 22%, transparent)
@@ -10423,7 +11119,7 @@
     }
 
     .gf .g-qt {
-      font: 700 15px var(--font-heading);
+      font: 700 15px Manrope, sans-serif;
       color: var(--ink);
       margin-bottom: 4px
     }
@@ -10483,12 +11179,24 @@
       transform: none
     }
 
+    .gf .g-row .btn.p:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
     .gf .g-cust {
       display: flex;
       gap: 8px;
       align-items: center;
       margin-top: 10px;
       flex-wrap: wrap
+    }
+
+    .gf .g-cust .btn,
+    .gf .g-row .btn {
+      height: 34px;
+      font-size: 12.5px;
+      padding: 0 14px
     }
 
     .gf .g-cust input {
@@ -10519,7 +11227,7 @@
     .gf .g-rg h4 {
       margin: 0;
       padding: 10px 14px;
-      font: 700 12px var(--font-heading);
+      font: 700 12px Manrope, sans-serif;
       letter-spacing: .05em;
       text-transform: uppercase;
       color: var(--slate);
@@ -10779,9 +11487,19 @@
        calm enterprise timing (no overshoot), reduced-motion safe.
        Appended last so it overrides the earlier per-component rules.
        ===================================================================== */
+    :root {
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+      --ease-io: cubic-bezier(.65, 0, .35, 1);
+      --dur-1: .14s;
+      --dur-2: .22s;
+      --dur-3: .36s;
+      --lift: 0 14px 30px -14px rgba(44, 62, 76, .30)
+    }
 
     /* every transition shares the same curve (old shorthands defaulted to "ease") */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       transition-timing-function: var(--ease-out) !important
     }
 
@@ -10854,30 +11572,37 @@
     .tpane { animation: fade .26s var(--ease-out) both }
 
     /* interactive controls: animate only visual properties, never layout */
-    .cta, .chip, .tgl, .ni, .seg button, .seg3 button, .tabs button, .opt, .in, .sq, .cand, .how, .day, .drop, .dz, .exo, .impr, .cbx, .fab, .swt, .swt i, .tsw, .thc, .slotb, .msb, .pcard, .pcit, .pcch, .pring, .ib, .ilk, .ft, .so, .prof, .sqi, .hrb, .cmp-diff, .payf .fchip, .skai .cand-card, .skai .search-card, .skai .fchip, .skai .mth, .skai .eng-chip, .skai .sit-opt, .skai .irad, .skai .iin, .skai .iup, .sk2-seg button, .sk2-in, .sk2-composer, .sk2-suggest button, .sk2-launch, .gf .g-opt, .cview .seg button {
+    .btn, .cta, .chip, .tgl, .ni, .seg button, .seg3 button, .tabs button, .opt, .in, .sq, .cand,
+    .how, .day, .drop, .dz, .exo, .impr, .cbx, .fab, .swt, .swt i, .tsw, .thc, .slotb, .msb, .pcard,
+    .pcit, .pcch, .pring, .ib, .ilk, .ft, .so, .prof, .sqi, .hrb, .cmp-diff, .payf .fchip,
+    .skai .btn, .skai .cand-card, .skai .search-card, .skai .fchip, .skai .mth, .skai .eng-chip,
+    .skai .sit-opt, .skai .irad, .skai .iin, .skai .iup, .sk2-seg button, .sk2-in, .sk2-composer,
+    .sk2-suggest button, .sk2-launch, .gf .g-opt, .cview .seg button {
       transition-property: background-color, border-color, color, box-shadow, transform, opacity, fill, stroke, filter;
       transition-duration: var(--dur-2)
     }
-    .card {transition: background-color .3s, border-color .3s, color .3s, box-shadow .3s, transform .3s;}
-.side, .top, .mbox, .pop {
+    .card, .side, .top, .mbox, .pop {
       transition: background-color .3s, border-color .3s, color .3s, box-shadow .3s, transform .3s
     }
 
     /* tactile feedback */
-
-    .cta:active, .chip:active { transform: translateY(0) scale(.97); transition-duration: .08s }
-    .skai .cand-card:hover, .skai .search-card:hover, .how:hover {
+    .btn:hover { box-shadow: 0 6px 16px -10px rgba(var(--brand-dd-rgb), .35) }
+    .btn.p:hover { filter: brightness(1.07); box-shadow: 0 12px 24px -10px rgba(var(--brand-d-rgb), .75) }
+    .btn:active, .cta:active, .chip:active, .skai .btn:active { transform: translateY(0) scale(.97); transition-duration: .08s }
+    .sq:hover, .skai .cand-card:hover, .skai .search-card:hover, .rc>.card:hover, .how:hover {
       transform: translateY(-2px); box-shadow: var(--lift)
     }
-.rc>.card:hover {transform: translateY(-2px);}
     .ni:hover { transform: translateX(2px) }
     .ni.on:hover { transform: none }
     .ni.on::before { animation: railIn .32s var(--ease-out) both }
     .cand:hover { box-shadow: var(--lift) }
     .chip:hover { transform: translateY(-1px) }
+    .in:hover { border-color: var(--line-2) }
 
     /* sidebar: smoother width change, labels fade in on expand */
-.side:not(.c) .ni span, .side:not(.c) .brand, .side:not(.c) .cta span, .side:not(.c) .who, .side:not(.c) .lbl, .side:not(.c) .cnt { animation: labelIn .3s .1s var(--ease-out) backwards }
+    .side { transition: width .34s var(--ease-out), flex-basis .34s var(--ease-out), background-color .3s, border-color .3s }
+    .side:not(.c) .ni span, .side:not(.c) .brand, .side:not(.c) .cta span,
+    .side:not(.c) .who, .side:not(.c) .lbl, .side:not(.c) .cnt { animation: labelIn .3s .1s var(--ease-out) backwards }
     .side.c .ni:hover { transform: none }
     .tgl svg { transition: transform .34s var(--ease-out) }
 
@@ -10926,14 +11651,24 @@
 
     /* ---- restraint: no per-row table animation, quieter shadows/radii/gradients ---- */
     tbody tr { animation: none !important }
-
+    :root { --r: 12px }
+    :root:not([data-theme=dark]) { --shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .05), 0 10px 28px -14px rgba(var(--brand-dd-rgb), .14) }
     .mbox { border-radius: 16px }
-
+    .btn.p { background: linear-gradient(180deg, var(--slate), var(--slate-d)); box-shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .25), 0 6px 14px -8px rgba(var(--brand-d-rgb), .6) }
+    .btn.p:hover { box-shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .25), 0 10px 20px -10px rgba(var(--brand-d-rgb), .65) }
     .cta { box-shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .25), 0 6px 14px -8px rgba(var(--brand-d-rgb), .55) }
 
     /* ---- validation + loading feedback ---- */
     @keyframes errIn { from { opacity: 0; transform: translate3d(0, -4px, 0) } to { opacity: 1; transform: none } }
     .fld.err .em, .err-msg { animation: errIn .22s var(--ease-out) both }
+    .btn:disabled, .btn[disabled] { cursor: not-allowed }
+    .btn:disabled:hover, .btn[disabled]:hover { transform: none; filter: none }
+    .btn.loading, .btn[aria-busy=true] { position: relative; color: transparent !important; pointer-events: none }
+    .btn.loading::after, .btn[aria-busy=true]::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+      border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff; animation: spin .7s linear infinite
+    }
+    .btn:not(.p).loading::after { border-color: var(--line-2); border-top-color: var(--slate) }
 
     /* small screens: hero action buttons wrap instead of overflowing */
     .hero .acts, .hero2 .acts { flex-wrap: wrap }
@@ -10971,20 +11706,30 @@
 .invst .stat b { font-size: 30px; letter-spacing: -.01em }
 .invst .stat:nth-child(1) { --ac: var(--ok) } .invst .stat:nth-child(2) { --ac: var(--ok) } .invst .stat:nth-child(3) { --ac: var(--slate) } .invst .stat:nth-child(4) { --ac: var(--amber) }
 .invst.a .stat:nth-child(1) { --ac: var(--ok) } .invst.a .stat:nth-child(2) { --ac: var(--faint) } .invst.a .stat:nth-child(4) { --ac: var(--slate) }
-
+.pill.bl { background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d) } :root[data-theme=dark] .pill.bl { color: var(--slate) }
 .paytb tbody tr:nth-child(even) td, .otb tbody tr:nth-child(even) td, .dpt2 tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--line) 50%, var(--surface)) }
 .paytb tbody tr:hover td, .otb tbody tr:hover td, .dpt2 tbody tr:hover td { background: var(--slate-tint) }
 .paytb tbody tr td.hl { background: var(--slate-tint) } .paytb.hrt tbody tr td.hl { background: transparent } .paytb.hrt tbody tr:nth-child(even) td.hl { background: color-mix(in srgb, var(--line) 50%, var(--surface)) } .paytb.hrt tbody tr:hover td.hl { background: var(--slate-tint) }
 
 .npay { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-bottom: 14px; border: 1px solid color-mix(in srgb, var(--slate) 28%, var(--line)); border-radius: var(--r, 14px); background: linear-gradient(90deg, color-mix(in srgb, var(--slate) 9%, var(--surface)), color-mix(in srgb, var(--slate) 3%, var(--surface))) }
 .npay .npi { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--slate) 16%, var(--surface)); color: var(--slate-d); flex: none } .npay .npi svg { width: 20px; height: 20px }
-.npay .npm { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 } .npay .npm small { font-size: 12.5px; font-weight: 600; color: var(--muted) } .npay .npm b { font: 800 26px var(--font-heading); letter-spacing: -.01em } .npay .npm span { font-size: 13px; color: var(--muted) }
+.npay .npm { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 } .npay .npm small { font-size: 12.5px; font-weight: 600; color: var(--muted) } .npay .npm b { font: 800 26px Manrope, sans-serif; letter-spacing: -.01em } .npay .npm span { font-size: 13px; color: var(--muted) }
 .npay .npr { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12.5px; color: var(--muted) } .npay .npo { color: var(--danger); background: var(--danger-tint); border-radius: 99px; padding: 3px 10px; font-weight: 700 }
 .invst .stsub, .invst .stat span.stsub { display: block; font-size: 12px; color: var(--faint); margin-top: 2px }
 .exx { display: block; color: var(--muted) } .dgx { color: var(--danger) !important } .okx { color: var(--ok) !important } .amx { color: var(--amber) !important } .paytb td small.dgx, .paytb td small.okx, .paytb td small.amx { display: block }
-
+.ivlk { border: 0; background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d); border-radius: 6px; padding: 2px 8px; font: 600 12.5px inherit; cursor: pointer } .ivlk:hover { background: color-mix(in srgb, var(--slate) 22%, var(--surface)) }
 
 /* invoice & payment status colours: one colour per status, shared by every portal */
+.pill.ivs-paid { background: var(--ok-tint); color: var(--ok) }
+.pill.ivs-partial { background: #efeafb; color: #6d4fc2 }
+.pill.ivs-open { background: #e4eefb; color: #2f64b5 }
+.pill.ivs-sched { background: var(--track, #eef1f3); color: var(--muted) }
+.pill.ivs-proc { background: #e0f3f6; color: #17808f }
+.pill.ivs-wait { background: var(--amber-tint); color: var(--amber, #b7791f) }
+.pill.ivs-over { background: var(--danger-tint); color: var(--danger, #b4462f) }
+:root[data-theme=dark] .pill.ivs-partial { background: #2c2541; color: #b9a5f5 }
+:root[data-theme=dark] .pill.ivs-open { background: #1f2d42; color: #8ab4ec }
+:root[data-theme=dark] .pill.ivs-proc { background: #17343a; color: #6fd0dc }
 
     .tm-ban { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r); background: var(--slate-tint); border: 1px solid var(--slate-tint-2); margin-bottom: 18px } .tm-ban h4 { margin: 0 0 2px; font-size: 14.5px } .tm-ban p { margin: 0; color: var(--body) } .tm-ban svg { width: 20px; height: 20px }
     .tm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px } .tm-stats .stat span { font-size: 12px; color: var(--faint) }
@@ -11002,31 +11747,62 @@
 
     /* sidebar hover labels: rendered as a fixed floating label so a scrolling sidebar can't clip them */
     .side [data-tip]::after, .side [data-tip]:hover::after { display: none !important }
-    #navTip { position: fixed; z-index: 9999; background: #0d1114; color: #fff; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.3; padding: 6px 10px; border-radius: 7px; white-space: nowrap; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: opacity .12s; box-shadow: 0 6px 18px rgba(0,0,0,.25) }
+    #navTip { position: fixed; z-index: 9999; background: #0d1114; color: #fff; font: 500 12px/1.3 inherit; padding: 6px 10px; border-radius: 7px; white-space: nowrap; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: opacity .12s; box-shadow: 0 6px 18px rgba(0,0,0,.25) }
     #navTip.on { opacity: 1 }
 </style>
 <style data-for="vendor">
+select.in{appearance:none;-webkit-appearance:none;padding:10px 40px 10px 14px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 
-.cpg {display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}@media(max-width:900px){.cpg {grid-template-columns:1fr}}
-.cps h4 {font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}.cpl {padding:6px 0;border-bottom:1px dashed var(--line)}.cpl small {color:var(--muted)}
-.cpav {width:56px;height:56px;border-radius:14px;font-size:19px;font-style:normal}
-.cpb {display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--slate-d,#1f5d85);color:var(--slate-d,#1f5d85);border-radius:99px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.cpb svg {width:13px;height:13px}
-.cpc {padding:16px 20px}.cpc h3 {margin:0 0 6px}.cpc .cpx {padding:10px 14px}.cpc .cpt {margin-top:6px}
-.cpc .cpt span {background:var(--slate-t,rgba(31,93,133,.1));color:var(--slate-d,#1f5d85);font-weight:600;border:1px solid rgba(31,93,133,.22)}
-.vendor-resume-inline {margin-top:14px}
-.vendor-profile-industries {margin-top:14px}.vendor-profile-industries>b {display:block;margin-bottom:8px}
-.cpn {color:var(--muted);font-size:12.5px;line-height:1.5}.cpx {border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.cpt {display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cpt span {padding:6px 13px;border-radius:99px;background:var(--bg-2,#f3f4f6);font-size:12.5px}
-.cptl {position:relative;padding-left:22px}.cptl::before {content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}.cptl>div {position:relative;padding-bottom:18px}.cptl>div::before {content:'';position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface,#fff);border:3px solid var(--slate-d,#1f5d85)}.cptl ul {margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}.cptl small {color:var(--muted)}
-.cpg2 {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}.cpg2 small {display:block;color:var(--muted);font-size:12px}.cpg2 b {font-size:14px}
+.cpg{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}@media(max-width:900px){.cpg{grid-template-columns:1fr}}
+.cps h4{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}.cpl{padding:6px 0;border-bottom:1px dashed var(--line)}.cpl small{color:var(--muted)}
+.cpav{width:56px;height:56px;border-radius:14px;font-size:19px;font-style:normal}
+.cpb{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--slate-d,#1f5d85);color:var(--slate-d,#1f5d85);border-radius:99px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.cpb svg{width:13px;height:13px}
+.cpc{padding:16px 20px}.cpc h3{margin:0 0 6px}.cpc .cpx{padding:10px 14px}.cpc .cpt{margin-top:6px}
+.cpc .cpt span{background:var(--slate-t,rgba(31,93,133,.1));color:var(--slate-d,#1f5d85);font-weight:600;border:1px solid rgba(31,93,133,.22)}
+.vendor-resume-inline{margin-top:14px}.vendor-resume-inline>.pill{font-size:11px}
+.vendor-profile-industries{margin-top:14px}.vendor-profile-industries>b{display:block;margin-bottom:8px}
+.cpn{color:var(--muted);font-size:12.5px;line-height:1.5}.cpx{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cpt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cpt span{padding:6px 13px;border-radius:99px;background:var(--bg-2,#f3f4f6);font-size:12.5px}
+.cptl{position:relative;padding-left:22px}.cptl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}.cptl>div{position:relative;padding-bottom:18px}.cptl>div::before{content:'';position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface,#fff);border:3px solid var(--slate-d,#1f5d85)}.cptl ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}.cptl small{color:var(--muted)}
+.cpg2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}.cpg2 small{display:block;color:var(--muted);font-size:12px}.cpg2 b{font-size:14px}
 
+    :root {
+      --brand: #547691; --brand-d: #3e566a; --brand-dd: #2c3e4c; --brand-h: #4d6d87;
+      --brand-rgb: 84, 118, 145; --brand-d-rgb: 62, 86, 106; --brand-dd-rgb: 44, 62, 76;
+      --brand-hi: #c5e4d9; --brand-hi2: #cfe0ec; --brand-soft: #c3d1dc;
+      --bg: #f8fafb; --surface: #fff; --surface-2: #f8fafb;
+      --ink: #262b2f; --body: #495259; --muted: #68727a; --faint: #8b949b;
+      --line: #dfe4e8; --line-2: #d3dade; --track: #e7edf1;
+      --slate: #547691; --slate-d: #3e566a; --slate-dd: #2c3e4c; --slate-tint: #eef3f6; --slate-tint-2: #e2ebf0;
+      --accent: #547691; --accent-tint: #e2ebf0;
+      --ok: #3f9e83; --ok-tint: #e5f4ee; --amber: #c98a2e; --amber-tint: #faf1e2; --danger: #b4462f; --danger-tint: #f7e6e1;
+      --shadow: 0 24px 64px rgba(65, 82, 96, .08); --shadow-lg: 0 32px 80px -12px rgba(44, 62, 76, .22);
+      --r: 16px;
+    }
+    :root[data-theme=dark] {
+      --bg: #12171b; --surface: #1b2227; --surface-2: #1f282e;
+      --ink: #e8edf0; --body: #b9c3ca; --muted: #8f9aa2; --faint: #707b83;
+      --line: #2b343b; --line-2: #34404a; --track: #27313a;
+      --slate: #7fa3bf; --slate-d: #4f7390; --slate-dd: #e2ebf0; --slate-tint: #232d35; --slate-tint-2: #2b3842;
+      --accent: #7fa3bf; --accent-tint: #2b3842;
+      --ok: #4fb596; --ok-tint: #1d3a31; --amber-tint: #3a2f1c; --danger-tint: #3d2420;
+      --shadow: 0 24px 64px rgba(0, 0, 0, .35); --shadow-lg: 0 32px 80px -12px rgba(0, 0, 0, .55);
+      color-scheme: dark
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "DM Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s }
+    h1, h2, h3, h4 { font-family: Manrope, sans-serif; margin: 0; letter-spacing: -.01em }
+    button { font: inherit; cursor: pointer }
+    input, select, textarea { font: inherit; color: var(--ink) }
+    svg { flex: 0 0 auto }
     @keyframes up { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
     @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
 
     /* ---- shell ---- */
     #app { display: flex; min-height: 100vh }
-.s-head { position: relative; display: flex; align-items: center; min-height: 40px; margin-bottom: 12px }
+    .side { width: 248px; flex: 0 0 248px; transition: width .25s, flex-basis .25s; z-index: 30; background: var(--surface); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 18px 14px; position: sticky; top: 0; height: 100vh }
+    .s-head { position: relative; display: flex; align-items: center; min-height: 40px; margin-bottom: 12px }
     .brandlogo { padding: 4px 8px }
     .tgl { position: absolute; right: -25px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--surface); background: var(--slate); color: #fff; display: grid; place-items: center; padding: 0; transition: .2s }
     .tgl:hover { background: var(--slate-d) } .tgl svg { transition: transform .25s }
@@ -11046,7 +11822,7 @@
     .vtag { margin: 0 8px 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2) }
     .vsw { margin-top: 8px; padding: 5px 28px 5px 8px; font-size: 12px; border-radius: 8px } .side.c .vsw { display: none }
     .vtag small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600 }
-    .vtag b { display: block; font-family: var(--font-heading); font-size: 14px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+    .vtag b { display: block; font-family: Manrope, sans-serif; font-size: 14px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
     .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); font-weight: 600; margin: 4px 10px 6px }
     .nav { display: flex; flex-direction: column; gap: 2px }
     .ni { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; background: none; color: var(--body); border-radius: 10px; text-align: left; font-weight: 500; position: relative }
@@ -11083,7 +11859,7 @@
     .prefrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line) } .prefrow:last-child { border: 0 }
     .prefrow b { display: block } .prefrow span { color: var(--muted); font-size: 12.5px }
     /* settings: same components as the client and consultant portals */
-    .stg { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch }
+    .stg { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch } .stg .card { padding: 22px }
     @media (max-width: 1280px) { .stg { grid-template-columns: minmax(0, 1fr); max-width: 760px } }
     div.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px } .kv small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em } .kv b { font-weight: 600 }
     .avrow { display: flex; align-items: center; gap: 16px; margin-top: 12px; flex-wrap: wrap } .avrow > div { display: grid; gap: 2px } .avrow small { color: var(--muted) }
@@ -11098,7 +11874,8 @@
     .tht { display: grid; gap: 2px; padding-right: 28px } .tht b { font-size: 14px } .tht small { color: var(--muted); font-size: 12px; line-height: 1.4 }
     .thk { position: absolute; right: 12px; bottom: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--slate-d); color: #fff; display: none; place-items: center } .thc.on .thk { display: grid }
     .thk svg { width: 12px !important; height: 12px !important } .thc { align-content: start }
-.top { height: 64px; display: flex; align-items: center; padding: 0 40px; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 13px }
+    .main { flex: 1; min-width: 0 }
+    .top { height: 64px; display: flex; align-items: center; padding: 0 40px; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 13px }
     .top b { color: var(--ink) }
     .page { padding: 32px 40px 90px; max-width: 1280px; margin: 0 auto }
     .page.enter { animation: up .35s both }
@@ -11106,13 +11883,22 @@
     .ph h1 { font-size: 26px } .ph p { margin: 4px 0 0; color: var(--muted) }
 
     /* ---- controls ---- */
-
-    .ni:focus-visible, .chip:focus-visible, .opt:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-weight: 600; transition: .15s }
+    .btn:hover:not(:disabled) { border-color: var(--slate); color: var(--slate-d) }
+    .btn.primary { background: var(--slate-d); border-color: var(--slate-d); color: #fff }
+    :root[data-theme=dark] .btn.primary { background: var(--slate-d); color: #fff }
+    .btn.primary:hover:not(:disabled) { background: var(--brand-dd); border-color: var(--brand-dd); color: #fff }
+    .btn.sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px }
+    .btn.ghost { border-color: transparent; background: none; color: var(--muted) }
+    .btn:disabled { opacity: .5; cursor: default }
+    .btn:focus-visible, .ni:focus-visible, .chip:focus-visible, .opt:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px }
+    .card h3 { font-size: 15px; margin-bottom: 12px }
 
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px }
     .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px }
     .stat small { color: var(--muted); font-weight: 600; font-size: 12px }
-    .stat b { display: block; font: 800 28px var(--font-heading); margin-top: 4px }
+    .stat b { display: block; font: 800 28px Manrope, sans-serif; margin-top: 4px }
     .stat span { font-size: 12px; color: var(--faint) }
 
     .banner { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r); background: var(--slate-tint); border: 1px solid var(--slate-tint-2); margin-bottom: 18px }
@@ -11125,30 +11911,55 @@
     .chip.on { background: var(--slate-d); border-color: var(--slate-d); color: #fff }
     .chip em { font-style: normal; opacity: .7; margin-left: 4px }
     .search { border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 7px 12px; min-width: 220px }
-
+    .tw { overflow-x: auto }
+    table { width: 100%; border-collapse: collapse }
+    th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 600; padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap }
+    td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle }
+    tr:last-child td { border-bottom: 0 }
+    tbody tr:hover { background: var(--surface-2) }
     .cn { display: flex; align-items: center; gap: 10px }
     .cn .av { width: 32px; height: 32px; font-size: 11.5px; background: var(--slate-tint-2); color: var(--slate-dd) }
     .cn b { display: block } .cn[data-a=cprof]:hover b { text-decoration: underline; text-underline-offset: 3px } .cn small { color: var(--muted) }
     .sub { color: var(--muted); font-size: 12.5px; display: block }
-
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor }
+    .pill.invited { background: var(--amber-tint); color: var(--amber) }
+    .pill.onboarding { background: var(--slate-tint-2); color: var(--slate-d) }
+    :root[data-theme=dark] .pill.onboarding { color: var(--slate) }
+    .pill.active { background: var(--ok-tint); color: var(--ok) }
+    .pill.revoked { background: var(--danger-tint); color: var(--danger) }
     .paytb.hrt .hl, .paytb.hrt th.hl { background: transparent }
     .hrt-tot td { background: var(--track) !important }
-    .hrt td.hl .pill:not(.ok):not(.am):not(.dg) {background: var(--track); color: var(--muted);}
+    .hrt td.hl .pill:not(.ok):not(.am):not(.dg) { background: var(--track); color: var(--muted) }
     .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--track); color: var(--body) }
     .vis { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12.5px }
     .acts { display: flex; gap: 6px; justify-content: flex-end; position: relative }
     .empty { text-align: center; padding: 48px 20px; color: var(--muted) }
-    .empty b { display: block; color: var(--ink); font: 700 16px var(--font-heading); margin-bottom: 4px }
+    .empty b { display: block; color: var(--ink); font: 700 16px Manrope, sans-serif; margin-bottom: 4px }
     .menu { position: absolute; right: 0; top: 36px; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); min-width: 200px; padding: 6px; animation: fade .12s both }
     .menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 8px; color: var(--body); font-weight: 500 }
     .menu button:hover { background: var(--slate-tint) }
     .menu button.dng { color: var(--danger) }
 
     /* ---- modal ---- */
-
-    .sec { font: 700 11.5px var(--font-heading); text-transform: uppercase; letter-spacing: .07em; color: var(--faint); margin: 12px 0 6px }
+    .mov { position: fixed; inset: 0; background: rgba(20, 28, 34, .5); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 20px; z-index: 50 }
+    .mov.enter { animation: fade .18s both } .mov.enter .modal { animation: up .25s both }
+    .modal { background: var(--surface); border-radius: 20px; width: 100%; max-width: 540px; max-height: calc(100vh - 40px); overflow: auto; box-shadow: var(--shadow-lg) }
+    .mh { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 22px 2px }
+    .mh h2 { font-size: 18px } .mh p { margin: 3px 0 0; color: var(--muted); font-size: 13px }
+    .mh .x { border: 0; background: none; font-size: 22px; line-height: 1; color: var(--muted) }
+    .mb { padding: 8px 22px 2px }
+    .mf { display: flex; justify-content: flex-end; gap: 10px; padding: 12px 22px 16px; border-top: 1px solid var(--line); margin-top: 6px }
+    .sec { font: 700 11.5px Manrope, sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); margin: 12px 0 6px }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-
+    .fld { margin-bottom: 9px }
+    .fld label { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: 4px }
+    .fld label .req { color: var(--danger); margin-left: 2px }
+    .fld label .opt-t { color: var(--faint); font-weight: 500 }
+    .in { width: 100%; padding: 8px 11px; font-size: 13.5px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px }
+    .in:focus { border-color: var(--slate); outline: none; box-shadow: 0 0 0 3px rgba(var(--brand-rgb), .15) }
+    .in:disabled { background: var(--surface-2); color: var(--muted) }
+    .fld.err .in { border-color: var(--danger) }
     .em { color: var(--danger); font-size: 12px; margin-top: 4px }
     .hint { color: var(--muted); font-size: 12.5px; margin-top: 5px }
     .pre { position: relative } .pre > span { position: absolute; left: 12px; top: 10px; color: var(--muted) } .pre .in { padding-left: 24px }
@@ -11168,7 +11979,7 @@
 
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
     dl.kv { display: grid; grid-template-columns: 230px 1fr; gap: 12px 16px; margin: 0 }
-    .cgrid { align-items: stretch; gap: 20px } .cgrid > .card {display: flex; flex-direction: column;} .cgrid .chead { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 16px } .cgrid .chead h3 { margin: 0 } .cgrid dl.kv { padding-top: 14px; border-top: 1px solid var(--line) } .cgrid dl.kv dd { overflow-wrap: anywhere }
+    .cgrid { align-items: stretch; gap: 20px } .cgrid > .card { display: flex; flex-direction: column; padding: 24px } .cgrid .chead { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 16px } .cgrid .chead h3 { margin: 0 } .cgrid dl.kv { padding-top: 14px; border-top: 1px solid var(--line) } .cgrid dl.kv dd { overflow-wrap: anywhere }
     dl.kv dt { color: var(--muted) } dl.kv dd { margin: 0; font-weight: 500 }
     .todo { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line) } .todo:last-child { border: 0 }
     .todo i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-2); flex: none }
@@ -11176,15 +11987,15 @@
 
     @media (max-width: 960px) {
       .tgl { display: none }
-
-
+      #app { flex-direction: column } .side { position: static; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px }
+      .vtag, .lbl, .sp { display: none } .nav { flex-direction: row; flex-wrap: wrap } .profrow { border: 0; padding: 0; margin-left: auto } .seg { margin: 0 }
       .stats { grid-template-columns: 1fr 1fr } .grid2 { grid-template-columns: 1fr } .page { padding: 20px 16px 48px } .top { padding: 0 16px }
     }
     @media (max-width: 560px) { .row2, .opts.c2, .opts.c3 { grid-template-columns: 1fr } .stats { grid-template-columns: 1fr } }
 
     /* ---- team & access ---- */
     .inf { position: relative; display: inline-grid; place-items: center; color: var(--muted); cursor: help; outline: none; text-transform: none; letter-spacing: 0 } .inf:hover, .inf:focus-visible { color: var(--slate-d) }
-    .inf em { position: absolute; left: -8px; bottom: calc(100% + 8px); width: 270px; padding: 9px 11px; border-radius: 9px; background: var(--ink); color: var(--surface); font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.5; font-style: normal; white-space: pre-line; text-align: left; opacity: 0; pointer-events: none; transition: .15s; z-index: 20; box-shadow: 0 6px 18px rgba(0,0,0,.25) } .inf:hover em, .inf:focus-visible em { opacity: 1 }
+    .inf em { position: absolute; left: -8px; bottom: calc(100% + 8px); width: 270px; padding: 9px 11px; border-radius: 9px; background: var(--ink); color: var(--surface); font: 500 12px/1.5 inherit; font-style: normal; white-space: pre-line; text-align: left; opacity: 0; pointer-events: none; transition: .15s; z-index: 20; box-shadow: 0 6px 18px rgba(0,0,0,.25) } .inf:hover em, .inf:focus-visible em { opacity: 1 }
     .ro { border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 8px 11px; cursor: default } .ro b { display: block; font-size: 13px; color: var(--ink) } .ro span { display: block; font-size: 11.5px; line-height: 1.35; color: var(--muted); margin-top: 2px }
     .rsel { appearance: none; -webkit-appearance: none; width: 150px; padding: 6px 30px 6px 10px; cursor: pointer; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center }
     .rsel.sm { width: 130px; padding: 4px 28px 4px 9px; font-size: 12.5px }
@@ -11192,10 +12003,12 @@
     .rm th.c, .rm td.c { text-align: center } .rm td b { display: block; font-size: 13.5px } .rm td small { color: var(--muted); font-size: 12px } .rm .yes { color: var(--ok); display: inline-flex } .rm .no { color: var(--faint) }
     .pr { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line) } .pr b { display: block; font-size: 13.5px } .pr small { color: var(--muted); font-size: 12px }
     .tl { display: grid; gap: 6px; margin-top: 8px; max-height: 190px; overflow-y: auto } .tli { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px } .tli .te { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .tli.bad { border-color: var(--danger); background: var(--danger-tint) } .tli.bad small { color: var(--danger); font-weight: 600; flex: none }
+    textarea.in { font: inherit; resize: vertical; min-height: 78px }
 
     /* ---- projects · hours · invoices · payments (ported from the client portal) ---- */
-
-    .hrt th.hl, .hrt td.hl { text-align: center; padding-left: 8px; padding-right: 8px } .hrt td.hl b { display: block } .hrt td.hl .pill {display: flex; justify-content: center; width: max-content; margin: 4px auto 0;} .hrt td.hl .pill {display: inline-flex;} .hrw { cursor: pointer } .hrw:hover td { background: var(--slate-tint) } .hrw:focus-visible { outline: 2px solid var(--slate); outline-offset: -2px } .hrt-tot td { background: var(--slate-tint); border-top: 1px solid var(--line-2) }
+    :root { --ease-out: cubic-bezier(.22, 1, .36, 1) }
+    .pill.ok { background: var(--ok-tint); color: var(--ok) } .pill.am { background: var(--amber-tint); color: var(--amber) } .pill.dg { background: var(--danger-tint); color: var(--danger) } .pill.sm { padding: 2px 8px; font-size: 11px }
+    .hrt th.hl, .hrt td.hl { text-align: center; padding-left: 8px; padding-right: 8px } .hrt td.hl b { display: block } .hrt td.hl .pill { display: flex; justify-content: center; width: max-content; margin: 4px auto 0 } .hrt td.hl .pill { display: inline-flex } .hrw { cursor: pointer } .hrw:hover td { background: var(--slate-tint) } .hrw:focus-visible { outline: 2px solid var(--slate); outline-offset: -2px } .hrt-tot td { background: var(--slate-tint); border-top: 1px solid var(--line-2) }
     .pnote { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); margin-bottom: 14px } .pnote > div { flex: 1; min-width: 220px } .pnote b { display: block; font-size: 14.5px } .pnote small { display: block; color: var(--muted); margin-top: 2px; font-size: 12.5px } .pni { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-tint); color: var(--ok); flex: none }
 .stagger>* {
       animation: up .55s cubic-bezier(.2, .7, .2, 1) both
@@ -11243,11 +12056,15 @@
     }
 @media(max-width:1000px) {
 
-      .g2, .g3, .g4 {
+      .g2,
+      .g3,
+      .g4 {
         grid-template-columns: 1fr 1fr
       }
     }
-@media(max-width:700px){.g2, .g3, .g4 {
+@media(max-width:700px){.g2,
+      .g3,
+      .g4{
         grid-template-columns: 1fr
       }}
 .pgroups {
@@ -11259,7 +12076,8 @@
       overflow: visible;
       position: relative
     }
-.pgrp:has(.hc[open]), .pgrp:focus-within {
+.pgrp:has(.hc[open]),
+    .pgrp:focus-within {
       z-index: 10
     }
 .pgh {
@@ -11347,7 +12165,9 @@
       color: var(--muted);
       font-size: 12px
     }
-.prow .pill {justify-self: end;}
+.prow .pill {
+      justify-self: end
+    }
 @media(max-width:760px) {
       .pgavg {
         display: none
@@ -11359,7 +12179,9 @@
         padding-left: 20px
       }
 
-      .prow .pill {justify-self: start;}
+      .prow .pill {
+        justify-self: start
+      }
     }
 .mini {
       display: flex;
@@ -11386,7 +12208,10 @@
 .prow {
       grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) 140px 240px
     }
-.prow .pill {justify-self: start; white-space: nowrap;}
+.prow .pill {
+      justify-self: start;
+      white-space: nowrap
+    }
 @media(max-width:1000px) {
       .prow {
         grid-template-columns: minmax(0, 1fr) auto;
@@ -11414,7 +12239,10 @@
       justify-content: flex-end;
       flex-wrap: wrap
     }
-
+.pact .btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed
+    }
 .hc {
       position: relative
     }
@@ -11456,7 +12284,8 @@
       font-size: 13px;
       font-weight: 600
     }
-.hcl span>i.av, .hcl .av {
+.hcl span>i.av,
+    .hcl .av {
       flex: none !important;
       width: 28px !important;
       height: 28px !important;
@@ -11730,7 +12559,8 @@
 .payf .fchip:hover {
       border-color: var(--slate)
     }
-.paytb th, .paytb td {
+.paytb th,
+    .paytb td {
       padding-left: 12px;
       padding-right: 12px
     }
@@ -11754,7 +12584,8 @@
       flex-wrap: wrap;
       padding: 16px 16px 4px
     }
-.paytb td, .paytb th {
+.paytb td,
+    .paytb th {
       white-space: nowrap
     }
 .paytb .hl {
@@ -11788,7 +12619,7 @@
 .stagger>*:nth-child(4) { animation-delay: .15s }
 .stagger>*:nth-child(5) { animation-delay: .20s }
 .stagger>*:nth-child(n+6) { animation-delay: .25s }
-
+  
     .dcrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-2) } .dcrow:first-of-type { border-top: 0 }
     .dci { width: 34px; height: 34px; border-radius: 9px; background: var(--track); display: grid; place-items: center; color: var(--muted); flex: none } .dci svg { width: 18px; height: 18px }
     .dct { flex: 1; min-width: 0 } .dct b { display: block } .dct small { color: var(--muted); font-size: 12.5px } .dcb { display: flex; gap: 6px; flex: none }
@@ -11801,11 +12632,10 @@
     .dcpage { border: 1px solid var(--line-2); border-radius: 10px; padding: 18px 20px; background: var(--track) } .dcpage p { color: var(--muted); margin: 6px 0 14px } .dcpage i { display: block; height: 8px; border-radius: 4px; background: var(--line-2); margin: 9px 0 }
     .dcsig { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px } .dcsig > div { border-top: 2px solid var(--line-2); padding-top: 8px } .dcsig small { display: block; color: var(--muted); font-size: 12px }
 
-    .pill.dg {background: var(--danger-tint, #fbe9e7); color: var(--danger, #c0392b);}
+    .pill.dg { background: var(--danger-tint, #fbe9e7); color: var(--danger, #c0392b) }
 
     .prow { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) 120px max-content }
-    .pact { flex-wrap: nowrap; gap: 8px } .pact .btn {white-space: nowrap;}
-.pact summary { white-space: nowrap }
+    .pact { flex-wrap: nowrap; gap: 8px } .pact .btn, .pact summary { white-space: nowrap }
     .dcbtn { display: inline-flex; align-items: center; gap: 6px } .dcbtn svg { width: 15px; height: 15px; flex: none }
     .dcn { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 2px; border-radius: 9px; background: var(--amber); color: #fff; font-size: 11px; font-weight: 700; font-style: normal; line-height: 1 }
     @media (max-width: 1280px) { .prow { grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) 110px } .pact { grid-column: 1 / -1; justify-content: flex-start } }
@@ -11830,18 +12660,18 @@
 .invst .stat b { font-size: 30px; letter-spacing: -.01em }
 .invst .stat:nth-child(1) { --ac: var(--ok) } .invst .stat:nth-child(2) { --ac: var(--ok) } .invst .stat:nth-child(3) { --ac: var(--slate) } .invst .stat:nth-child(4) { --ac: var(--amber) }
 .invst.a .stat:nth-child(1) { --ac: var(--ok) } .invst.a .stat:nth-child(2) { --ac: var(--faint) } .invst.a .stat:nth-child(4) { --ac: var(--slate) }
-
+.pill.bl { background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d) } :root[data-theme=dark] .pill.bl { color: var(--slate) }
 .paytb tbody tr:nth-child(even) td, .otb tbody tr:nth-child(even) td, .dpt2 tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--line) 50%, var(--surface)) }
 .paytb tbody tr:hover td, .otb tbody tr:hover td, .dpt2 tbody tr:hover td { background: var(--slate-tint) }
 .paytb tbody tr td.hl { background: var(--slate-tint) } .paytb.hrt tbody tr td.hl { background: transparent } .paytb.hrt tbody tr:nth-child(even) td.hl { background: color-mix(in srgb, var(--line) 50%, var(--surface)) } .paytb.hrt tbody tr:hover td.hl { background: var(--slate-tint) }
 
 .npay { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-bottom: 14px; border: 1px solid color-mix(in srgb, var(--slate) 28%, var(--line)); border-radius: var(--r, 14px); background: linear-gradient(90deg, color-mix(in srgb, var(--slate) 9%, var(--surface)), color-mix(in srgb, var(--slate) 3%, var(--surface))) }
 .npay .npi { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--slate) 16%, var(--surface)); color: var(--slate-d); flex: none } .npay .npi svg { width: 20px; height: 20px }
-.npay .npm { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 } .npay .npm small { font-size: 12.5px; font-weight: 600; color: var(--muted) } .npay .npm b { font: 800 26px var(--font-heading); letter-spacing: -.01em } .npay .npm span { font-size: 13px; color: var(--muted) }
+.npay .npm { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 } .npay .npm small { font-size: 12.5px; font-weight: 600; color: var(--muted) } .npay .npm b { font: 800 26px Manrope, sans-serif; letter-spacing: -.01em } .npay .npm span { font-size: 13px; color: var(--muted) }
 .npay .npr { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12.5px; color: var(--muted) } .npay .npo { color: var(--danger); background: var(--danger-tint); border-radius: 99px; padding: 3px 10px; font-weight: 700 }
 .invst .stsub, .invst .stat span.stsub { display: block; font-size: 12px; color: var(--faint); margin-top: 2px }
 .exx { display: block; color: var(--muted) } .dgx { color: var(--danger) !important } .okx { color: var(--ok) !important } .amx { color: var(--amber) !important } .paytb td small.dgx, .paytb td small.okx, .paytb td small.amx { display: block }
-
+.ivlk { border: 0; background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d); border-radius: 6px; padding: 2px 8px; font: 600 12.5px inherit; cursor: pointer } .ivlk:hover { background: color-mix(in srgb, var(--slate) 22%, var(--surface)) }
 
 .sowm { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 2px 0 1px; color: var(--ink, inherit); font-size: 12.5px } .sowm em { font-style: normal; color: var(--muted); margin-right: 5px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600 }
 .cvt { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; margin-top: 6px } .cvt th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; padding: 10px 12px; white-space: nowrap }
@@ -11855,7 +12685,7 @@
 .cvlo { color: var(--danger, #c0392b) !important; font-weight: 700 } .cvwn { color: #b45309 !important; font-weight: 600 }
 .cvch { display: inline-flex; align-items: center; gap: 6px; margin: 0 8px 4px 0; padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: normal } .cvch svg { width: 14px; height: 14px; flex: none }
 .cvch.ok { background: var(--ok-tint, #e5f4ee); color: var(--ok) } .cvch.am { background: var(--amber-tint, #faf1e2); color: #b45309 } .cvch.dg { background: var(--danger-tint, #f7e6e1); color: var(--danger, #c0392b) }
-a.btn {text-decoration: none; display: inline-flex;}
+a.btn { text-decoration: none; display: inline-flex }
 
 /* Stat cards on every tab: tinted accent style (matches Invoices & Payments). Colour rotates per card; cards with their own accent keep it. */
 .stat { --ac: var(--slate); border: 1px solid color-mix(in srgb, var(--ac) 30%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--ac) 9%, var(--surface)), color-mix(in srgb, var(--ac) 3%, var(--surface))); box-shadow: 0 1px 2px color-mix(in srgb, var(--ac) 8%, transparent) }
@@ -11875,15 +12705,15 @@ a.btn {text-decoration: none; display: inline-flex;}
     /* Vendor consultant profile card: lighter hierarchy (name 20/600, sections 13/600 sentence case, labels 12/500 muted, values 14/400) */
     .cps.cps2 { padding: 20px; display: grid; gap: 20px }
     .cps2 .cpsh { display: flex; gap: 14px; align-items: center } .cps2 .cpav { width: 48px; height: 48px; border-radius: 12px; font-size: 16px }
-    .cps2 .cpnm { display: block; font: 600 20px/1.25 var(--font-heading); color: var(--ink) } .cps2 .cpsub { font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px }
+    .cps2 .cpnm { display: block; font: 600 20px/1.25 Manrope, sans-serif; color: var(--ink) } .cps2 .cpsub { font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px }
     .cps2 .cpsec { display: grid; gap: 6px; min-width: 0 } .cps2 .cpsec.cpdiv { border-top: 1px solid var(--line); padding-top: 20px }
     .cps2 h4 { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 2px }
     .cps2 .cpf { display: grid; gap: 4px } .cps2 .cpf + .cpf { margin-top: 8px } .cps2 .cpf small { font-size: 12px; font-weight: 500; color: var(--muted) } .cps2 .cpf > div { font-size: 14px; font-weight: 400; color: var(--ink); overflow-wrap: anywhere }
     .cps2 .cpv { font-size: 14px; font-weight: 400; color: var(--ink); line-height: 1.45 } .cps2 .cpnote { font-size: 12px; color: var(--muted); line-height: 1.45 }
     .cps2 .cpli { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px } .cps2 .cpli li { font-size: 14px; color: var(--ink); line-height: 1.45 }
     .cps2 .cpbs { display: flex; gap: 6px; flex-wrap: wrap } .cps2 .cpb2 { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; background: var(--slate-tint); color: var(--slate-dd, var(--ink)); font-size: 12px; font-weight: 500 } .cps2 .cpb2 svg { width: 12px; height: 12px }
-    .cps2 .vendor-resume-inline { margin-top: 6px } .cps2 .vendor-resume-inline > .pill {background: none; color: var(--ok);} .cps2 .vendor-resume-inline > .pill.am {color: var(--amber);} .cps2 .vendor-resume-inline > .pill:not(.ok):not(.am) {color: var(--muted);}
-     .cps2 .vendor-resume-inline > div { margin-top: 10px !important } .cps2 .cpl { border: 0; padding: 0; font-size: 14px } .cps2 .cpl small { font-size: 12px }
+    .cps2 .vendor-resume-inline { margin-top: 6px } .cps2 .vendor-resume-inline > .pill { background: none; padding: 0; font-size: 12px; font-weight: 500; color: var(--ok) } .cps2 .vendor-resume-inline > .pill.am { color: var(--amber) } .cps2 .vendor-resume-inline > .pill:not(.ok):not(.am) { color: var(--muted) }
+    .cps2 .vendor-resume-inline .btn { height: 36px; font-size: 14px; font-weight: 600; padding: 0 14px } .cps2 .vendor-resume-inline > div { margin-top: 10px !important } .cps2 .cpl { border: 0; padding: 0; font-size: 14px } .cps2 .cpl small { font-size: 12px }
 </style>
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -11916,8 +12746,6 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
 .admin-embedded #ccp { display:none; }
 .admin-embedded .gf .g-drawer, .admin-embedded .gf .g-scrim { display:none !important; }
 </style>
-  <script src="portal-ui.js"></script>
-  <script src="portal-accessibility.js" defer></script>
 </head>
 
 <body>
@@ -11982,7 +12810,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       clouds: ONB ? ((ONB.techareas || []).map(v => TECH_AREA_LABELS[v] || v)) : ['CRM & Customer Platforms', 'Data, Analytics & AI']
     };
     const NOFAB = ['guided', 'searches', 'intake', 'skai', 'wizard', 'search', 'results', 'cprofile', 'sched'];
-    const NAV = [['profile', 'Profile', PortalUI.icon('profile')], ['searches', 'Searches', PortalUI.icon('searches')], ['saved', 'Saved talent', PortalUI.icon('saved')], ['interviews', 'Interviews', PortalUI.icon('interviews')], ['projects', 'Projects', PortalUI.icon('projects')], ['payments', 'Invoices & Payments', PortalUI.icon('invoices')], ['referrals', 'Referrals', PortalUI.icon('referrals')], ['team', 'Team', PortalUI.icon('people')]];
+    const NAV = [['profile', 'Profile', IC.building], ['searches', 'Searches', IC.search], ['saved', 'Saved talent', IC.bookmark], ['interviews', 'Interviews', IC.chat], ['projects', 'Projects', IC.brief], ['payments', 'Invoices & Payments', IC.dollar], ['referrals', 'Referrals', IC.users], ['team', 'Team', IC.shield || IC.users]];
     /* ---------- saved talent: save consultants into technology lists, reuse them for other positions ---------- */
     const TL = [{ n: 'Salesforce', kw: ['salesforce', 'apex', 'lwc', 'marketing cloud', 'service cloud', 'sales cloud', 'cpq'] }, { n: 'AWS & Cloud', kw: ['aws', 'azure', 'gcp', 'cloud', 'terraform', 'kubernetes'] }, { n: 'Data & Analytics', kw: ['snowflake', 'databricks', 'data', 'sql', 'tableau', 'analytics', 'python'] }, { n: 'Integration', kw: ['mulesoft', 'integration', 'api', 'boomi'] }, { n: 'Security', kw: ['security', 'iam', 'soc'] }];
     const SAVED = [{ k: 'CC-128', lists: ['AWS & Cloud', 'Data & Analytics'], pos: [] }, { k: 'CC-117', lists: ['Salesforce'], pos: [] }];
@@ -12016,7 +12844,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
    <div class="mact"><button class="btn" data-a="closem">Close</button><button class="btn p" data-a="sposnew">${IC.plus} New job posting</button></div>`) }
       return null
     }
-    const NARROW = PortalUI.narrow;
+    const NARROW = window.matchMedia('(max-width:1024px)');
     const S = {
       view: 'welcome', expAll: false, sqEdit: null, collapsed: false, theme: 'light', pop: false, chat: false, edit: null,
       docs: [{ n: 'Platform_Engineer_JD.pdf', s: '218 KB · Today' }],
@@ -12085,7 +12913,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     function render(anim = true) {
       if (ADMIN_INTAKE) {
         document.documentElement.classList.add('admin-embedded');
-        if (ADMIN_INTAKE.pending) { $('#app').innerHTML = '<div class="card">Loading client requirement…</div>'; return }
+        if (ADMIN_INTAKE.pending) { $('#app').innerHTML = '<div class="card" style="padding:24px">Loading client requirement…</div>'; return }
         const body = page().replace(/Post job &amp; find matches|Post job & search|Post job &amp; search/g, 'Find matches for admin review').replace(/Back to searches/g, 'Save & return to admin');
         morphHTML($('#app'), `<main class="main" style="margin:0;width:100%;min-height:0"><div class="page" id="page" data-f="pg-${S.view}">${body}</div><div id="extras">${modalHtml()}</div></main>`);
         after();
@@ -12096,16 +12924,16 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       morphHTML($('#app'), `
   <aside class="side ${S.collapsed || NARROW.matches ? 'c' : ''}">
     <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div>
-      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed && !NARROW.matches}">${PortalUI.icon('collapse')}</button></div>
+      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar">${IC.chev}</button></div>
     <button class="cta" data-a="newoffer">${IC.plus}<span>New Job Posting</span></button>
     <div class="lbl">Workspace</div>
-    <nav class="nav" aria-label="Main navigation">${NAV.map(([k, l, i]) => `<button class="ni ${S.view === k || (k === 'guided' && S.view === 'intake' && INTAKE && INTAKE.via === 'guided') || (k === 'searches' && ['intake', 'skai', 'wizard'].includes(S.view) && !(S.view === 'intake' && INTAKE && INTAKE.via === 'guided')) || (k === 'searches' && ['search', 'results', 'cprofile', 'sched'].includes(S.view)) || (k === 'offers' && ['__none'].includes(S.view)) || (k === 'interviews' && S.view === 'sched') || (k === 'projects' && S.view === 'timesheet') ? 'on' : ''}" data-go="${k}" data-tip="${l}">${i}<span>${l}</span>${k === 'offers' ? `<i class="cnt">${SEARCHES.filter(x => x.posted).length}</i>` : ''}${k === 'interviews' && S.ivs.length ? '<i class="bd">2</i>' : ''}</button>`).join('')}</nav>
+    <nav class="nav">${NAV.map(([k, l, i]) => `<button class="ni ${S.view === k || (k === 'guided' && S.view === 'intake' && INTAKE && INTAKE.via === 'guided') || (k === 'searches' && ['intake', 'skai', 'wizard'].includes(S.view) && !(S.view === 'intake' && INTAKE && INTAKE.via === 'guided')) || (k === 'searches' && ['search', 'results', 'cprofile', 'sched'].includes(S.view)) || (k === 'offers' && ['__none'].includes(S.view)) || (k === 'interviews' && S.view === 'sched') || (k === 'projects' && S.view === 'timesheet') ? 'on' : ''}" data-go="${k}" data-tip="${l}">${i}<span>${l}</span>${k === 'offers' ? `<i class="cnt">${SEARCHES.filter(x => x.posted).length}</i>` : ''}${k === 'interviews' && S.ivs.length ? '<i class="bd">2</i>' : ''}</button>`).join('')}</nav>
     <div class="sp"></div>
     <div class="foot">
-      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${PortalUI.icon('sun')}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${PortalUI.icon('moon')}<span>Dark</span></button></div>
-      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${PortalUI.icon('notifications')}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
-      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${PortalUI.icon('settings')}<span>Settings</span></button>
-      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ORG.ini}</span><span class="who"><b>${ORG.name}</b><i>${ORG.email}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${PortalUI.icon('signout')}</button></div>
+      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
+      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${IC.bell}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
+      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
+      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ORG.ini}</span><span class="who"><b>${ORG.name}</b><i>${ORG.email}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${IC.out}</button></div>
     </div>
   </aside>
   ${S.pop ? notifPop() : ''}
@@ -12114,19 +12942,19 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     <div class="page" id="page" data-f="pg-${S.view}">${page()}</div>
   </main>
   <div id="extras">${modalHtml()}
-  ${S.chat && !NOFAB.includes(S.view) ? `<div class="chat"><header>Ask Skai</header><div class="bd" id="cbd"><div class="msg">Hi ${esc(ORG.first)} 👋 Ask me anything about your job postings or candidates.</div></div><form id="cf"><input placeholder="Type a question…"><button class="btn p sm">${IC.send}</button></form></div>` : ''}</div>`);
+  ${S.chat && !NOFAB.includes(S.view) ? `<div class="chat"><header>Ask Skai</header><div class="bd" id="cbd"><div class="msg">Hi ${esc(ORG.first)} 👋 Ask me anything about your job postings or candidates.</div></div><form id="cf"><input placeholder="Type a question…"><button class="btn p sm" style="padding:0 10px">${IC.send}</button></form></div>` : ''}</div>`);
       after();
     }
     const PREFS = [['m', 'New consultant matches', 'When Skai finds matches for a job posting'], ['i', 'Interview updates', 'Confirmations, changes and reminders'], ['p', 'Payment reminders', 'Invoices due and payment confirmations'], ['t', 'Timesheets to approve', 'When a consultant submits weekly hours'], ['r', 'Referral activity', 'When someone you referred signs up']];
     function vSettings() {
-      const P = S.prefs = S.prefs || { m: 1, i: 1, p: 1, t: 1, r: 0, tfa: 0 }, sw = (k, label) => `<button class="swt ${P[k] ? 'on' : ''}" role="switch" aria-label="${esc(label)}" aria-checked="${!!P[k]}" data-a="pref" data-v="${k}"><i></i></button>`;
+      const P = S.prefs = S.prefs || { m: 1, i: 1, p: 1, t: 1, r: 0, tfa: 0 }, sw = (k) => `<button class="swt ${P[k] ? 'on' : ''}" role="switch" aria-checked="${!!P[k]}" data-a="pref" data-v="${k}"><i></i></button>`;
       return `<div class="ph"><div><h1>Settings</h1><p>Manage your account, notifications and how the portal looks.</p></div></div>
  <div class="stg stagger">
   <div class="card"><h3>Account</h3><div class="avrow"><span class="av avbig" ${avCss()}>${ORG.ini}</span><div><b>Profile photo</b><small>JPG or PNG, up to 2 MB. Shown in the sidebar.</small><div class="avbtn"><button class="btn sm" data-a="avpick">${IC.up} ${S.avatar ? 'Change photo' : 'Upload photo'}</button>${S.avatar ? '<button class="btn sm" data-a="avrm">Remove</button>' : ''}</div></div><input type="file" id="avfile" accept="image/png,image/jpeg,image/webp" hidden></div><div class="kv" style="margin-top:16px"><div><small>Name</small><b>${esc(ORG.first)}</b></div><div><small>Work email</small><b>${esc(ORG.email)}</b></div><div><small>Company</small><b>${esc(ORG.name)}</b></div><div><small>Role</small><b>Admin</b></div></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn sm" data-go="profile">Edit Profile</button><button class="btn sm" data-a="toast" data-v="Password reset link sent to ${esc(ORG.email)}">Change password</button></div></div>
-  <div class="card"><h3>Email notifications</h3><div class="stl">${PREFS.map(([k, t, d]) => `<div class="str"><div><b>${t}</b><small>${d}</small></div>${sw(k, t)}</div>`).join('')}</div></div>
+  <div class="card"><h3>Email notifications</h3><div class="stl">${PREFS.map(([k, t, d]) => `<div class="str"><div><b>${t}</b><small>${d}</small></div>${sw(k)}</div>`).join('')}</div></div>
   <div class="card"><h3>Appearance</h3><p style="color:var(--muted);margin:4px 0 12px">Choose how Cloud Club looks on this device.</p><div class="thm">${[['light', 'Light', 'Bright and clean — best in well-lit rooms'], ['dark', 'Dark', 'Easier on the eyes in low light']].map(([k, l, d]) => `<button class="thc ${S.theme === k ? 'on' : ''}" data-a="theme" data-v="${k}" role="radio" aria-checked="${S.theme === k}"><span class="thp ${k}"><i></i><i></i><i></i><u></u></span><span class="tht"><b>${l}</b><small>${d}</small></span><span class="thk">${IC.check}</span></button>`).join('')}</div></div>
-  <div class="card"><h3>Security</h3><div class="stl"><div class="str"><div><b>Two-step verification</b><small>Ask for a code when you sign in on a new device</small></div>${sw('tfa', 'Two-step verification')}</div></div>
+  <div class="card"><h3>Security</h3><div class="stl"><div class="str"><div><b>Two-step verification</b><small>Ask for a code when you sign in on a new device</small></div>${sw('tfa')}</div></div>
    <div style="margin-top:14px"><button class="btn sm" data-a="signout">${IC.out} Sign out</button></div></div>
  </div>`}
     const NOTIFS = [{ k: 'm', t: '3 new matches', s: 'for Marketing Cloud Architect', w: '2h ago', go: 'searches', u: 1 }, { k: 'i', t: 'Interview confirmed', s: 'CC-104 · Thu 10:00 AM', w: 'Yesterday', go: 'interviews', u: 1 }, { k: 'p', t: 'Payment due soon', s: 'P-0002 · $2,280.00 due Oct 10', w: '2d ago', go: 'payments', u: 1 }, { k: 't', t: 'Timesheet ready to approve', s: 'Cloud Data Platform Rollout · week of Sep 21', w: '3d ago', go: 'projects', u: 0 }, { k: 'r', t: 'Referral signed up', s: 'tom@brightlabs.io joined Cloud Club', w: '5d ago', go: 'referrals', u: 0 }];
@@ -12232,14 +13060,14 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     const sqActs = (x, i, del) => del ? `<span class="sq-act"><button class="sqi" disabled aria-label="Edit" data-tip="Deleted">${IC.edit}</button>${x.wasPosted ? `<button class="sqi" disabled aria-label="Close" data-tip="Deleted">${IC.arch}</button>` : ''}<button class="sqi del" disabled aria-label="Delete" data-tip="Deleted">${IC.trash}</button></span>` : `<span class="sq-act">${S.sqEdit === i ? '' : `<button class="sqi" data-tip="${x.closed ? 'Reopen to edit' : x.posted ? 'Edit job posting' : 'Continue draft'}" aria-label="Edit" data-a="opensearch" data-tab="job" data-v="${i}" ${x.closed ? 'disabled' : ''}>${IC.edit}</button>${x.posted ? `<button class="sqi" data-tip="Duplicate job posting" aria-label="Duplicate" data-a="cloneposting" data-v="${i}">${IC.copy}</button><button class="sqi" data-tip="${x.closed ? 'Reopen posting' : 'Close posting'}" aria-label="${x.closed ? 'Reopen' : 'Close'}" data-a="sqclose" data-v="${i}">${x.closed ? IC.undo : IC.arch}</button>` : ''}<button class="sqi del" data-tip="Delete" aria-label="Delete" data-a="delsearch" data-v="${i}">${IC.trash}</button>`}</span>`;
     const sqMatch = (x, q) => !q || `${x.title} ${x.role || ''} ${x.jt || ''}`.toLowerCase().includes(q);
     function sqCard(x, i, del) {
-      if (x.adminShared) return `<div class="card card--interactive sq"><div class="sqm"><div class="sqm-l"><span class="pill ok">Shared by Cloud Club · ${esc(x.shared.status === 'published' ? 'Active' : x.shared.status)}</span><h3>${esc(x.title)}</h3><p>${esc(x.role)}${x.shared.ec ? ' · End client: ' + esc(x.shared.ec) : ''}</p><small>Updated ${esc(x.shared.updated.slice(0, 10))} · ${x.shared.pos} position${x.shared.pos === 1 ? '' : 's'}</small></div></div><aside class="sqa ok"><small>Matched consultants</small><b class="sqa-t">${x.n} consultants</b><span class="sqa-s">Reviewed and prioritized by Cloud Club</span><button class="btn light sm" data-a="opensearch" data-v="${i}">View matches ›</button></aside></div>`;
+      if (x.adminShared) return `<div class="card sq"><div class="sqm"><div class="sqm-l"><span class="pill ok">Shared by Cloud Club · ${esc(x.shared.status === 'published' ? 'Active' : x.shared.status)}</span><h3>${esc(x.title)}</h3><p>${esc(x.role)}${x.shared.ec ? ' · End client: ' + esc(x.shared.ec) : ''}</p><small>Updated ${esc(x.shared.updated.slice(0, 10))} · ${x.shared.pos} position${x.shared.pos === 1 ? '' : 's'}</small></div></div><aside class="sqa ok"><small>Matched consultants</small><b class="sqa-t">${x.n} consultants</b><span class="sqa-s">Reviewed and prioritized by Cloud Club</span><button class="btn light sm" data-a="opensearch" data-v="${i}">View matches ›</button></aside></div>`;
       const top = [...CANDIDATES].sort((a, b) => b.match - a.match);
       let side = !x.posted ? `<aside class="sqa dr"><small>Draft</small><b class="sqa-t">${x.kind === 'wiz' ? 'Step ' + stepsOf(x) + ' of ' + STEPS.length : x.kind === 'guided' ? 'Step ' + gStep(x.g) + ' of ' + STEPS.length : 'Not started'}</b><span class="sqa-s">Matches unlock once you post</span><button type="button" class="btn sm" data-a="opensearch" data-v="${i}">Continue draft ›</button></aside>`
         : x.n === 0 ? `<aside class="sqa none"><div class="sqa-row"><span class="sqa-ic">${IC.users}</span><b class="sqa-t">Sourcing in progress</b></div><span class="sqa-s">Our talent team is on it. Shortlist in 24–48 hours.</span><span class="sqa-done">${IC.check} Talent team notified</span></aside>`
           : `<aside class="sqa ok"><small>Matched consultants</small><b class="sqa-t">${x.n} consultant${x.n === 1 ? '' : 's'}</b><span class="sqa-av" aria-hidden="true">${Array.from({ length: Math.min(x.n, 5) }, (_, k) => `<i style="background:${['#8fb2cb', '#e0a24a', '#7fc4a8', '#c9a3d6', '#e08f7a'][k % 5]}">${CONS_AV[k % 5]}<img src="https://i.pravatar.cc/56?img=${[12, 32, 47, 5, 68][k % 5]}" alt="" loading="lazy" onerror="this.remove()"></i>`).join('')}</span><span class="sqa-s">Top match ${top[0].match}% · ready to review</span><button type="button" class="btn light sm" data-a="opensearch" data-v="${i}" ${x.closed ? 'disabled title="Reopen this posting to view matches"' : ''}>View matches ›</button></aside>`;
       if (del) side = side.replace(/ data-a="[^"]*"| data-v="[^"]*"/g, '').replace(/<button /g, '<button disabled ');
       const ed = !del && S.sqEdit === i;
-      return `<div class="card card--interactive sq${del ? ' dr dl' : x.posted ? '' : ' dr'}${!del && x.closed ? ' cl' : ''}${ed ? ' ed' : ''}"><div class="sqm"><div class="sqm-l">
+      return `<div class="card sq${del ? ' dr dl' : x.posted ? '' : ' dr'}${!del && x.closed ? ' cl' : ''}${ed ? ' ed' : ''}"><div class="sqm"><div class="sqm-l">
     <div class="sq-meta">${del ? `<span class="pill rd"><i></i>${x.wasPosted ? 'Deleted posting' : 'Deleted draft'}</span>` : x.closed ? '<span class="pill cd"><i></i>Closed</span>' : x.posted ? (x.n === 0 ? `<span class="pill am"><i></i>Posted · Sourcing in progress</span>` : `<span class="pill ok"><i></i>Posted · Matches ready</span>`) : '<span class="pill am"><i></i>Draft · not posted</span>'}<span>· created ${x.created}${del ? ' · deleted ' + x.deletedOn : ''}</span></div>
     ${ed ? `<div class="sq-form"><label class="sq-fld"><span>Project name</span><input class="in" data-sqin value="${esc(x.title)}" maxlength="120" placeholder="e.g. Senior Cloud Data Engineer — Migration" aria-label="Project name"></label><label class="sq-fld"><span>Role</span><input class="in" data-sqrole value="${esc(x.role || '')}" maxlength="80" placeholder="e.g. Senior Cloud Data Engineer" aria-label="Role"></label><div class="sq-fa"><button class="btn p sm" data-a="sqsave" data-v="${i}" ${x.title.trim() ? '' : 'disabled'}>Save changes</button><button class="btn sm" data-a="sqcancel">Cancel</button></div></div>` : (x.closed || del) ? `<div class="sq-ttl"><h3>${esc(x.title)}</h3></div><div class="sq-role">${esc(x.role)}</div>` : `<div class="sq-ttl"><button type="button" class="sq-ef" data-a="sqedit" data-v="${i}" title="Click to edit project name" aria-label="Edit project name"><h3>${esc(x.title)}</h3></button><span class="sq-info" tabindex="0" role="note" aria-label="Click the project name or role to edit them" data-note="Tip: click the project name or the role to edit them."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span></div><button type="button" class="sq-ef sq-ef-r" data-a="sqedit" data-v="${i}" title="Click to edit role" aria-label="Edit role"><span class="sq-role">${esc(x.role)}</span></button>`}
     <p class="sq-snip">${del ? (x.wasPosted ? 'This posting was deleted and its matches were removed. Kept here as history.' : 'This draft was deleted before it was posted.') : x.posted ? (x.n === 0 ? 'We don’t have consultants with this skill set yet. Our team can source candidates for you.' : esc(x.snippet || 'Job posted — your matched consultants are ready to review.')) : esc(draftSnip(x))}</p><div class="sq-foot">${(() => {
@@ -12264,7 +13092,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
   ${emptyCard(IC.search, 'Create your first job posting', 'Tell us the consultant you need. We’ll match you with vetted consultants — usually within minutes. Drafts are saved automatically, so you can finish later.', newPostBtns)}`;
       return `<div class="ph"><div><h1>Your Searches</h1><p>Post a job to see matched consultants. Drafts stay saved until you post them.</p></div><div class="r"><button class="btn p" data-a="newoffer">${IC.plus} New job posting</button></div></div>
   ${mperRow()}<div class="grid g4 stagger" style="margin-bottom:20px">${mets.map((m, i) => `<div class="card stat"><small>${m[0]}${i < 3 ? ' per ' + mperTag() : ''}</small><b data-count="${m[1]}">${m[1]}</b><span class="tr${m[3] ? ' warn' : ''}">${m[2]}</span></div>`).join('')}</div>
-  <div class="sqbar"><div class="sqtabs" role="group" aria-label="Filter searches">${[['all', 'All', SEARCHES.length + DELETED.length], ['posted', 'Posted', nP], ['draft', 'Drafts', nD], ['closed', 'Closed', nC], ['deleted', 'Deleted', DELETED.length]].map(t => `<button class="${f === t[0] ? 'on' : ''}" aria-pressed="${f === t[0]}" data-a="sqf" data-v="${t[0]}">${t[1]} <em>${t[2]}</em></button>`).join('')}</div>
+  <div class="sqbar"><div class="sqtabs" role="tablist">${[['all', 'All', SEARCHES.length + DELETED.length], ['posted', 'Posted', nP], ['draft', 'Drafts', nD], ['closed', 'Closed', nC], ['deleted', 'Deleted', DELETED.length]].map(t => `<button class="${f === t[0] ? 'on' : ''}" role="tab" aria-selected="${f === t[0]}" data-a="sqf" data-v="${t[0]}">${t[1]} <em>${t[2]}</em></button>`).join('')}</div>
   <label class="sqsearch">${IC.search}<input type="search" data-sqsearch placeholder="Search by title or role" value="${esc(S.sq || '')}" aria-label="Search job postings"></label></div>
   <div class="sq-list stagger">${sqList(f)}</div>`
     }
@@ -12275,7 +13103,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       const bud = x => { const d = x.wiz && x.wiz.d || (x.posted ? postedWiz(x).d : null); if (!d || !d.bamt) return '—'; const u = { 'Monthly budget': '/month', 'Fixed project budget': ' total' }[d.btype] || '/hour'; return '$' + esc(d.bamt) + u };
       return `<div class="ph"><div><h1>Job postings</h1><p>Every job posting from your Searches, with its current status.</p></div><div class="r"><button class="btn p" data-a="newoffer">${IC.plus} New Job Posting</button></div></div>
   <div class="grid g3 stagger" style="margin-bottom:20px">${[['Open offers', posted.length], ['Candidates in pipeline', pipe], ['Drafts not posted', drafts]].map(s => `<div class="card stat"><small>${s[0]}</small><b data-count="${s[1]}">${s[1]}</b></div>`).join('')}</div>
-  <div class="card tw"><table data-table-managed="client-postings" aria-label="Job postings"><thead><tr><th>Role</th><th>Status</th><th>Candidates</th><th>Budget</th><th>Created</th></tr></thead><tbody>
+  <div class="card tw"><table><thead><tr><th>Role</th><th>Status</th><th>Candidates</th><th>Budget</th><th>Created</th></tr></thead><tbody>
   ${SEARCHES.map((x, i) => { const p = st(x); return `<tr class="orow" data-a="opensearch" data-v="${i}" tabindex="0" style="animation-delay:${i * .07}s"><td><b>${esc(x.title)}</b><br><small style="color:var(--muted)">${esc(x.role)}</small></td><td><span class="pill ${p[0]}"><i></i>${p[1]}</span></td><td>${x.posted ? x.n : '—'}</td><td>${bud(x)}</td><td>${x.created}</td></tr>` }).join('') || '<tr><td colspan="5" class="empty">No job postings yet.</td></tr>'}</tbody></table></div>`
     }
 
@@ -12483,7 +13311,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       const out = `<div class="ph"><div><h1>${ed ? 'Edit job posting' : 'New Job Posting'}</h1><p>${ed ? `<b>${esc(SEARCHES[S.editIdx].title)}</b> · ${esc(SEARCHES[S.editIdx].role)} — update any step, then save your changes.` : S.draft ? `<b>${esc(S.draft.title)}</b> · ${esc(S.draft.role)} — saved as a draft until you post it.` : `Welcome, ${ORG.name} — let's create your job posting.`}</p></div>${!sk ? aiBan() : ''}</div>
 
  <div class="wiz ${sk ? 'wiz-sk' : ''} ${ed ? 'wiz-ed' : ''}"><div class="stepper">${STEPS.map((s, i) => `<div class="st ${i === w.step ? 'on' : ''} ${i < w.step ? 'done' : ''}"><span class="d">${i < w.step ? IC.check : i + 1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('')}
-  ${sk ? '' : `<div class="card help card--compact" style="margin-top:14px"><b style="font-family:Manrope">Do you need help defining the details?</b><p style="margin:4px 0 12px;font-size:12.5px;color:var(--muted)">A Cloud Club representative can analyze your project needs and advise on the resources needed.</p><button class="btn sm" data-a="toast" data-v="Call request sent — we'll be in touch">${IC.phone} Schedule a call</button></div>`}</div>
+  ${sk ? '' : `<div class="card help" style="padding:16px;margin-top:14px"><b style="font-family:Manrope">Do you need help defining the details?</b><p style="margin:4px 0 12px;font-size:12.5px;color:var(--muted)">A Cloud Club representative can analyze your project needs and advise on the resources needed.</p><button class="btn sm" data-a="toast" data-v="Call request sent — we'll be in touch">${IC.phone} Schedule a call</button></div>`}</div>
   <div class="card wcard"><div class="wbar"><i style="transform:scaleX(${(w.step + 1) / n})"></i></div>
    <div class="wbody ${w.dir}" id="wb" data-f="wb${w.step}"><div style="font-size:12px;color:var(--muted);margin-bottom:8px"><b>Step ${w.step + 1}</b> of ${n} · Fields marked * are mandatory</div>${wizStep()}</div>
    <div class="wfoot">${ed ? `<button class="btn" data-a="editcancel">Cancel</button><span class="sp"></span>${w.step > 0 ? `<button class="btn" data-a="back">‹ Go back</button>` : ''}${w.step < n - 1 ? `<button class="btn" data-a="next">Continue</button>` : ''}<button class="btn p" data-a="editsave">Save changes</button>` : `${w.step > 0 ? `<button class="btn" data-a="back">‹ Go back</button>` : `<button class="btn" data-go="searches">Cancel</button>`}<span class="sp"></span><button class="btn" data-a="draft">Save & exit</button><button class="btn p" data-a="next">${w.step === n - 1 ? 'Post job & search ' + IC.search : 'Continue'}</button>`}</div></div></div>`
@@ -12518,14 +13346,14 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       const pane = [
         `<div class="tpane"><u>Specialty:</u> ${esc(c.spec)}<br><br><u>Recent project:</u> ${esc(c.proj)}
    <div class="grid g2" style="gap:12px"><div class="tbx"><b>Technology experience</b><div class="t2">${c.sk.slice(0, lim).map(x => `<span>${esc(x)}</span>`).join('')}</div></div><div class="tbx"><b>Industry experience</b><div class="t2">${c.ind.slice(0, lim).map(x => `<span>${esc(x)}</span>`).join('')}</div></div></div>
-   ${c.sk.length > 3 || c.ind.length > 3 ? `<button class="btn sm ghost" style="margin-top:10px" data-a="more" data-v="${c.id}">${more ? 'SHOW LESS' : 'SHOW MORE'}</button>` : ''}</div>`,
+   ${c.sk.length > 3 || c.ind.length > 3 ? `<button class="btn sm" style="margin-top:10px;border:0;background:none;color:var(--accent)" data-a="more" data-v="${c.id}">${more ? 'SHOW LESS' : 'SHOW MORE'}</button>` : ''}</div>`,
         `<div class="tpane">${c.exp.map(e => `<div style="padding:8px 0;border-bottom:1px dashed var(--line-2)"><b>${esc(e[1])}</b><br><small style="color:var(--muted)">${e[0]}</small></div>`).join('')}</div>`,
         `<div class="tpane">${c.fit.map(f => `<div class="fitr"><span>${f[0]}</span><div class="bar"><i style="transform:scaleX(${f[1] / 100})"></i></div><b>${f[1]}%</b></div>`).join('')}<small style="color:var(--muted)">Coverage of the requirements you marked in your job posting.</small></div>`][tab];
       return `<div class="rc ${on ? 'on' : ''}" style="animation-delay:${i * .08}s"><button class="cbx ${on ? 'on' : ''}" data-a="csel" data-v="${c.id}" aria-label="Select ${esc(c.n)}">${on ? IC.check : ''}</button>
  <div class="card"><div class="chd"><span class="av" style="width:46px;height:46px;flex-basis:46px">${ini(c.n)}</span><div style="flex:1;min-width:0"><h3>${esc(c.r)}</h3><div style="color:var(--muted);font-size:12.5px">${c.n} · ${c.y}</div></div>${mring(c.m)}</div>
   <div class="facts"><span>${IC.pin} ${c.tz}</span><span><b>$${c.rate}/hour</b></span><span>Available hours <b>${c.bw} hours/week</b></span><span>Available from <b>${c.av}</b></span></div>
   <div class="tabs">${['Overview', 'Work history', 'Match details'].map((t, j) => `<button class="${tab === j ? 'on' : ''}" data-a="ctab" data-v="${c.id}:${j}">${t}</button>`).join('')}</div>${pane}
-  <div class="cft">${c.ver ? `<span class="bd v" title="Technical skills confirmed through Cloud Club’s skills assessment and certification checks.">${IC.check} Verified technical skills</span>` : ''}${c.pc ? `<span class="bd pc" title="Has completed at least one engagement through Cloud Club with positive client feedback.">${IC.check} Proven consultant</span>` : ''}<span class="sp"></span><button class="btn p" data-a="invite1" data-v="${c.id}">Invite to interview ${IC.chat}</button><button class="btn ghost" data-a="cprof" data-v="${c.id}">VIEW PROFILE ›</button></div></div></div>`
+  <div class="cft">${c.ver ? `<span class="bd v" title="Technical skills confirmed through Cloud Club’s skills assessment and certification checks.">${IC.check} Verified technical skills</span>` : ''}${c.pc ? `<span class="bd pc" title="Has completed at least one engagement through Cloud Club with positive client feedback.">${IC.check} Proven consultant</span>` : ''}<span class="sp"></span><button class="btn p" data-a="invite1" data-v="${c.id}">Invite to interview ${IC.chat}</button><button class="btn" style="border:0;background:none;color:var(--accent)" data-a="cprof" data-v="${c.id}">VIEW PROFILE ›</button></div></div></div>`
     }
     function postedWiz(x) {
       if (!x.wiz) x.wiz = { step: 0, dir: '', err: {}, title: x.title, role: x.role, d: Object.assign(D0(), PRE(), { start: '2026-09-09', end: '2027-03-09', hours: '40', budgetOk: 'Yes', btype: 'Target hourly rate', bamt: '160', wloc: 'Remote', regions: ['North America'], tzs: '(UTC−05:00) Eastern Time (US & Canada)', meet: 'Weekly', stake: 'No', sign: 'Department head', certs: ['Cloud Practitioner / Associate'], cimp: { 'Cloud Practitioner / Associate': 'Preferred' }, indExp: 'No preference', orgs: ['Enterprise'], extra: 'Role: ' + x.role }, x.niche ? { prods: ['Other'], pimp: {}, oprod: 'COBOL, JCL, DB2', tech: ['Other'], timp: {}, otech: 'Mainframe z/OS', sen: LIST.sen[3] } : {}) };
@@ -12595,9 +13423,9 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       const mo = d.start && d.end ? Math.max(1, Math.round((new Date(d.end) - new Date(d.start)) / 2.63e9)) : 6;
       const main = `<div class="sk2-fix"><div class="ph"><div><button class="tsback" data-go="searches">‹ Searches</button><h1>${esc(x.title)}</h1><p>${esc(x.role)} ${nm === 0 ? '<span class="pill am" style="margin-left:8px"><i></i>Posted · Sourcing in progress</span>' : '<span class="pill ok" style="margin-left:8px"><i></i>Posted</span>'}</p></div></div>
  ${tab === 'cons' && nm > 0 ? matchBanner() : ''}
- <div class="sqtabs" role="tablist" aria-label="Search results" data-tabset="results"><button class="${tab === 'cons' ? 'on' : ''}" role="tab" data-a="rtab" data-v="cons">Matched consultants <em>${nm + (nm > 0 && NS.moreLoaded ? EXTRA_CANDS.length : 0)}</em></button><button class="${tab === 'job' ? 'on' : ''}" role="tab" data-a="rtab" data-v="job">Job posting</button></div></div>
- <div data-tab-panel="results">${tab === 'job' ? jobTab(x) : nm === 0 ? noMatchPanel(x, d) : `<div class="card jsum stagger"><div style="flex:1;min-width:220px"><small style="color:var(--muted)">Review your matched consultants, then view a profile or book an interview.</small><div class="meta" style="margin-top:8px"><span class="pill">${IC.pin} ${esc(d.wloc || 'Remote')}</span><span class="pill">${esc(d.hours || '40')} hrs/week</span><span class="pill">$${esc(d.bamt || 90)}${d.btype === 'Monthly budget' ? '/month' : '/hour'}</span><span class="pill">${mo} months contract</span></div></div><button class="btn sm" data-a="schedcall">${IC.phone} Need help? Schedule a call</button></div>
- <div class="skai">${candidatesBody()}</div>`}</div>`
+ <div class="sqtabs" role="tablist"><button class="${tab === 'cons' ? 'on' : ''}" role="tab" data-a="rtab" data-v="cons">Matched consultants <em>${nm + (nm > 0 && NS.moreLoaded ? EXTRA_CANDS.length : 0)}</em></button><button class="${tab === 'job' ? 'on' : ''}" role="tab" data-a="rtab" data-v="job">Job posting</button></div></div>
+ ${tab === 'job' ? jobTab(x) : nm === 0 ? noMatchPanel(x, d) : `<div class="card jsum stagger"><div style="flex:1;min-width:220px"><small style="color:var(--muted)">Review your matched consultants, then view a profile or book an interview.</small><div class="meta" style="margin-top:8px"><span class="pill">${IC.pin} ${esc(d.wloc || 'Remote')}</span><span class="pill">${esc(d.hours || '40')} hrs/week</span><span class="pill">$${esc(d.bamt || 90)}${d.btype === 'Monthly budget' ? '/month' : '/hour'}</span><span class="pill">${mo} months contract</span></div></div><button class="btn sm" data-a="schedcall">${IC.phone} Need help? Schedule a call</button></div>
+ <div class="skai">${candidatesBody()}</div>`}`
       return `<div class="sk2${NS.min ? ' min' : ''}"><div class="sk2-left">${main}</div><div class="skai sk2-host">${skChat()}</div></div>${slotsModal()}`
     }
 
@@ -12646,12 +13474,12 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       if (!c.dates.length) return `<div class="dtp dtp-e"><div class="dtp-ic">${IC.clock}</div><b>Pick your dates</b><p>Choose at least two business days on the calendar. Then set the times you’re free for each one.</p></div>`;
       const act = c.dates.includes(s.tfd) ? s.tfd : (c.dates.find(d => !hasT(c)(d)) || c.dates[0]), sel = c.tfs[act] || [];
       const slot = (d, h) => `<button type="button" class="tslot ${sel.includes(h) ? 'on' : ''}" data-a="hr" data-d="${d}" data-v="${h}" aria-pressed="${sel.includes(h)}">${hl(h)}</button>`;
-      const tab = d => { const t = c.tfs[d] || [], bad = E['tf:' + sk() + ':' + d] || (E['c' + sk()] && !hasT(c)(d)); return `<div class="dtt-wrap"><button type="button" class="dtt ${d === act ? 'on' : ''} ${bad ? 'err' : ''} ${hasT(c)(d) ? 'ok' : ''}" data-a="dact" data-v="${d}" role="tab" tabindex="0" aria-selected="${d === act}"><b>${fmtD(d)}</b><small>${t.length ? fmtHrs(t) : 'Add times'}</small></button><button type="button" class="dtt-x" data-a="day" data-v="${d}" aria-label="Remove ${fmtD(d)}">×</button></div>` };
+      const tab = d => { const t = c.tfs[d] || [], bad = E['tf:' + sk() + ':' + d] || (E['c' + sk()] && !hasT(c)(d)); return `<div class="dtt ${d === act ? 'on' : ''} ${bad ? 'err' : ''} ${hasT(c)(d) ? 'ok' : ''}" data-a="dact" data-v="${d}" role="tab" tabindex="0" aria-selected="${d === act}"><b>${fmtD(d)}</b><small>${t.length ? fmtHrs(t) : 'Add times'}</small><button type="button" class="dtt-x" data-a="day" data-v="${d}" aria-label="Remove ${fmtD(d)}">×</button></div>` };
       const miss = c.dates.filter(d => !hasT(c)(d) && E['tf:' + sk() + ':' + d]);
       return `<div class="dtp"><div class="dtp-h"><b>Your availability</b><small>${c.dates.filter(hasT(c)).length} of ${c.dates.length} dates have times</small></div>
   ${miss.length ? `<div class="dterr" role="alert"><span>!</span><div><b>Add times to continue.</b> ${miss.length === 1 ? 'You picked' : 'You picked these dates but haven’t chosen a time for'} ${miss.map(fmtD).join(', ')}${miss.length === 1 ? ' but haven’t chosen a time.' : '.'}</div></div>` : ''}
-  <div class="dtts" role="tablist" aria-label="Availability dates" data-tabset="availability">${c.dates.map(tab).join('')}</div>
-  <div class="dtb" data-tab-panel="availability"><div class="dtb-h"><b>${fmtD(act)}</b><div class="dtq"><button type="button" data-a="hrset" data-d="${act}" data-v="am">Morning</button><button type="button" data-a="hrset" data-d="${act}" data-v="pm">Afternoon</button><button type="button" data-a="hrset" data-d="${act}" data-v="day">Full day</button><button type="button" data-a="hrset" data-d="${act}" data-v="clear">Clear</button></div></div>
+  <div class="dtts" role="tablist">${c.dates.map(tab).join('')}</div>
+  <div class="dtb"><div class="dtb-h"><b>${fmtD(act)}</b><div class="dtq"><button type="button" data-a="hrset" data-d="${act}" data-v="am">Morning</button><button type="button" data-a="hrset" data-d="${act}" data-v="pm">Afternoon</button><button type="button" data-a="hrset" data-d="${act}" data-v="day">Full day</button><button type="button" data-a="hrset" data-d="${act}" data-v="clear">Clear</button></div></div>
    <div class="tsg-l">Morning</div><div class="tsg">${HRS.filter(h => h < 12).map(h => slot(act, h)).join('')}</div><div class="tsg-l">Afternoon</div><div class="tsg">${HRS.filter(h => h >= 12).map(h => slot(act, h)).join('')}</div>
    <small class="dtsel">${sel.length ? `${hrsTxt(sel.length)} selected` : 'Tap the 30-minute slots you are free.'}</small></div></div>`
     }
@@ -12866,17 +13694,16 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     function vProjects() {
       const all = PROJ.flatMap(g => g.items), rg = mperRange(), r0 = lid(rg[0]), r1 = lid(rg[1]);
       const inPer = p => { const f = pinfo(p[0]); return p[7] ? inMper(parseAnyDate(f.created)) : !!f.start && f.start <= r1 && f.end >= r0 };
-      const groups = PROJ.map(g => ({ ...g, items: g.items.filter(inPer) })).filter(g => g.items.length);
-      const perP = groups.flatMap(g => g.items), active = perP.filter(p => !p[7] && p[6] !== 'Completed').length, coN = groups.length;
+      const perP = all.filter(inPer), active = perP.filter(p => !p[7] && p[6] !== 'Completed').length, coN = PROJ.filter(g => g.items.some(inPer)).length;
       let hrs = 0; perP.forEach(p => { if (p[7]) return; const f = pinfo(p[0]); f.cons.forEach(cid => { for (let d = new Date(rg[0]); d <= rg[1]; d.setDate(d.getDate() + 1)) hrs += tsHours(f, cid, d) }) });
       if (!all.length) return `<div class="ph"><div><h1>Projects</h1><p>Every engagement, from hiring to delivery — with timesheets for approval.</p></div></div>\n ${emptyCard(IC.brief, 'No projects yet', 'A project starts when you hire a consultant. You’ll track progress, hours and timesheets here.', newPostBtns)}`;
       return `<div class="ph"><div><h1>Projects</h1><p>Every engagement, from hiring to delivery — grouped by company, with timesheets for approval.</p></div></div>
  ${mperRow()}<div class="grid g4 stagger" style="margin-bottom:18px">${[['Companies', coN], ['Projects', perP.length], ['In delivery', active], ['Hours delivered', hrs.toLocaleString('en-US')]].map(x => `<div class="card stat"><small>${x[0]} per ${mperTag()}</small><b>${x[1]}</b></div>`).join('')}</div>
- <div class="pgroups">${groups.length ? groups.map(g => {
+ <div class="pgroups">${PROJ.filter(g => g.items.length).map(g => {
         const open = !(S.pcol || {})[g.co], n = g.items.length, avg = Math.round(g.items.reduce((a, p) => a + p[2], 0) / n), h = g.items.reduce((a, p) => a + p[3], 0), t = g.items.reduce((a, p) => a + p[4], 0);
         return `<section class="card pgrp ${open ? 'open' : ''}" data-f="pg-${esc(g.co)}">
    <button class="pgh" data-a="pgtoggle" data-v="${esc(g.co)}" aria-expanded="${open}"><span class="av">${ini(g.co)}</span>
-    <span class="pgt"><b>${g.co}</b><small>${g.ind} · ${n} project${n > 1 ? 's' : ''} · ${h} / ${t} h lifetime</small></span>
+    <span class="pgt"><b>${g.co}</b><small>${g.ind} · ${n} project${n > 1 ? 's' : ''} · ${h} / ${t} h</small></span>
     <span class="pgavg"><span class="bar"><i style="transform:scaleX(${avg / 100})"></i></span><b>${avg}%</b></span>
     <span class="pgchev">${IC.chev}</span></button>
    ${open ? `<div class="pgbody">${g.items.map(p => {
@@ -12886,7 +13713,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
      <div class="pact">${f.cons.length ? `<details class="hc"><summary>${f.cons.length} consultant${f.cons.length > 1 ? 's' : ''}</summary><div class="hcl">${f.cons.map(id => `<span><i class="av">${ini(cname(id))}</i>${esc(cname(id))}</span>`).join('')}</div></details>` : ''}
       <button class="btn sm" data-a="tsopen" data-v="${esc(p[0])}" ${hire ? 'disabled title="Available once a consultant is hired"' : ''}>${IC.clock} Timesheet</button></div></div>`
         }).join('')}</div>` : ''}
-  </section>`}).join('') : emptyCard(IC.brief, 'No projects in this period', 'Choose another period to view your projects.', '')}</div>`
+  </section>`}).join('')}</div>`
     }
 
     /* ---------- timesheets (client review & approval) ---------- */
@@ -13173,7 +14000,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       return `<div class="ph" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><h1>Team</h1><p>Invite your colleagues and choose what each person can access.</p></div>${adm ? `<button class="btn p" data-a="tminv">${IC.plus} Invite teammates</button>` : ''}</div>
  <div class="tm-ban"><span style="color:var(--slate-d)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h4>${adm ? 'You’re the account admin' : 'Your access: ' + TM_ROLES[tmMe().role][0]}</h4><p>${adm ? 'You manage this account. Invite teammates and set what each person can access.' : 'An admin controls who joins and what each person can see.'}</p></div></div>
  <div class="tm-stats"><div class="card stat"><small>Team members</small><b>${TM.length - pend}</b><span>Including you</span></div><div class="card stat"><small>Invitations pending</small><b>${pend}</b><span>Waiting to sign up</span></div><div class="card stat"><small>Admins</small><b>${nAdm}</b><span>Full access</span></div></div>
- <div class="card card--flush" style="overflow:hidden"><div class="tw"><table class="tm-tb" data-table-managed="client-team" aria-label="Team members"><colgroup><col style="width:36%"><col style="width:24%"><col style="width:16%"><col style="width:14%"><col style="width:10%"></colgroup><thead><tr><th>Member</th><th>Access level</th><th>Status</th><th>Last active</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${TM.map(row).join('')}</tbody></table></div></div>`;
+ <div class="card" style="padding:0;overflow:hidden"><div class="tw"><table class="tm-tb"><colgroup><col style="width:36%"><col style="width:24%"><col style="width:16%"><col style="width:14%"><col style="width:10%"></colgroup><thead><tr><th>Member</th><th>Access level</th><th>Status</th><th>Last active</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${TM.map(row).join('')}</tbody></table></div></div>`;
     }
     function tmModal(box, x) {
       const d = S.tm || { role: 'hiring' };
@@ -13299,6 +14126,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       }
     ];
 
+
     let NS = null;
     function freshNS(prefilled) {
       return {
@@ -13317,6 +14145,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
         lists: prefilled ? { integrations: ['MuleSoft'], required: ['AWS', 'Snowflake'], preferred: ['Databricks'], resp: ['Lead weekly stakeholder syncs'] } : { integrations: [], required: [], preferred: [], resp: [] }, adding: null
       };
     }
+
 
     const ICON = {
       folder: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>',
@@ -13460,11 +14289,11 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
           ${NS.situ && NS.situ.length ? `<div class="sk2-sit">${NS.situ.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}</div>
         <button class="btn primary sk2-cta" ${ready ? '' : 'disabled'} data-search-matches>${ICON.users} ${ready ? (NS.posted ? 'Refresh matches' : 'Post job & find matches') : 'Add more details'}</button>
       </div>
-      <div class="sk2-seg" role="tablist" aria-label="Job posting workspace" data-tabset="workspace">
+      <div class="sk2-seg" role="tablist">
         <button class="${NS.activeTab === 'jd' ? 'on' : ''}" data-tab="jd">${ICON.brief} Job description</button>
         <button class="${NS.activeTab === 'candidates' ? 'on' : ''}" data-tab="candidates">${ICON.users} Candidates <em>${NS.posted ? nCand : lock}</em></button>
       </div>
-      <div class="sk2-body" data-tab-panel="workspace" data-f="skb-${NS.activeTab}-${NS.stage}">
+      <div class="sk2-body" data-f="skb-${NS.activeTab}-${NS.stage}">
         ${NS.stage === 'searching' ? searchingBody(stepsMeta) : (NS.activeTab === 'jd' ? briefTab : candidatesBody())}
       </div>
     </div>
@@ -13614,6 +14443,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     let _chatSig = '';
     function chatAutoScroll() { const sig = NS ? (NS.messages.length + (NS.typing ? 't' : '') + NS.stage) : ''; if (sig !== _chatSig) { _chatSig = sig; scrollChatBottom(); } }
     function scrollChatBottom() { const el = document.getElementById('chatScroll'); if (el) el.scrollTop = el.scrollHeight; }
+
 
     const SAMPLE_REQ = 'Senior AWS & Snowflake data engineer for a cloud migration, 40 hrs/week, remote, around $150/hr, starting in 2 weeks. Python and Terraform required, Databricks is a plus.';
     const HR_BUCKET = h => h < 10 ? 'Under 10' : h <= 20 ? '10–20' : h <= 30 ? '20–30' : h < 40 ? '30–40' : 'Full-time (40+)';
@@ -13884,6 +14714,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     function vIntake() { return `<div class="skai">${viewIntake()}</div>` }
     function vSkai() { return `<div class="skai">${viewNewSearch()}</div>` }
 
+
     /* ---- Guided Skai job posting: one conversation, one question at a time ---- */
     const GCHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
     const GSAMPLE = 'Senior AWS & Snowflake data engineer for a cloud migration, 40 hrs/week, remote, around $150/hr, starting in 2 weeks for about 6 months. Python and Terraform required, Databricks is a plus.';
@@ -14085,7 +14916,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       const num = s => (String(s || '').replace(/,/g, '').match(/\d+/) || [])[0], dt = new Date(), addD = n => { const t = new Date(dt); t.setDate(t.getDate() + n); return t };
       const st = /2.4 weeks/.test(A.start) ? 21 : /1.2 months/.test(A.start) ? 45 : 7, mo = num(String(A.duration || '').split(/[–-]/).pop());
       const w = skaiWiz(x, { title: G.role || G.name, hours: num(A.hours), bamt: num(A.rate), start: isoDate(addD(st)), end: gIsoD(A.duration) ? A.duration : mo ? isoDate(new Date(addD(st).setMonth(addD(st).getMonth() + +mo))) : '', wloc: A.location, sen: A.seniority ? (LIST.sen.find(s => s === A.seniority) || '') : '', why: A.why ? (LIST.why.find(r => r === A.why) || '') : '', sign: A.signoff ? (LIST.sign.find(r => r.startsWith(A.signoff.split(' ')[0])) || '') : '', must: Array.isArray(A.skills) ? A.skills.filter(k => k !== 'To be confirmed') : [] });
-      w.d.sw = w.d.sw || [];
+      w.d.sw = w.d.sw || []; 
       { const d = w.d, ok = v => !gOpen(v);
         if (ok(A.rtype)) d.rtype = A.rtype; d.ext = !!A.dext;
         if (ok(A.btype)) { d.btype = A.btype; d.budgetOk = A.btype === 'Not sure yet' ? 'Not yet' : 'Yes'; d.bamt = A.btype !== 'Not sure yet' && num(A.rate) ? num(A.rate) : '' }
@@ -14587,9 +15418,9 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
         let html = candCard(model, i);
         html = html.replace(`data-viewprofile="${c.alias}"`, `data-a="sharedProfile" data-v="${c.id}"`).replace(`data-bookinterview="${c.alias}"`, `data-a="sharedInterview" data-v="${c.id}"`);
         if (c.identity) html = html.replace(c.alias + ' <span class="badge', esc(c.identity.name) + ' <span class="badge');
-        return html + (c.identity ? `<div class="card card--compact" style="margin-top:-12px"><b>Interview scheduled</b> · ${esc(c.identity.email)}${c.identity.phone ? ' · ' + esc(c.identity.phone) : ''}</div>` : '');
+        return html + (c.identity ? `<div class="card" style="padding:12px 18px;margin-top:-12px"><b>Interview scheduled</b> · ${esc(c.identity.email)}${c.identity.phone ? ' · ' + esc(c.identity.phone) : ''}</div>` : '');
       }).join('');
-      return `<div class="ph"><div><button class="tsback" data-go="searches">‹ Searches</button><h1>${esc(x.title)}</h1><p>${esc(x.role)} · <span class="pill ok">Shared by Cloud Club</span></p></div></div><div class="sqtabs" role="tablist" aria-label="Search results" data-tabset="shared-results"><button class="${S.rtab !== 'job' ? 'on' : ''}" data-a="rtab" data-v="cons">Matched consultants <em>${x.n}</em></button><button class="${S.rtab === 'job' ? 'on' : ''}" data-a="rtab" data-v="job">Job posting</button></div><div class="card jsum" style="margin:16px 0"><div><p>Reviewed and prioritized by your Cloud Club representative. Candidate identities remain confidential until a call is scheduled.</p><div class="meta"><span class="pill">${esc(r.loc || 'Location to be confirmed')}</span><span class="pill">${esc(r.rate || 'Budget to be confirmed')}</span><span class="pill">${esc(r.start || 'Start to be confirmed')}</span></div></div></div><div data-tab-panel="shared-results">${S.rtab === 'job' ? `<div class="card"><h3>Client requirement</h3><dl class="kv"><dt>Role</dt><dd>${esc(r.role)}</dd><dt>Technology and skills</dt><dd>${esc(r.skills)}</dd><dt>Positions</dt><dd>${z.pos}</dd><dt>End client</dt><dd>${esc(z.ec || '—')}</dd><dt>Dates</dt><dd>${esc(r.start || 'To be confirmed')} – ${esc(r.dur || 'To be confirmed')}</dd></dl><p>Contact your Cloud Club representative to refine this requirement.</p></div>` : `<div class="skai"><div class="candidates-list">${cards || '<div class="card empty">Cloud Club is reviewing matches for this requirement.</div>'}</div></div>`}</div>`;
+      return `<div class="ph"><div><button class="tsback" data-go="searches">‹ Searches</button><h1>${esc(x.title)}</h1><p>${esc(x.role)} · <span class="pill ok">Shared by Cloud Club</span></p></div></div><div class="sqtabs"><button class="${S.rtab !== 'job' ? 'on' : ''}" data-a="rtab" data-v="cons">Matched consultants <em>${x.n}</em></button><button class="${S.rtab === 'job' ? 'on' : ''}" data-a="rtab" data-v="job">Job posting</button></div><div class="card jsum" style="margin:16px 0"><div><p>Reviewed and prioritized by your Cloud Club representative. Candidate identities remain confidential until a call is scheduled.</p><div class="meta"><span class="pill">${esc(r.loc || 'Location to be confirmed')}</span><span class="pill">${esc(r.rate || 'Budget to be confirmed')}</span><span class="pill">${esc(r.start || 'Start to be confirmed')}</span></div></div></div>${S.rtab === 'job' ? `<div class="card" style="padding:22px"><h3>Client requirement</h3><dl class="kv"><dt>Role</dt><dd>${esc(r.role)}</dd><dt>Technology and skills</dt><dd>${esc(r.skills)}</dd><dt>Positions</dt><dd>${z.pos}</dd><dt>End client</dt><dd>${esc(z.ec || '—')}</dd><dt>Dates</dt><dd>${esc(r.start || 'To be confirmed')} – ${esc(r.dur || 'To be confirmed')}</dd></dl><p>Contact your Cloud Club representative to refine this requirement.</p></div>` : `<div class="skai"><div class="candidates-list">${cards || '<div class="card empty">Cloud Club is reviewing matches for this requirement.</div>'}</div></div>`}`;
     }
     function cacheSharedCandidate(c) {
       extCache[c.alias] = { id: c.alias, n: c.identity ? c.identity.name : c.alias, r: c.role, y: c.experience + ' years experience', tz: c.location, rate: 0, bw: 0, av: c.availability, m: c.score, spec: c.role, proj: '', sk: c.skills, ind: [], ver: 0, pc: 0, fit: [['Overall match', c.score]], lang: [], edu: [], certs: [], exp: [], jobs: [] };
@@ -14617,7 +15448,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     }
     function adminRequirementPage() {
       const x = S.draft;
-      return `<div class="card" style="margin-bottom:18px"><div class="row2"><div class="fld"><label>Project name</label><input class="in" data-adminbrief="name" value="${esc(INTAKE.name)}"></div><div class="fld"><label>Role</label><input class="in" data-adminbrief="role" value="${esc(INTAKE.role)}"></div></div></div>${jobTab(x)}`;
+      return `<div class="card" style="padding:20px;margin-bottom:18px"><div class="row2"><div class="fld"><label>Project name</label><input class="in" data-adminbrief="name" value="${esc(INTAKE.name)}"></div><div class="fld"><label>Role</label><input class="in" data-adminbrief="role" value="${esc(INTAKE.role)}"></div></div></div>${jobTab(x)}`;
     }
     document.addEventListener('input', e => { const key = e.target.dataset.adminbrief; if (key && INTAKE) { INTAKE[key] = e.target.value; if (S.draft) S.draft[key === 'name' ? 'title' : 'role'] = e.target.value } });
     /* which step of the requirement is still pending, so admin can show it on the draft card */
@@ -14772,9 +15603,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
 
     const S = { view: 'dashboard', theme: document.documentElement.dataset.theme || 'light', filter: 'all', q: '', modal: null, menu: null, form: {}, err: {}, mpos: { r: 0, y: 0 }, toast: '', hideBanner: DEMO || (SIGNED_UP && invites.length > 0), collapsed: false, avatar: '', pop: false, read: [], prefs: { accepted: 1, completed: 1, reminder: 1, digest: 0, tfa: 0 } };
     try { S.collapsed = localStorage.getItem('ccv_c' + NS) === '1'; S.avatar = localStorage.getItem('ccv_av' + NS) || ''; S.read = JSON.parse(localStorage.getItem('ccv_read' + NS) || '[]'); S.prefs = Object.assign(S.prefs, JSON.parse(localStorage.getItem('ccv_prefs' + NS) || '{}')) } catch (e) { }
-    const NARROW = PortalUI.narrow;
-    NARROW.addEventListener('change', () => render());
-    const NAV = [['company', 'Company', PortalUI.icon('company')], ['dashboard', 'Consultants', PortalUI.icon('people')], ['interviews', 'Interviews', PortalUI.icon('interviews')], ['offers', 'Offers', PortalUI.icon('offers')], ['projects', 'Projects', PortalUI.icon('projects')], ['hours', 'Hours', PortalUI.icon('hours')], ['invoices', 'Invoices & Payments', PortalUI.icon('invoices')], ['compliance', 'Forms & Compliance', PortalUI.icon('compliance')], ['team', 'Referrals', PortalUI.icon('referrals')]];
+    const NAV = [['company', 'Company', IC.building], ['dashboard', 'Consultants', IC.users], ['interviews', 'Interviews', IC.mail], ['offers', 'Offers', IC.doc], ['projects', 'Projects', IC.brief], ['hours', 'Hours', IC.clock], ['invoices', 'Invoices & Payments', IC.doc], ['compliance', 'Forms & Compliance', IC.folder], ['team', 'Referrals', IC.shield]];
     S.as = null; S.tf = { text: '', role: 'recruiter', roles: {}, err: '' };
 
     /* ---------- team & access (first vendor sign-up = account admin) ---------- */
@@ -14842,7 +15671,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       return `<div class="ph"><div><h1>Referrals</h1><p>Invite your recruiters and choose what each person can access.</p></div><button class="btn primary" data-a="tinvite">${IC.plus} Invite teammates</button></div>
       <div class="banner"><span style="color:var(--slate-d)">${IC.shield}</span><div><h4>${S.as ? 'Account owner: ' + esc(VENDOR.admin) : 'You’re the account admin'}</h4><p>${S.as ? 'The owner controls who joins and what each person can see.' : 'You manage this account. Invite teammates, set what each person can access, or transfer ownership.'}</p></div>${!S.as && TEAM.some(m => m.st === 'active') ? '<button class="btn sm" data-a="txopen" style="margin-left:auto;align-self:center;white-space:nowrap;flex:none">Transfer ownership</button>' : ''}</div>
       <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Team members</small><b>${ms.length - pend}</b><span>Including you</span></div><div class="stat"><small>Invitations pending</small><b>${pend}</b><span>Waiting to sign up</span></div><div class="stat"><small>Admins</small><b>${adm}</b><span>Full access</span></div></div>
-      <div class="card card--flush" style="overflow:hidden"><div class="tw"><table><thead><tr><th>Member</th><th>Access level</th><th>Status</th><th>Last active</th><th></th></tr></thead><tbody>${ms.map(row).join('')}</tbody></table></div></div>`;
+      <div class="card" style="padding:0;overflow:hidden"><div class="tw"><table><thead><tr><th>Member</th><th>Access level</th><th>Status</th><th>Last active</th><th></th></tr></thead><tbody>${ms.map(row).join('')}</tbody></table></div></div>`;
     }
 
     function tprev() {
@@ -14954,10 +15783,10 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       return `<div class="ph"><div><h1>Consultants</h1><p>Invite your consultants and track their onboarding.</p></div>${can('cons_edit') ? `<button class="btn primary" data-a="invite">${IC.plus} Invite consultant</button>` : ''}</div>
       ${banner}
       <div class="stats"><div class="stat"><small>Total on roster</small><b>${c.all}</b><span>Invited + active</span></div><div class="stat"><small>Awaiting response</small><b>${c.invited}</b><span>Invitation sent</span></div><div class="stat"><small>In onboarding</small><b>${c.onboarding}</b><span>Started, not finished</span></div><div class="stat"><small>Active</small><b>${c.active}</b><span>Linked &amp; ready to match</span></div></div>
-      <div class="card card--flush" style="overflow:hidden">
+      <div class="card" style="padding:0;overflow:hidden">
         <div class="tools"><div class="chips">${[['all', 'All'], ['invited', 'Invited'], ['onboarding', 'Onboarding'], ['active', 'Active']].map(([k, l]) => `<button class="chip ${S.filter === k ? 'on' : ''}" data-a="filter" data-v="${k}">${l}<em>${c[k]}</em></button>`).join('')}</div>
           <input class="search" data-search placeholder="Search name or email" value="${esc(S.q)}" aria-label="Search consultants"></div>
-        ${rows.length ? `<div class="tw"><table data-table-managed="vendor-roster" data-table-search="external" aria-label="Consultant roster"><thead><tr><th>Consultant</th><th>Type</th><th>Work authorization</th><th><span style="display:inline-flex;align-items:center;gap:6px">Target rate range<span class="inf" tabindex="0" aria-label="About the target rate range">${IC.info}<em role="tooltip" style="width:260px;left:auto;right:-8px;top:calc(100% + 8px);bottom:auto;white-space:normal;text-transform:none;letter-spacing:0;font-weight:500;text-align:left">The target hourly rate range should include your markup and represent the total hourly rate payable to your company by Cloud Club.</em></span></span></th><th>Rate visibility</th><th>Status</th><th></th></tr></thead><tbody>${rows.map((i, n) => row(i, n)).join('')}</tbody></table></div>`
+        ${rows.length ? `<div class="tw"><table><thead><tr><th>Consultant</th><th>Type</th><th>Work authorization</th><th><span style="display:inline-flex;align-items:center;gap:6px">Target rate range<span class="inf" tabindex="0" aria-label="About the target rate range">${IC.info}<em role="tooltip" style="width:260px;left:auto;right:-8px;top:calc(100% + 8px);bottom:auto;white-space:normal;text-transform:none;letter-spacing:0;font-weight:500;text-align:left">The target hourly rate range should include your markup and represent the total hourly rate payable to your company by Cloud Club.</em></span></span></th><th>Rate visibility</th><th>Status</th><th></th></tr></thead><tbody>${rows.map((i, n) => row(i, n)).join('')}</tbody></table></div>`
           : `<div class="empty"><b>${invites.length ? 'No consultants match' : 'No consultants yet'}</b>${invites.length ? 'Try a different filter or search.' : 'Invite your first consultant to get them onboarded and ready for project matching.'}${invites.length || !can('cons_edit') ? '' : `<div style="margin-top:14px"><button class="btn primary" data-a="invite">${IC.plus} Invite consultant</button></div>`}</div>`}
       </div>`;
     }
@@ -14992,21 +15821,21 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     const saveRead = () => { try { localStorage.setItem('ccv_read' + NS, JSON.stringify(S.read)) } catch (e) { } };
     function notifPop() {
       const L = notifs();
-      return `<div class="pop ${S.collapsed || NARROW.matches ? 'c' : ''}" role="dialog" aria-label="Notifications"><h4>Notifications<button data-a="notifall" ${unread() ? '' : 'disabled'}>Mark all as read</button></h4>${L.length ? L.map(n => `<button class="it" data-a="notif" data-v="${n.id}" data-f="${n.f}"><i class="${S.read.includes(n.id) ? 'rd' : ''}"></i><div><b>${esc(n.t)}</b><span>${esc(n.s)}</span><small>${n.w}</small></div></button>`).join('') : '<div class="none">No notifications yet. Invite a consultant to get started.</div>'}</div>`;
+      return `<div class="pop ${S.collapsed ? 'c' : ''}" role="dialog" aria-label="Notifications"><h4>Notifications<button data-a="notifall" ${unread() ? '' : 'disabled'}>Mark all as read</button></h4>${L.length ? L.map(n => `<button class="it" data-a="notif" data-v="${n.id}" data-f="${n.f}"><i class="${S.read.includes(n.id) ? 'rd' : ''}"></i><div><b>${esc(n.t)}</b><span>${esc(n.s)}</span><small>${n.w}</small></div></button>`).join('') : '<div class="none">No notifications yet. Invite a consultant to get started.</div>'}</div>`;
     }
     const PREFS = [['accepted', 'Invitation accepted', 'When a consultant accepts their invitation'], ['completed', 'Onboarding completed', 'When a consultant finishes onboarding and is linked to your company'], ['reminder', 'Pending invitation reminders', 'When an invitation has had no response for 5 days'], ['digest', 'Weekly roster summary', 'A weekly email with roster and invitation status']];
     function settings() {
-      const P = S.prefs, sw = (k, label) => `<button class="swt ${P[k] ? 'on' : ''}" role="switch" aria-label="${esc(label)}" aria-checked="${!!P[k]}" data-a="pref" data-v="${k}"><i></i></button>`;
+      const P = S.prefs, sw = k => `<button class="swt ${P[k] ? 'on' : ''}" role="switch" aria-checked="${!!P[k]}" data-a="pref" data-v="${k}"><i></i></button>`;
       return `<div class="ph"><div><h1>Settings</h1><p>Manage your account, notifications and how the portal looks.</p></div></div>
   <div class="stg">
    <div class="card"><h3>Account details</h3><div class="avrow"><span class="av avbig" ${avCss()}>${esc(VENDOR.ini)}</span><div><b>Profile photo</b><small>JPG or PNG, up to 2 MB. Shown in the sidebar.</small><div class="avbtn"><button class="btn sm" data-a="avpick">${IC.up} ${S.avatar ? 'Change photo' : 'Upload photo'}</button>${S.avatar ? '<button class="btn sm" data-a="avrm">Remove</button>' : ''}</div></div><input type="file" id="avfile" accept="image/png,image/jpeg,image/webp" hidden></div>
     <div class="kv" style="margin-top:16px"><div><small>Full name</small><b>${esc(VENDOR.admin)}</b></div><div><small>Email</small><b>${esc(VENDOR.email)}</b></div><div><small>Phone number</small><b>${esc(VENDOR.phone || 'Not set')}</b></div><div><small>Role</small><b>${esc(VENDOR.title || 'Not set')}</b></div></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn sm" data-go="company">Edit profile</button><button class="btn sm" data-a="pwreset">Change password</button></div></div>
-   <div class="card"><h3>Email notifications</h3><div class="stl">${PREFS.map(([k, t, d]) => `<div class="str"><div><b>${t}</b><small>${d}</small></div>${sw(k, t)}</div>`).join('')}</div></div>
+   <div class="card"><h3>Email notifications</h3><div class="stl">${PREFS.map(([k, t, d]) => `<div class="str"><div><b>${t}</b><small>${d}</small></div>${sw(k)}</div>`).join('')}</div></div>
    <div class="card"><h3>Your roles on Cloud Club</h3><p style="color:var(--muted);margin:4px 0 12px">Roles you hold with this login.</p><div class="stl"><div class="str"><div><b>Vendor admin</b><small>Active · manages consultants for ${esc(VENDOR.legal)}</small></div><span class="pill ok"><i></i>Active</span></div><div class="str"><div><b>Consultant</b><small>Add your own consultant profile and work through your company</small></div><span class="pill"><i></i>Not set up</span></div><div class="str"><div><b>Client</b><small>Hire consultants through Cloud Club for your own projects</small></div><span class="pill"><i></i>Coming soon</span></div></div></div>
   ${!SIGNED_UP && !FRESH ? `<div class="card"><h3>Demo account</h3><p style="color:var(--muted);margin:4px 0 12px">For demos only: switch between the sample vendor accounts. Each has its own data.</p><select class="in vsw" data-acc aria-label="Switch demo account"><option value="" ${ACC ? '' : 'selected'}>Northstar Technology Partners · Priya Nair</option><option value="lumen" ${ACC === 'lumen' ? 'selected' : ''}>Lumen IT Services · Sofia Marino</option></select></div>` : ''}
    <div class="card"><h3>Appearance</h3><p style="color:var(--muted);margin:4px 0 12px">Choose how Cloud Club looks on this device.</p><div class="thm">${[['light', 'Light', 'Bright and clean — best in well-lit rooms'], ['dark', 'Dark', 'Easier on the eyes in low light']].map(([k, l, d]) => `<button class="thc ${S.theme === k ? 'on' : ''}" data-a="theme" data-v="${k}" role="radio" aria-checked="${S.theme === k}"><span class="thp ${k}"><i></i><i></i><i></i><u></u></span><span class="tht"><b>${l}</b><small>${d}</small></span><span class="thk">${IC.check}</span></button>`).join('')}</div></div>
-   <div class="card"><h3>Security</h3><div class="stl"><div class="str"><div><b>Two-step verification</b><small>Ask for a code when you sign in on a new device</small></div>${sw('tfa', 'Two-step verification')}</div></div>
+   <div class="card"><h3>Security</h3><div class="stl"><div class="str"><div><b>Two-step verification</b><small>Ask for a code when you sign in on a new device</small></div>${sw('tfa')}</div></div>
     <div style="margin-top:14px"><button class="btn sm" data-a="signout">${IC.out} Sign out</button></div></div>
   </div>`;
     }
@@ -15083,6 +15912,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       </div>
       <div class="mf"><button class="btn" data-a="close">Cancel</button><button class="btn primary" data-a="submit">${ed ? 'Save changes' : 'Send invitation'}</button></div></div></div>`;
     }
+
 
     /* =====================================================================
        Projects · Hours · Invoices · Payments
@@ -15196,7 +16026,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
         const open = !(S.pcol || {})[g.co], n = g.items.length, avg = Math.round(g.items.reduce((a, p) => a + p[2], 0) / n), h = g.items.reduce((a, p) => a + p[3], 0), t = g.items.reduce((a, p) => a + p[4], 0);
         return `<section class="card pgrp ${open ? 'open' : ''}">
    <button class="pgh" data-a="pgtoggle" data-v="${esc(g.co)}" aria-expanded="${open}"><span class="av">${ini(g.co)}</span>
-    <span class="pgt"><b>${esc(g.co)}</b><small>${g.ind} · ${n} project${n > 1 ? 's' : ''} · ${h} / ${t} h lifetime</small></span>
+    <span class="pgt"><b>${esc(g.co)}</b><small>${g.ind} · ${n} project${n > 1 ? 's' : ''} · ${h} / ${t} h</small></span>
     <span class="pgavg"><span class="bar"><i style="transform:scaleX(${avg / 100})"></i></span><b>${avg}%</b></span>
     <span class="pgchev">${IC.chev}</span></button>
    ${open ? `<div class="pgbody">${g.items.map(p => {
@@ -15261,7 +16091,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
  ${bar}${VOFS.length && !rows.length ? `<div class="card"><div class="empty"><b>No matching offers</b>Try a different filter or search.</div></div>` : ''}${rows.length ? rows.map(o => { const vis = visOf(o.cons) !== 'hidden';
         return `<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3 style="margin:0 0 4px">${esc(o.role)}</h3><small class="cpn">${esc(o.co)} · ${esc(o.cons)} · sent ${fmtLong(o.sent)}</small></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill ${OS[o.cst][0]}"><i></i>${OS[o.cst][1]}</span><span class="pill ${o.sign === 'signed' ? 'ok' : 'am'}"><i></i>${o.sign === 'signed' ? 'Paperwork signed' : 'Awaiting your signature'}</span></div></div>
    <div class="cpg2" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><small>Commercial terms (paid to you)</small><b>$${o.rate}/hr</b></div><div><small>Hours per week</small><b>${o.hpw}</b></div><div><small>Start</small><b>${fmtLong(o.start)}</b></div><div><small>End</small><b>${fmtLong(o.end)}</b></div><div><small>Consultant sees rate</small><b>${vis ? 'Yes' : 'No (hidden by you)'}</b></div></div>
-   <div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap">${o.sign === 'signed' ? '' : `<button class="btn primary sm" data-a="ofsign" data-v="${o.id}" ${canSign ? '' : 'disabled title="You need the Forms & compliance permission to sign"'}>Sign contract paperwork</button>`}</div></div>` }).join('') + `<div class="card card--flush">${pager(P, list.length, pages, 'ofp')}</div>` : VOFS.length ? '' : `<div class="card"><div class="empty"><b>No offers yet</b>Offers for your consultants appear here.</div></div>`}`;
+   <div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap">${o.sign === 'signed' ? '' : `<button class="btn primary sm" data-a="ofsign" data-v="${o.id}" ${canSign ? '' : 'disabled title="You need the Forms & compliance permission to sign"'}>Sign contract paperwork</button>`}</div></div>` }).join('') + `<div class="card" style="padding:0">${pager(P, list.length, pages, 'ofp')}</div>` : VOFS.length ? '' : `<div class="card"><div class="empty"><b>No offers yet</b>Offers for your consultants appear here.</div></div>`}`;
     }
     function vHours() {
       const titles = Object.keys(VPINFO);
@@ -15330,6 +16160,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     const PAY_ST = { Paid: 'ok', Processing: '', Upcoming: 'am' };
     const payDate = r => addD(r.sun, r.k === 1 ? 21 : 14);
     const PG = (key, def) => (S[key] = S[key] || def);
+
 
     /* ---------- consolidated invoices (shared by the client and vendor workspaces) ----------
        One invoice per billing period. Everything on an invoice shares the same recipient, billing schedule,
@@ -15539,6 +16370,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
  ${pager(P, list.length, pages, 'pay')}</div>`;
     }
 
+
     /* ---------- Documents & Agreements (per project): only paperwork between this vendor and Cloud Club ---------- */
     const DSK = 'ccv_docsig' + NS, DSIG = load(DSK, {});
     const DOC_ST = { signed: ['ok', 'Signed'], you: ['am', 'Awaiting your signature'], cc: ['', 'Awaiting Cloud Club'], old: ['', 'Superseded'] };
@@ -15591,6 +16423,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
  ${ok ? `<div class="fld ${S.sgerr ? 'err' : ''}"><label for="sg_name">Type your full name to sign<span class="req">*</span></label><input class="in" id="sg_name" value="${esc(S.sgname || '')}" placeholder="${esc(who().name)}" autocomplete="off">${S.sgerr ? `<div class="em">${S.sgerr}</div>` : ''}</div><label style="display:flex;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="sg_ok" ${S.sgok ? 'checked' : ''}> I have read this document and agree to it on behalf of ${esc(VENDOR.legal)}.</label>` : '<div class="hint">Only people with Forms &amp; compliance access can sign on behalf of the company.</div>'}</div>
  <div class="mf"><button class="btn" data-a="docclose">Close</button>${ok ? '<button class="btn primary" data-a="docsubmit">Sign document</button>' : ''}</div></div></div>`;
     }
+
 
     /* ---------- insurance & compliance (shared by the vendor workspace and the admin portal) ---------- */
     const COMPE = (() => {
@@ -15751,16 +16584,16 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       if (S.view === 'payments') S.view = 'invoices';
       if (!allowed(S.view)) S.view = NAV.map(n => n[0]).find(allowed) || 'settings';
       const T = { dashboard: 'Consultants', interviews: 'Interviews', offers: 'Offers', projects: 'Projects', hours: 'Hours', invoices: 'Invoices & Payments', payments: 'Invoices & Payments', company: 'Company', compliance: 'Forms & Compliance', team: 'Referrals', settings: 'Settings' }, W = who();
-      $('#app').innerHTML = `<aside class="side ${S.collapsed || NARROW.matches ? 'c' : ''}">
-        <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed && !NARROW.matches}">${PortalUI.icon('collapse')}</button></div>
+      $('#app').innerHTML = `<aside class="side ${S.collapsed ? 'c' : ''}">
+        <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div><button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed}">${IC.chev}</button></div>
 
         <div class="lbl">Workspace</div>
-        <nav class="nav" aria-label="Main navigation">${NAV.filter(([k]) => allowed(k)).map(([k, l, i]) => `<button class="ni ${S.view === k ? 'on' : ''}" data-go="${k}" data-tip="${l}" ${S.view === k ? 'aria-current="page"' : ''}>${i}<span>${l}</span></button>`).join('')}</nav>
+        <nav class="nav">${NAV.filter(([k]) => allowed(k)).map(([k, l, i]) => `<button class="ni ${S.view === k ? 'on' : ''}" data-go="${k}" data-tip="${l}" ${S.view === k ? 'aria-current="page"' : ''}>${i}<span>${l}</span></button>`).join('')}</nav>
         <div class="sp"></div>
-        <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${PortalUI.icon('sun')}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${PortalUI.icon('moon')}<span>Dark</span></button></div>
-        <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${S.pop}">${PortalUI.icon('notifications')}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
-        <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${PortalUI.icon('settings')}<span>Settings</span></button>
-        <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${esc(W.ini)}</span><span class="who"><b>${esc(W.name)}</b><i>${esc(W.email)}</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${PortalUI.icon('signout')}</button></div>
+        <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
+        <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${S.pop}">${IC.bell}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
+        <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
+        <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${esc(W.ini)}</span><span class="who"><b>${esc(W.name)}</b><i>${esc(W.email)}</i></span></div><button class="so" data-a="signout" aria-label="Sign out" title="Sign out">${IC.out}</button></div>
       </aside>
       ${S.pop ? notifPop() : ''}
       <main class="main"><div class="top">Client Portal&nbsp;/&nbsp;<b>${T[S.view]}</b></div><div class="page${ENTER}" id="page">${pvb()}${S.view === 'team' ? team() : S.view === 'compliance' ? vComp() : S.view === 'projects' ? vProjects() : S.view === 'hours' ? vHours() : S.view === 'interviews' ? vInterviews() : S.view === 'offers' ? vOffers() : S.view === 'invoices' ? vInvoices() : S.view === 'payments' ? vPayments() : S.view === 'company' ? company() : S.view === 'settings' ? settings() : dashboard()}</div></main>
@@ -15936,7 +16769,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       else if (a === 'ivf') { PG('ivp', { page: 0, per: 5, f: 'All' }).f = v; S.ivp.page = 0; render() }
       else if (a === 'pg') { const [k, d] = v.split(':'); S[k].page += +d; render() }
       else if (a === 'dl') toast('Downloading ' + v + '.pdf')
-      else if (a === 'collapse') { S.collapsed = NARROW.matches ? false : !S.collapsed; try { localStorage.setItem('ccv_c' + NS, S.collapsed ? '1' : '0') } catch (e) { } render() }
+      else if (a === 'collapse') { S.collapsed = !S.collapsed; try { localStorage.setItem('ccv_c' + NS, S.collapsed ? '1' : '0') } catch (e) { } render() }
       else if (a === 'hideBanner') { S.hideBanner = true; render() }
       else if (a === 'theme') { S.theme = v; document.documentElement.dataset.theme = v; try { localStorage.setItem('cc_theme', v) } catch (e) { } render() }
       else if (a === 'signout') location.href = 'index.html';

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-portal="consultant">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
@@ -9,8 +9,124 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="portal-design-system.css">
   <style>
+    :root {
+      --brand: #547691;
+      --brand-d: #3e566a;
+      --brand-dd: #2c3e4c;
+      --brand-h: #4d6d87;
+      --brand-rgb: 84, 118, 145;
+      --brand-d-rgb: 62, 86, 106;
+      --brand-dd-rgb: 44, 62, 76;
+      --brand-hi: #c5e4d9;
+      --brand-hi2: #cfe0ec;
+      --brand-soft: #c3d1dc;
+      --bg: #f8fafb;
+      --surface: #fff;
+      --surface-2: #f8fafb;
+      --ink: #262b2f;
+      --body: #495259;
+      --muted: #68727a;
+      --faint: #8b949b;
+      --line: #dfe4e8;
+      --line-2: #d3dade;
+      --track: #e7edf1;
+      --slate: #547691;
+      --slate-d: #3e566a;
+      --slate-dd: #2c3e4c;
+      --slate-tint: #eef3f6;
+      --slate-tint-2: #e2ebf0;
+      --accent: #547691;
+      --accent-tint: #e2ebf0;
+      --pc-1: #b4462f;
+      --pc-2: #c98a2e;
+      --pc-3: #547691;
+      --pc-4: #2f7fa8;
+      --pc-5: #3f9e83;
+      --ok: #3f9e83;
+      --ok-tint: #e5f4ee;
+      --amber: #c98a2e;
+      --amber-tint: #faf1e2;
+      --danger: #b4462f;
+      --danger-tint: #f7e6e1;
+      --shadow: 0 24px 64px rgba(65, 82, 96, .08);
+      --shadow-lg: 0 32px 80px -12px rgba(44, 62, 76, .22);
+      --r: 16px;
+    }
+
+    :root[data-theme=dark] {
+      --bg: #12171b;
+      --surface: #1b2227;
+      --surface-2: #1f282e;
+      --ink: #e8edf0;
+      --body: #b9c3ca;
+      --muted: #8f9aa2;
+      --faint: #707b83;
+      --line: #2b343b;
+      --line-2: #34404a;
+      --track: #27313a;
+      --slate: #7fa3bf;
+      --slate-d: #4f7390;
+      --slate-dd: #e2ebf0;
+      --slate-tint: #232d35;
+      --slate-tint-2: #2b3842;
+      --pc-1: #d9705a;
+      --pc-2: #e0a24a;
+      --pc-3: #7fa3bf;
+      --pc-4: #5aa9d1;
+      --pc-5: #4fb596;
+      --accent: #7fa3bf;
+      --accent-tint: #2b3842;
+      --ok: #4fb596;
+      --ok-tint: #1d3a31;
+      --amber-tint: #3a2f1c;
+      --danger-tint: #3d2420;
+      --shadow: 0 24px 64px rgba(0, 0, 0, .35);
+      --shadow-lg: 0 32px 80px -12px rgba(0, 0, 0, .55);
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.5 "DM Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s, color .3s
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: Manrope, sans-serif;
+      margin: 0;
+      letter-spacing: -.01em
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: var(--ink)
+    }
+
+    svg {
+      flex: 0 0 auto
+    }
 
     @keyframes up {
       from {
@@ -52,7 +168,8 @@
 
     @keyframes float {
 
-      0%, 100% {
+      0%,
+      100% {
         transform: translateY(0)
       }
 
@@ -154,7 +271,23 @@
       min-height: 100vh
     }
 
-.side.c {
+    .side {
+      width: 248px;
+      flex: 0 0 248px;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 18px 14px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      transition: width .25s, flex-basis .25s;
+      z-index: 30
+    }
+
+    .side.c {
       width: 78px;
       flex-basis: 78px
     }
@@ -349,7 +482,12 @@
       padding: 1px 8px
     }
 
-    .side.c .lbl, .side.c .brand, .side.c .ni span, .side.c .cta span, .side.c .who, .side.c .cnt {
+    .side.c .lbl,
+    .side.c .brand,
+    .side.c .ni span,
+    .side.c .cta span,
+    .side.c .who,
+    .side.c .cnt {
       display: none
     }
 
@@ -399,7 +537,13 @@
     }
 
     @media(max-height:800px) {
-.side::-webkit-scrollbar {
+      .side {
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none
+      }
+
+      .side::-webkit-scrollbar {
         display: none
       }
 
@@ -679,7 +823,8 @@
 
     @media(max-width:700px) {
 
-      .pop.fx, .pop.fx.c {
+      .pop.fx,
+      .pop.fx.c {
         left: 12px;
         right: 12px;
         width: auto;
@@ -721,7 +866,13 @@
       flex: 0 0 8px
     }
 
-.top {
+    .main {
+      flex: 1;
+      min-width: 0;
+      position: relative
+    }
+
+    .top {
       height: 64px;
       display: flex;
       align-items: center;
@@ -807,6 +958,22 @@
       gap: 10px
     }
 
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: 22px
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
     .card h3 .r {
       margin-left: auto
     }
@@ -830,18 +997,23 @@
 
     @media(max-width:1000px) {
 
-      .g2, .g3, .g4 {
+      .g2,
+      .g3,
+      .g4 {
         grid-template-columns: 1fr 1fr
       }
     }
 
     @media(max-width:700px) {
 
-      .g2, .g3, .g4 {
+      .g2,
+      .g3,
+      .g4 {
         grid-template-columns: 1fr
       }
 
-      .page, .top {
+      .page,
+      .top {
         padding-left: 18px;
         padding-right: 18px
       }
@@ -850,10 +1022,90 @@
         display: none
       }
 
-      .page, .top {
+      .page,
+      .top {
         padding-left: 14px;
         padding-right: 14px
       }
+    }
+
+    .btn {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--slate-dd);
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: .18s;
+      white-space: nowrap
+    }
+
+    .btn:hover {
+      background: var(--slate-tint);
+      transform: translateY(-1px)
+    }
+
+    .btn.p {
+      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -8px rgba(var(--brand-d-rgb), .7)
+    }
+
+    .btn.p:hover {
+      filter: brightness(1.08)
+    }
+
+    .btn.sm {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      pointer-events: none
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 24px;
+      white-space: nowrap;
+      padding: 0 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--slate-tint-2);
+      color: var(--slate)
+    }
+
+    .pill.ok {
+      background: var(--ok-tint);
+      color: var(--ok)
+    }
+
+    .pill.am {
+      background: var(--amber-tint);
+      color: var(--amber)
+    }
+
+    .pill.dg {
+      background: var(--danger-tint);
+      color: var(--danger)
+    }
+
+    .pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor
     }
 
     .skfill {
@@ -882,7 +1134,14 @@
       font-size: 13px
     }
 
-    .skfill .btn {justify-content: center;}
+    .skfill .btn {
+      justify-content: center
+    }
+
+    .skfill .btn[disabled] {
+      opacity: .7;
+      cursor: progress
+    }
 
     .skmsg {
       font-size: 12.5px;
@@ -902,12 +1161,19 @@
       border-radius: 99px;
       background: var(--slate-tint-2);
       color: var(--slate);
-      font: 700 10.5px var(--font-heading);
+      font: 700 10.5px Manrope, sans-serif;
       letter-spacing: .02em;
       vertical-align: middle
     }
 
-    .skai .sk2-hbtns, .sk2-hbtns {
+    .fld.aif .in,
+    .fld.aif .ms-box,
+    .fld.aif .opt.on {
+      border-color: var(--accent)
+    }
+
+    .skai .sk2-hbtns,
+    .sk2-hbtns {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -923,6 +1189,11 @@
       cursor: pointer;
       transition: border-color .18s, transform .18s;
       position: relative
+    }
+
+    .sq:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px)
     }
 
     .sq-meta {
@@ -956,6 +1227,11 @@
       height: 38px;
       flex: 1;
       max-width: 520px
+    }
+
+    .sq-ttl .btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed
     }
 
     .sq-pen {
@@ -1035,7 +1311,8 @@
       position: relative
     }
 
-    .pgrp:has(.hc[open]), .pgrp:focus-within {
+    .pgrp:has(.hc[open]),
+    .pgrp:focus-within {
       z-index: 10
     }
 
@@ -1141,7 +1418,9 @@
       font-size: 12px
     }
 
-    .prow .pill {justify-self: end;}
+    .prow .pill {
+      justify-self: end
+    }
 
     @media(max-width:760px) {
       .pgavg {
@@ -1154,7 +1433,9 @@
         padding-left: 20px
       }
 
-      .prow .pill {justify-self: start;}
+      .prow .pill {
+        justify-self: start
+      }
     }
 
     .chip {
@@ -1236,6 +1517,17 @@
       justify-content: center;
       position: relative;
       flex-wrap: wrap
+    }
+
+    .hero .btn {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .25)
+    }
+
+    .hero .btn.p {
+      background: #fff;
+      color: var(--brand-dd)
     }
 
     .steps3 {
@@ -1339,7 +1631,8 @@
       transition: transform .15s, box-shadow .15s
     }
 
-    .pring:hover, .pring:focus-visible {
+    .pring:hover,
+    .pring:focus-visible {
       transform: scale(1.04);
       box-shadow: 0 0 0 4px var(--slate-tint-2);
       outline: none
@@ -1481,7 +1774,7 @@
       justify-content: center;
       white-space: nowrap;
       letter-spacing: -.02em;
-      font-family: var(--font-heading);
+      font-family: Manrope, sans-serif;
       font-weight: 800;
       line-height: 1
     }
@@ -1497,6 +1790,69 @@
     }
 
     /* fields */
+    .fld {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px
+    }
+
+    .fld>label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--body)
+    }
+
+    .fld>label .rq {
+      color: var(--danger);
+      margin-left: 2px
+    }
+
+    .in {
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line-2);
+      border-radius: 11px;
+      background: var(--surface);
+      outline: 0;
+      transition: .18s;
+      width: 100%
+    }
+
+    select.in {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b949b' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px
+    }
+
+    textarea.in {
+      height: auto;
+      min-height: 90px;
+      padding: 12px 14px;
+      resize: vertical
+    }
+
+    .in:focus {
+      border-color: var(--slate);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--slate) 18%, transparent)
+    }
+
+    .fld.err .in {
+      border-color: var(--danger);
+      animation: shake .35s both
+    }
+
+    .fld .em {
+      display: none;
+      color: var(--danger);
+      font-size: 12px
+    }
+
+    .fld.err .em {
+      display: block
+    }
 
     @keyframes shake {
       25% {
@@ -1526,7 +1882,7 @@
     .rowg { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 16px; align-items: start }
     .rowg.wp { display: flex; flex-wrap: wrap; gap: 0 44px }
     .rowg.win { grid-template-columns: 1.3fr 1fr 1fr auto; align-items: end }
-    .rowg.win .btn {margin-bottom: 16px; align-self: end;}
+    .rowg.win .btn { height: 44px; padding: 0 16px; font-size: 13px; margin-bottom: 16px; align-self: end }
     @media(max-width:700px) { .rowg.win { grid-template-columns: 1fr 1fr } }
 
     .row2 {
@@ -1588,6 +1944,12 @@
       color: var(--accent);
       font-weight: 800;
       animation: pop .3s both
+    }
+
+    .fld.err .opts {
+      outline: 1.5px solid var(--danger);
+      outline-offset: 4px;
+      border-radius: 13px
     }
 
     /* wizard */
@@ -1812,6 +2174,39 @@
     }
 
     /* tables */
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: 0 14px 10px
+    }
+
+    td {
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px
+    }
+
+    tbody tr {
+      transition: .15s;
+      animation: up .5s both
+    }
+
+    tbody tr:hover {
+      background: var(--slate-tint)
+    }
+
+    .tw {
+      overflow-x: auto
+    }
 
     .mini {
       display: flex;
@@ -1848,7 +2243,8 @@
       cursor: pointer
     }
 
-    .drop:hover, .drop.ov {
+    .drop:hover,
+    .drop.ov {
       border-color: var(--accent);
       background: var(--accent-tint);
       color: var(--accent)
@@ -2235,6 +2631,10 @@
       animation: fade .3s both
     }
 
+    .fld.err .msb {
+      border-color: var(--danger)
+    }
+
     .ms {
       position: relative
     }
@@ -2254,7 +2654,8 @@
       transition: .18s
     }
 
-    .msb:hover, .ms.open .msb {
+    .msb:hover,
+    .ms.open .msb {
       border-color: var(--slate)
     }
 
@@ -2506,6 +2907,61 @@
     }
 
     /* modals */
+    .mov {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(10, 16, 20, .55);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      animation: fade .2s both
+    }
+
+    .mbox {
+      position: relative;
+      width: min(480px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      animation: pop .3s both
+    }
+
+    .mbox h3 {
+      font-size: 20px;
+      margin-bottom: 6px
+    }
+
+    .mbox p {
+      color: var(--muted);
+      margin: 0 0 18px
+    }
+
+    .mbox .x {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--slate-tint);
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1
+    }
+
+    .mact {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap
+    }
 
     .mic {
       width: 56px;
@@ -2537,7 +2993,8 @@
       transition: .2s
     }
 
-    .dz:hover, .dz.ov {
+    .dz:hover,
+    .dz.ov {
       border-color: var(--slate);
       background: var(--slate-tint);
       color: var(--slate-d)
@@ -2762,15 +3219,25 @@
       animation: up .55s both
     }
 
-    .rc>.card {flex: 1; min-width: 0; transition: .25s;}
+    .rc>.card {
+      flex: 1;
+      min-width: 0;
+      padding: 20px;
+      transition: .25s
+    }
 
     .rc>.cbx {
       margin-top: 26px
     }
 
-    .rc.on>.card {border-color: var(--slate); --card-elevation: 0 0 0 3px var(--slate-tint-2);}
+    .rc.on>.card {
+      border-color: var(--slate);
+      box-shadow: 0 0 0 3px var(--slate-tint-2), var(--shadow)
+    }
 
-    .rc>.card:hover {transform: translateY(-2px);}
+    .rc>.card:hover {
+      transform: translateY(-2px)
+    }
 
     .chd {
       display: flex;
@@ -2928,6 +3395,18 @@
       box-shadow: var(--shadow-lg);
       animation: up .35s both;
       white-space: nowrap
+    }
+
+    .selbar .btn {
+      background: rgba(255, 255, 255, .12);
+      color: inherit;
+      border-color: rgba(255, 255, 255, .2)
+    }
+
+    .selbar .btn.p {
+      background: var(--slate);
+      border-color: transparent;
+      color: #fff
     }
 
     /* consultant profile */
@@ -3154,7 +3633,8 @@
       font-weight: 600
     }
 
-    .hcl span>i.av, .hcl .av {
+    .hcl span>i.av,
+    .hcl .av {
       flex: none !important;
       width: 28px !important;
       height: 28px !important;
@@ -3326,6 +3806,10 @@
     }
 
     .tsrej { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--danger-tint); border: 1px solid rgba(180, 70, 47, .25) } .tsrej small { color: var(--muted); display: block } .tsrej p { margin: 4px 0 }
+    .pill.sm {
+      font-size: 10.5px;
+      padding: 2px 8px
+    }
 
     .tsdays {
       display: grid;
@@ -3466,7 +3950,8 @@
       border-color: var(--slate)
     }
 
-    .paytb th, .paytb td {
+    .paytb th,
+    .paytb td {
       padding-left: 12px;
       padding-right: 12px
     }
@@ -3496,7 +3981,8 @@
       padding: 16px 16px 4px
     }
 
-    .paytb td, .paytb th {
+    .paytb td,
+    .paytb th {
       white-space: nowrap
     }
 
@@ -3612,7 +4098,24 @@
       line-height: 1.5
     }
 
-    .ivt2 .btn[data-a=ivadd], .fld .btn[data-a=addiv], .fld .btn[data-a=addh] {justify-self: start; align-self: flex-start; width: auto; border-style: dashed;}
+    .ivt2 .btn[data-a=ivadd],
+    .fld .btn[data-a=addiv],
+    .fld .btn[data-a=addh] {
+      justify-self: start;
+      align-self: flex-start;
+      width: auto;
+      height: 36px;
+      padding: 0 14px;
+      border-style: dashed;
+      color: var(--slate-d)
+    }
+
+    .ivt2 .btn[data-a=ivadd]:hover,
+    .fld .btn[data-a=addiv]:hover,
+    .fld .btn[data-a=addh]:hover {
+      background: var(--slate-tint);
+      border-color: var(--slate)
+    }
 
     .ivt2 {
       display: grid;
@@ -3723,7 +4226,9 @@
       background: var(--slate-tint-2)
     }
 
-    .ivact .btn:last-child {margin-left: auto;}
+    .ivact .btn:last-child {
+      margin-left: auto
+    }
 
     .thm {
       display: grid;
@@ -3890,8 +4395,9 @@
       margin-top: 8px
     }
 
-    .stg { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch }
+    .stg { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch } .stg .card { padding: 22px }
     @media (max-width: 1280px) { .stg { grid-template-columns: minmax(0, 1fr); max-width: 760px } }
+
 
     .stl {
       display: grid;
@@ -4183,6 +4689,22 @@
       flex-wrap: wrap
     }
 
+    .pill.out {
+      background: none;
+      border: 1.5px solid var(--ok);
+      color: var(--ok)
+    }
+
+    .pill.out.sl {
+      border-color: var(--slate);
+      color: var(--slate)
+    }
+
+    .pill.out.vi {
+      border-color: #8a63b8;
+      color: #8a63b8
+    }
+
     .vbox {
       display: flex;
       gap: 16px;
@@ -4299,6 +4821,23 @@
       margin: 4px 0 0;
       color: var(--body);
       font-size: 13px
+    }
+
+    .mbox .sg {
+      display: block;
+      padding: 14px 0
+    }
+
+    .mbox .sg>b {
+      margin-bottom: 10px
+    }
+
+    .mbox .sg .pills {
+      margin-bottom: 12px
+    }
+
+    .mbox .row2 {
+      align-items: end
     }
 
     .terms {
@@ -4535,7 +5074,8 @@
         gap: 10px
       }
 
-      .xs-y, .xs-m {
+      .xs-y,
+      .xs-m {
         grid-column: 1 / -1
       }
     }
@@ -4616,7 +5156,11 @@
       min-width: 0
     }
 
-    .pickrow .btn {flex: none;}
+    .pickrow .btn {
+      flex: none;
+      padding: 0 22px;
+      height: 44px
+    }
 
     .pickrow .in {
       height: 44px
@@ -4638,7 +5182,11 @@
       height: 40px
     }
 
-    .skrow .btn {flex: none;}
+    .skrow .btn {
+      height: 40px;
+      padding: 0 18px;
+      flex: none
+    }
 
     .sg {
       padding: 12px 0
@@ -4805,7 +5353,8 @@
       width: 100%
     }
 
-    .sumtb td, .sumtb th {
+    .sumtb td,
+    .sumtb th {
       padding: 9px 8px
     }
 
@@ -4982,7 +5531,8 @@
     .dw .ft small { font-size: 12.5px }
     .dw .ft-s .in { height: 42px; font-size: 14px }
     .dw .fsub { margin: 26px 0 12px }
-
+    .mbox.rcm { width: min(560px, 100%) }
+    .mbox.rcm .mic { margin-bottom: 12px }
     .rcs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 10px }
     .rcs > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--slate-tint) }
     .rcs small { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase }
@@ -4990,6 +5540,7 @@
     .rcl { color: var(--muted); font-size: 12.5px }
     @media(max-width:600px) { .rcs { grid-template-columns: 1fr } }
 
+    .mbox.rvm { width: min(680px, 100%) }
     .rvp { max-height: 52vh; overflow: auto; padding: 24px 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: #1f2933; font-size: 13px; line-height: 1.55; box-shadow: inset 0 1px 3px rgba(0,0,0,.04) }
     .rvp h4 { margin: 0; font-size: 20px }
     .rvp .rvs { color: #5b6770; margin-bottom: 6px }
@@ -5157,6 +5708,18 @@
       color: #fff
     }
 
+    .hero2 .btn {
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .28)
+    }
+
+    .hero2 .btn.p {
+      background: #fff;
+      color: #22303d;
+      border-color: #fff
+    }
+
     .hero2 .jdx-t i {
       font-style: normal;
       opacity: .8;
@@ -5299,7 +5862,10 @@
       }
     }
 
-    .hero2 .pill {background: rgba(255, 255, 255, .16); color: #e2ebf0;}
+    .hero2 .pill {
+      background: rgba(255, 255, 255, .16);
+      color: #e2ebf0
+    }
 
     .hr {
       display: flex;
@@ -5329,6 +5895,29 @@
       background: var(--accent);
       border-radius: 9px;
       transition: width .4s
+    }
+
+    .mbox.w {
+      width: min(560px, 100%)
+    }
+
+    .mbox.xw {
+      width: min(640px, 100%)
+    }
+
+    .mbox .scr {
+      padding: 2px 4px 2px 2px;
+      margin: 0 -4px 0 -2px
+    }
+
+    .mbox .fld {
+      margin-bottom: 12px
+    }
+
+    .mbox h4 {
+      font: 700 13px Manrope;
+      margin: 14px 0 10px;
+      color: var(--slate-d)
     }
 
     .rads {
@@ -5501,6 +6090,16 @@
       flex: none
     }
 
+    .pill.pu {
+      background: #efe8f7;
+      color: #7a4fa8
+    }
+
+    :root[data-theme=dark] .pill.pu {
+      background: #33283f;
+      color: #c7a8ea
+    }
+
     .refc {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -5586,6 +6185,26 @@
       border-color: color-mix(in srgb, var(--danger) 40%, var(--line))
     }
 
+    .btn.dg {
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 45%, var(--line-2))
+    }
+
+    .btn.dg:hover {
+      background: var(--danger-tint)
+    }
+
+    .btn.dgp {
+      background: var(--danger);
+      color: #fff;
+      border-color: transparent
+    }
+
+    .fld .in.ro {
+      background: var(--slate-tint);
+      color: var(--muted)
+    }
+
     .stat .sub2 {
       font-size: 12px;
       color: var(--muted)
@@ -5609,9 +6228,19 @@
        calm enterprise timing (no overshoot), reduced-motion safe.
        Appended last so it overrides the earlier per-component rules.
        ===================================================================== */
+    :root {
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+      --ease-io: cubic-bezier(.65, 0, .35, 1);
+      --dur-1: .14s;
+      --dur-2: .22s;
+      --dur-3: .36s;
+      --lift: 0 14px 30px -14px rgba(44, 62, 76, .30)
+    }
 
     /* every transition shares the same curve (old shorthands defaulted to "ease") */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       transition-timing-function: var(--ease-out) !important
     }
 
@@ -5684,30 +6313,37 @@
     .tpane { animation: fade .26s var(--ease-out) both }
 
     /* interactive controls: animate only visual properties, never layout */
-    .cta, .chip, .tgl, .ni, .seg button, .seg3 button, .tabs button, .opt, .in, .sq, .cand, .how, .day, .drop, .dz, .exo, .impr, .cbx, .fab, .swt, .swt i, .tsw, .thc, .slotb, .msb, .pcard, .pcit, .pcch, .pring, .ib, .ilk, .ft, .so, .prof, .sqi, .hrb, .cmp-diff, .payf .fchip, .skai .cand-card, .skai .search-card, .skai .fchip, .skai .mth, .skai .eng-chip, .skai .sit-opt, .skai .irad, .skai .iin, .skai .iup, .sk2-seg button, .sk2-in, .sk2-composer, .sk2-suggest button, .sk2-launch, .gf .g-opt, .cview .seg button {
+    .btn, .cta, .chip, .tgl, .ni, .seg button, .seg3 button, .tabs button, .opt, .in, .sq, .cand,
+    .how, .day, .drop, .dz, .exo, .impr, .cbx, .fab, .swt, .swt i, .tsw, .thc, .slotb, .msb, .pcard,
+    .pcit, .pcch, .pring, .ib, .ilk, .ft, .so, .prof, .sqi, .hrb, .cmp-diff, .payf .fchip,
+    .skai .btn, .skai .cand-card, .skai .search-card, .skai .fchip, .skai .mth, .skai .eng-chip,
+    .skai .sit-opt, .skai .irad, .skai .iin, .skai .iup, .sk2-seg button, .sk2-in, .sk2-composer,
+    .sk2-suggest button, .sk2-launch, .gf .g-opt, .cview .seg button {
       transition-property: background-color, border-color, color, box-shadow, transform, opacity, fill, stroke, filter;
       transition-duration: var(--dur-2)
     }
-    .card {transition: background-color .3s, border-color .3s, color .3s, box-shadow .3s, transform .3s;}
-.side, .top, .mbox, .pop {
+    .card, .side, .top, .mbox, .pop {
       transition: background-color .3s, border-color .3s, color .3s, box-shadow .3s, transform .3s
     }
 
     /* tactile feedback */
-
-    .cta:active, .chip:active { transform: translateY(0) scale(.97); transition-duration: .08s }
-    .skai .cand-card:hover, .skai .search-card:hover, .how:hover {
+    .btn:hover { box-shadow: 0 6px 16px -10px rgba(var(--brand-dd-rgb), .35) }
+    .btn.p:hover { filter: brightness(1.07); box-shadow: 0 12px 24px -10px rgba(var(--brand-d-rgb), .75) }
+    .btn:active, .cta:active, .chip:active, .skai .btn:active { transform: translateY(0) scale(.97); transition-duration: .08s }
+    .sq:hover, .skai .cand-card:hover, .skai .search-card:hover, .rc>.card:hover, .how:hover {
       transform: translateY(-2px); box-shadow: var(--lift)
     }
-.rc>.card:hover {transform: translateY(-2px);}
     .ni:hover { transform: translateX(2px) }
     .ni.on:hover { transform: none }
     .ni.on::before { animation: railIn .32s var(--ease-out) both }
     .cand:hover { box-shadow: var(--lift) }
     .chip:hover { transform: translateY(-1px) }
+    .in:hover { border-color: var(--line-2) }
 
     /* sidebar: smoother width change, labels fade in on expand */
-.side:not(.c) .ni span, .side:not(.c) .brand, .side:not(.c) .cta span, .side:not(.c) .who, .side:not(.c) .lbl, .side:not(.c) .cnt { animation: labelIn .3s .1s var(--ease-out) backwards }
+    .side { transition: width .34s var(--ease-out), flex-basis .34s var(--ease-out), background-color .3s, border-color .3s }
+    .side:not(.c) .ni span, .side:not(.c) .brand, .side:not(.c) .cta span,
+    .side:not(.c) .who, .side:not(.c) .lbl, .side:not(.c) .cnt { animation: labelIn .3s .1s var(--ease-out) backwards }
     .side.c .ni:hover { transform: none }
     .tgl svg { transition: transform .34s var(--ease-out) }
 
@@ -5756,14 +6392,24 @@
 
     /* ---- restraint: no per-row table animation, quieter shadows/radii/gradients ---- */
     tbody tr { animation: none !important }
-
+    :root { --r: 12px }
+    :root:not([data-theme=dark]) { --shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .05), 0 10px 28px -14px rgba(var(--brand-dd-rgb), .14) }
     .mbox { border-radius: 16px }
-
+    .btn.p { background: linear-gradient(180deg, var(--slate), var(--slate-d)); box-shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .25), 0 6px 14px -8px rgba(var(--brand-d-rgb), .6) }
+    .btn.p:hover { box-shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .25), 0 10px 20px -10px rgba(var(--brand-d-rgb), .65) }
     .cta { box-shadow: 0 1px 2px rgba(var(--brand-dd-rgb), .25), 0 6px 14px -8px rgba(var(--brand-d-rgb), .55) }
 
     /* ---- validation + loading feedback ---- */
     @keyframes errIn { from { opacity: 0; transform: translate3d(0, -4px, 0) } to { opacity: 1; transform: none } }
     .fld.err .em, .err-msg { animation: errIn .22s var(--ease-out) both }
+    .btn:disabled, .btn[disabled] { cursor: not-allowed }
+    .btn:disabled:hover, .btn[disabled]:hover { transform: none; filter: none }
+    .btn.loading, .btn[aria-busy=true] { position: relative; color: transparent !important; pointer-events: none }
+    .btn.loading::after, .btn[aria-busy=true]::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px;
+      border-radius: 50%; border: 2px solid rgba(255, 255, 255, .45); border-top-color: #fff; animation: spin .7s linear infinite
+    }
+    .btn:not(.p).loading::after { border-color: var(--line-2); border-top-color: var(--slate) }
 
     /* small screens: hero action buttons wrap instead of overflowing */
     .hero .acts, .hero2 .acts { flex-wrap: wrap }
@@ -5785,6 +6431,7 @@
     .side.c .brandlogo { width: 40px; height: 28px; overflow: hidden }
     .side.c .brandlogo img { height: 28px; max-width: none }
 
+
 .paytb tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--line) 50%, var(--surface)) }
 .paytb tbody tr:hover td { background: var(--slate-tint) }
 
@@ -5802,22 +6449,32 @@
 .invst .stat b { font-size: 30px; letter-spacing: -.01em }
 .invst .stat:nth-child(1) { --ac: var(--ok) } .invst .stat:nth-child(2) { --ac: var(--ok) } .invst .stat:nth-child(3) { --ac: var(--slate) } .invst .stat:nth-child(4) { --ac: var(--amber) }
 .invst.a .stat:nth-child(1) { --ac: var(--ok) } .invst.a .stat:nth-child(2) { --ac: var(--faint) } .invst.a .stat:nth-child(4) { --ac: var(--slate) }
-
+.pill.bl { background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d) } :root[data-theme=dark] .pill.bl { color: var(--slate) }
 .paytb tbody tr:nth-child(even) td, .otb tbody tr:nth-child(even) td, .dpt2 tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--line) 50%, var(--surface)) }
 .paytb tbody tr:hover td, .otb tbody tr:hover td, .dpt2 tbody tr:hover td { background: var(--slate-tint) }
 .paytb tbody tr td.hl { background: var(--slate-tint) } .paytb.hrt tbody tr td.hl { background: transparent } .paytb.hrt tbody tr:nth-child(even) td.hl { background: color-mix(in srgb, var(--line) 50%, var(--surface)) } .paytb.hrt tbody tr:hover td.hl { background: var(--slate-tint) }
 
 .npay { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-bottom: 14px; border: 1px solid color-mix(in srgb, var(--slate) 28%, var(--line)); border-radius: var(--r, 14px); background: linear-gradient(90deg, color-mix(in srgb, var(--slate) 9%, var(--surface)), color-mix(in srgb, var(--slate) 3%, var(--surface))) }
 .npay .npi { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--slate) 16%, var(--surface)); color: var(--slate-d); flex: none } .npay .npi svg { width: 20px; height: 20px }
-.npay .npm { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 } .npay .npm small { font-size: 12.5px; font-weight: 600; color: var(--muted) } .npay .npm b { font: 800 26px var(--font-heading); letter-spacing: -.01em } .npay .npm span { font-size: 13px; color: var(--muted) }
+.npay .npm { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0 } .npay .npm small { font-size: 12.5px; font-weight: 600; color: var(--muted) } .npay .npm b { font: 800 26px Manrope, sans-serif; letter-spacing: -.01em } .npay .npm span { font-size: 13px; color: var(--muted) }
 .npay .npr { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12.5px; color: var(--muted) } .npay .npo { color: var(--danger); background: var(--danger-tint); border-radius: 99px; padding: 3px 10px; font-weight: 700 }
 .invst .stsub, .invst .stat span.stsub { display: block; font-size: 12px; color: var(--faint); margin-top: 2px }
 .exx { display: block; color: var(--muted) } .dgx { color: var(--danger) !important } .okx { color: var(--ok) !important } .amx { color: var(--amber) !important } .paytb td small.dgx, .paytb td small.okx, .paytb td small.amx { display: block }
-
+.ivlk { border: 0; background: var(--slate-tint-2, var(--slate-tint)); color: var(--slate-d); border-radius: 6px; padding: 2px 8px; font: 600 12.5px inherit; cursor: pointer } .ivlk:hover { background: color-mix(in srgb, var(--slate) 22%, var(--surface)) }
 
 .ivrw td:nth-child(2) { white-space: normal; max-width: 140px } .paytb th { white-space: normal }
 
 /* invoice & payment status colours: one colour per status, shared by every portal */
+.pill.ivs-paid { background: var(--ok-tint); color: var(--ok) }
+.pill.ivs-partial { background: #efeafb; color: #6d4fc2 }
+.pill.ivs-open { background: #e4eefb; color: #2f64b5 }
+.pill.ivs-sched { background: var(--track, #eef1f3); color: var(--muted) }
+.pill.ivs-proc { background: #e0f3f6; color: #17808f }
+.pill.ivs-wait { background: var(--amber-tint); color: var(--amber, #b7791f) }
+.pill.ivs-over { background: var(--danger-tint); color: var(--danger, #b4462f) }
+:root[data-theme=dark] .pill.ivs-partial { background: #2c2541; color: #b9a5f5 }
+:root[data-theme=dark] .pill.ivs-open { background: #1f2d42; color: #8ab4ec }
+:root[data-theme=dark] .pill.ivs-proc { background: #17343a; color: #6fd0dc }
 
 /* Stat cards on every tab: tinted accent style (matches Invoices & Payments). Colour rotates per card; cards with their own accent keep it. */
 .stat { --ac: var(--slate); border: 1px solid color-mix(in srgb, var(--ac) 30%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--ac) 9%, var(--surface)), color-mix(in srgb, var(--ac) 3%, var(--surface))); box-shadow: 0 1px 2px color-mix(in srgb, var(--ac) 8%, transparent) }
@@ -5826,7 +6483,7 @@
 
     /* sidebar hover labels: rendered as a fixed floating label so a scrolling sidebar can't clip them */
     .side [data-tip]::after, .side [data-tip]:hover::after { display: none !important }
-    #navTip { position: fixed; z-index: 9999; background: #0d1114; color: #fff; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.3; padding: 6px 10px; border-radius: 7px; white-space: nowrap; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: opacity .12s; box-shadow: 0 6px 18px rgba(0,0,0,.25) }
+    #navTip { position: fixed; z-index: 9999; background: #0d1114; color: #fff; font: 500 12px/1.3 inherit; padding: 6px 10px; border-radius: 7px; white-space: nowrap; pointer-events: none; transform: translateY(-50%); opacity: 0; transition: opacity .12s; box-shadow: 0 6px 18px rgba(0,0,0,.25) }
     #navTip.on { opacity: 1 }
 </style>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -5835,8 +6492,6 @@
   <script src="theme-picker.js"></script>
   <link rel="stylesheet" href="resume-document.css">
   <script src="resume-document.js"></script>
-  <script src="portal-ui.js"></script>
-  <script src="portal-accessibility.js" defer></script>
 </head>
 
 <body>
@@ -5891,8 +6546,8 @@
     const VEN = (ONB && ONB.vendor) || null;
     const ME = { first: (ONB && ONB.first) || 'John', last: (ONB && ONB.last) || 'Davis', email: (ONB && ONB.email) || 'john.davis@email.com' };
     ME.name = ME.first + ' ' + ME.last; ME.ini = ((ME.first[0] || '') + (ME.last[0] || '')).toUpperCase() || 'CC';
-    const NAV = [['profile', 'My Profile', PortalUI.icon('profile')], ['interviews', 'Interviews', PortalUI.icon('interviews')], ['offers', 'Offers', PortalUI.icon('offers')], ['projects', 'Projects', PortalUI.icon('projects')], ['payments', 'Invoices & Payments', PortalUI.icon('invoices')], ['referrals', 'Referrals', PortalUI.icon('referrals')]];
-    const NARROW = PortalUI.narrow;
+    const NAV = [['profile', 'My Profile', IC.user], ['interviews', 'Interviews', IC.chat], ['offers', 'Offers', IC.offer], ['projects', 'Projects', IC.brief], ['payments', 'Invoices & Payments', IC.dollar], ['referrals', 'Referrals', IC.users]];
+    const NARROW = window.matchMedia('(max-width:1024px)');
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     const save = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
@@ -6246,16 +6901,16 @@
       morphHTML($('#app'), `
   <aside class="side ${S.collapsed || NARROW.matches ? 'c' : ''}">
     <div class="s-head"><div class="brandlogo"><img class="lg-l" src="assets/logo-light.png" alt="Cloud Club"><img class="lg-d" src="assets/logo-dark.png" alt="Cloud Club"></div>
-      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar" aria-expanded="${!S.collapsed && !NARROW.matches}">${PortalUI.icon('collapse')}</button></div>
+      <button class="tgl" data-a="collapse" aria-label="Toggle sidebar">${IC.chev}</button></div>
     <button class="cta ${S.open ? '' : 'off'}" data-a="avail" aria-pressed="${S.open}" data-tip="${S.open ? 'Open to work' : 'Not available'}"><i class="od"></i><span>${S.open ? 'Open to new work' : 'Not available'}</span></button>
     <div class="lbl">Workspace</div>
-    <nav class="nav" aria-label="Main navigation">${NAV.map(([k, l, i]) => `<button class="ni ${S.view === k || (k === 'projects' && S.view === 'timesheet') ? 'on' : ''}" data-go="${k}" data-tip="${l}">${i}<span>${l}</span>${badge(k)}</button>`).join('')}</nav>
+    <nav class="nav">${NAV.map(([k, l, i]) => `<button class="ni ${S.view === k || (k === 'projects' && S.view === 'timesheet') ? 'on' : ''}" data-go="${k}" data-tip="${l}">${i}<span>${l}</span>${badge(k)}</button>`).join('')}</nav>
     <div class="sp"></div>
     <div class="foot">
-      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${PortalUI.icon('sun')}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${PortalUI.icon('moon')}<span>Dark</span></button></div>
-      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${PortalUI.icon('notifications')}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
-      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${PortalUI.icon('settings')}<span>Settings</span></button>
-      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ME.ini}</span><span class="who"><b>${esc(ME.name)}</b><i>${esc(ME.email)}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${PortalUI.icon('signout')}</button></div>
+      <div class="seg"><button class="${S.theme === 'light' ? 'on' : ''}" data-a="theme" data-v="light" title="Light">${IC.sun}<span>Light</span></button><button class="${S.theme === 'dark' ? 'on' : ''}" data-a="theme" data-v="dark" title="Dark">${IC.moon}<span>Dark</span></button></div>
+      <button class="ni" data-a="pop" data-tip="Notifications" aria-haspopup="true" aria-expanded="${!!S.pop}">${IC.bell}<span>Notifications</span>${unread() ? `<i class="bd">${unread()}</i>` : ''}</button>
+      <button class="ni ${S.view === 'settings' ? 'on' : ''}" data-go="settings" data-tip="Settings">${IC.gear}<span>Settings</span></button>
+      <div class="profrow"><div class="prof" style="cursor:default"><span class="av" ${avCss()}>${ME.ini}</span><span class="who"><b>${esc(ME.name)}</b><i>${esc(ME.email)}</i></span></div><button class="so" data-a="signout" title="Sign out" aria-label="Sign out">${IC.out}</button></div>
     </div>
   </aside>
   ${S.pop ? notifPop() : ''}
@@ -6264,7 +6919,7 @@
     <div class="page" id="page" data-f="pg-${S.view}-${S.view === 'profile' ? S.ptab : ''}">${page()}</div>
   </main>
   <div id="extras">${modalHtml()}
-  ${S.chat ? `<div class="chat"><header>Cloud Club support</header><div class="bd" id="cbd"><div class="msg">Hi ${esc(ME.first)} 👋 Ask us anything about your profile, offers or payments.</div></div><form id="cf"><input placeholder="Type a message…"><button class="btn p sm">${IC.send}</button></form></div>` : ''}</div>`);
+  ${S.chat ? `<div class="chat"><header>Cloud Club support</header><div class="bd" id="cbd"><div class="msg">Hi ${esc(ME.first)} 👋 Ask us anything about your profile, offers or payments.</div></div><form id="cf"><input placeholder="Type a message…"><button class="btn p sm" style="padding:0 10px">${IC.send}</button></form></div>` : ''}</div>`);
       after();
     }
     const page = () => ({ profile: vProfile, interviews: vInterviews, offers: vOffers, projects: vProjects, timesheet: vTimesheet, payments: vPayments, referrals: vReferrals, settings: vSettings })[S.view]();
@@ -6307,8 +6962,8 @@
     function vProfile() {
       const pct = strength(), tabs = [['resume', 'CC Resume'], ['logistics', 'Work Preferences'], ['documents', 'Documents'], ['references', 'References']];
       return `<div class="ph"><div><h1>Welcome ${esc(ME.first)}!</h1><p>Keep your profile up to date — it powers Cloud Club's matching.</p></div></div>
-  <div class="ptabs" role="tablist" aria-label="Consultant profile" data-tabset="profile">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${S.ptab === k}" class="${S.ptab === k ? 'on' : ''}" data-a="ptab" data-v="${k}">${l}${k === 'logistics' && !logiDone() ? '<span class="tb">!</span>' : ''}</button>`).join('')}</div>
-  <div data-tab-panel="profile">${S.ptab === 'resume' ? tResume(pct) : S.ptab === 'logistics' ? tLogistics() : S.ptab === 'documents' ? tDocuments() : tRefs()}</div>`
+  <div class="ptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${S.ptab === k}" class="${S.ptab === k ? 'on' : ''}" data-a="ptab" data-v="${k}">${l}${k === 'logistics' && !logiDone() ? '<span class="tb">!</span>' : ''}</button>`).join('')}</div>
+  ${S.ptab === 'resume' ? tResume(pct) : S.ptab === 'logistics' ? tLogistics() : S.ptab === 'documents' ? tDocuments() : tRefs()}`
     }
 
     const emptyCard = (ic, t, p, btns) => `<div class="card es"><span class="es-ic">${ic}</span><h3>${t}</h3><p>${p}</p>${btns ? `<div class="es-act">${btns}</div>` : ''}</div>`;
@@ -6438,7 +7093,7 @@
     <div class="meta"><span>${IC.pin} Time zone <b>${o.loc}</b></span><span><b>${o.hpw}</b> hrs/week</span>${emp ? '' : `<span><b>$${o.rate}</b>/hr</span>`}<span>${fmtLong(o.start)} – ${fmtLong(o.end)}</span><span><b>${o.mode}</b></span></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${act ? `<button class="btn p" data-a="mopen" data-v="oacc:${o.id}">Accept offer</button><button class="btn" data-a="mopen" data-v="oreq:${o.id}">Request changes / Ask questions</button><button class="btn" data-a="mopen" data-v="decl:${o.id}">Decline offer</button>` : cs === 'ready' && !emp ? `<button class="btn p" data-a="mopen" data-v="osign:${o.id}">Review &amp; sign agreement</button>` : cs === 'awaitClient' && !emp && !cf ? `<button class="btn p" data-a="mopen" data-v="onb:${o.id}">Confirm contract details</button>` : `<button class="btn" data-a="csnext" data-v="${o.id}" title="Prototype only: simulates the next step happening on Cloud Club’s side">Preview next step</button>`}<span class="sp" style="flex:1"></span><button class="btn jdx-t" data-a="jdtog" data-v="of${o.id}" aria-expanded="${!!S.jd['of' + o.id]}">${IC.offer} ${S.jd['of' + o.id] ? 'Hide job details' : 'View job details'} <i>${S.jd['of' + o.id] ? '▴' : '▾'}</i></button></div>
   </div>${S.jd['of' + o.id] ? offerJd(o) : ''}` }).join('') : FRESH ? emptyCard(IC.offer, 'No offers yet', 'Offers arrive after a client interviews you. Complete your profile and work preferences so Cloud Club can start matching you.', `<button class="btn p" data-go="profile">Complete my profile</button>`) : `<div class="card" style="margin-bottom:20px"><div class="empty">No new offers right now. Keep your profile and work preferences up to date to get matched.</div></div>`}
-  <div class="card tw" style="margin-top:20px"><h3 style="padding:0 0 0">Offer history</h3><table class="otb" data-table-managed="consultant-offer-history" aria-label="Offer history" style="margin-top:12px"><thead><tr><th>Role</th><th>Client</th><th>Terms</th><th>Dates</th><th>Status</th></tr></thead><tbody>
+  <div class="card tw" style="margin-top:20px"><h3 style="padding:0 0 0">Offer history</h3><table class="otb" style="margin-top:12px"><thead><tr><th>Role</th><th>Client</th><th>Terms</th><th>Dates</th><th>Status</th></tr></thead><tbody>
    ${old.map((o, i) => `<tr style="animation-delay:${i * .05}s"><td><b>${esc(o.role)}</b></td><td>${esc(o.co)}</td><td>${o.hpw} hrs/wk${viaEmployer() ? '' : ' · $' + o.rate + '/hr'}</td><td>${fmtLong(o.start)} – ${fmtLong(o.end)}</td><td><span class="pill ${o.st === 'accepted' ? 'ok' : o.st === 'withdrawn' ? 'am' : 'dg'}"><i></i>${o.st === 'accepted' ? 'Accepted' : o.st === 'withdrawn' ? 'Offer Withdrawn' : 'Offer Declined'}</span>${o.reason ? `<small style="display:block;color:var(--muted);margin-top:4px">${esc(o.reason)}</small>` : ''}</td></tr>`).join('') || '<tr><td colspan="5"><div class="empty">No past offers yet.</div></td></tr>'}</tbody></table></div>`
     }
 
@@ -6565,16 +7220,16 @@
     /* ================= SETTINGS ================= */
     const PREFS = [['o', 'New offers', 'When a client sends you an offer'], ['i', 'Interview requests', 'Invitations, confirmations and reminders'], ['h', 'Timesheet updates', 'When your weekly hours are approved or need changes'], ['p', 'Payment updates', 'Invoices issued and payments sent'], ['r', 'Referral activity', 'When someone you referred signs up']];
     function vSettings() {
-      const P = S.prefs, sw = (k, label) => `<button class="swt ${P[k] ? 'on' : ''}" role="switch" aria-label="${esc(label)}" aria-checked="${!!P[k]}" data-a="pref" data-v="${k}"><i></i></button>`, L = S.prof.links;
+      const P = S.prefs, sw = k => `<button class="swt ${P[k] ? 'on' : ''}" role="switch" aria-checked="${!!P[k]}" data-a="pref" data-v="${k}"><i></i></button>`, L = S.prof.links;
       return `<div class="ph"><div><h1>Settings</h1><p>Manage your account, payment details, notifications and how the portal looks.</p></div></div>
   <div class="stg stagger">
    <div class="card"><h3>Account details</h3><div class="avrow"><span class="av avbig" ${avCss()}>${ME.ini}</span><div><b>Profile photo</b><small>JPG or PNG, up to 2 MB. Shown in the sidebar.</small><div class="avbtn"><button class="btn sm" data-a="avpick">${IC.up} ${S.avatar ? 'Change photo' : 'Upload photo'}</button>${S.avatar ? '<button class="btn sm" data-a="avrm">Remove</button>' : ''}</div></div><input type="file" id="avfile" accept="image/png,image/jpeg,image/webp" hidden></div>
     <div class="kv" style="margin-top:16px"><div><small>Full name</small><b>${esc(ME.name)}</b></div><div><small>Email</small><b>${esc(ME.email)}</b></div><div><small>Phone number</small><b>${S.phone ? esc(S.phone) : 'Not set'}</b></div><div><small>Role</small><b>${S.prof.headline ? esc(S.prof.headline) : 'Not set'}</b></div></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn sm" data-a="mopen" data-v="accd">Edit profile</button><button class="btn sm" data-a="toast" data-v="Password reset link sent to ${esc(ME.email)}">Change password</button></div></div>
    <div class="card">${payCard()}<div class="kv">${[['Bank name', 'bank'], ['Bank address', 'addr'], ['Account number', 'acct'], ['Routing number', 'route'], ['SWIFT code', 'swift']].map(([l, k]) => `<div><small>${l}</small><b>${S.payd[k] ? esc(S.payd[k]) : '<span style="color:var(--faint);font-weight:500">Not set</span>'}</b></div>`).join('')}</div></div>
-   <div class="card"><h3>Email notifications</h3><div class="stl">${PREFS.map(([k, t, d]) => `<div class="str"><div><b>${t}</b><small>${d}</small></div>${sw(k, t)}</div>`).join('')}</div></div>
+   <div class="card"><h3>Email notifications</h3><div class="stl">${PREFS.map(([k, t, d]) => `<div class="str"><div><b>${t}</b><small>${d}</small></div>${sw(k)}</div>`).join('')}</div></div>
    <div class="card"><h3>Appearance</h3><p style="color:var(--muted);margin:4px 0 12px">Choose how Cloud Club looks on this device.</p><div class="thm">${[['light', 'Light', 'Bright and clean — best in well-lit rooms'], ['dark', 'Dark', 'Easier on the eyes in low light']].map(([k, l, d]) => `<button class="thc ${S.theme === k ? 'on' : ''}" data-a="theme" data-v="${k}" role="radio" aria-checked="${S.theme === k}"><span class="thp ${k}"><i></i><i></i><i></i><u></u></span><span class="tht"><b>${l}</b><small>${d}</small></span><span class="thk">${IC.check}</span></button>`).join('')}</div></div>
-   <div class="card"><h3>Security &amp; legal</h3><div class="stl"><div class="str"><div><b>Two-step verification</b><small>Ask for a code when you sign in on a new device</small></div>${sw('tfa', 'Two-step verification')}</div>
+   <div class="card"><h3>Security &amp; legal</h3><div class="stl"><div class="str"><div><b>Two-step verification</b><small>Ask for a code when you sign in on a new device</small></div>${sw('tfa')}</div>
     <div class="str"><div><b>Cookie policy, Privacy policy &amp; Terms of service</b><small>Read how Cloud Club handles your data</small></div><button class="btn sm" data-a="toast" data-v="Opening legal documents">View</button></div></div>
     <div style="margin-top:14px"><button class="btn sm" data-a="signout">${IC.out} Sign out</button></div></div>
    <div class="card dngr"><h3>Close account</h3><p style="color:var(--muted);margin:0 0 12px">Closing your account removes your profile from Cloud Club matching. Active engagements must be completed first.</p><button class="btn dg sm" data-a="mopen" data-v="close">Close account</button></div>
@@ -6684,7 +7339,7 @@
         case 'recon': { const g = S.lg, cs = CSYM[g.cur || 'USD'] || '$'; return box(`<div class="mic">${IC.clock}</div><h3>Are you still open to opportunities?</h3><p>It's been a while since you updated your preferences.</p>
   <div class="rcs"><div><small>Availability</small><b>${g.hours ? esc(g.hours) : 'Not set'}</b></div><div><small>Hours per week</small><b>${g.bw ? esc(g.bw) : 'Not set'}</b></div><div><small>${VEN ? 'Rate' : 'Target rate'}</small><b>${VEN ? (VEN.rate ? esc(VEN.rate) : 'Managed by ' + esc(VEN.name)) : g.rate ? cs + esc(g.rate) + '/hour' : 'Not set'}</b></div></div>
   <div class="rcl">Last confirmed ${fmtLong(S.lastConf)} · no need to repeat onboarding</div>
-  <div class="mact" style="justify-content:space-between;align-items:center"><button class="btn ghost" data-a="reconlater">Remind Me Later</button><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-a="reconupd">Update Preferences</button><button class="btn p" data-a="reconok">Still Accurate</button></span></div>`, 'rcm') }
+  <div class="mact" style="justify-content:space-between;align-items:center"><button class="btn" data-a="reconlater" style="border-color:transparent;background:none;color:var(--muted)">Remind Me Later</button><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-a="reconupd">Update Preferences</button><button class="btn p" data-a="reconok">Still Accurate</button></span></div>`, 'rcm') }
         case 'bankreq': return box(`<h3>Request a bank details change</h3><p>Your verified bank details can’t be edited directly. Enter the new details and book a verification video call. Cloud Club approves the change before it takes effect, and your current details stay active until then.</p>${fld('Reason for the change', 'mf.why', { req: 1, opts: ['Moved to a new bank', 'Account closed or changed', 'Correcting an error', 'Other'] })}${fld('Bank name', 'mf.b1', { req: 1 })}${fld('Bank address', 'mf.b2', { req: 1 })}${fld('Account number', 'mf.b3', { req: 1, bad: 'Enter 6–34 letters or numbers' })}${fld('Routing number', 'mf.b4', { req: 1, bad: 'Enter 4–20 letters or numbers' })}${fld('SWIFT code', 'mf.b5', { ph: 'e.g. GABAARBA', hint: 'For international banks.', max: 11 })}<div class="bnr info" style="margin:4px 0 0">${IC.video}<div><b>Verification video call</b>Cloud Club confirms every change with you on a short video call before approving it. Book your call first, then submit the request.<div style="margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">${S.mf.call ? `<span class="pill ok">${IC.check} Call scheduling opened</span><button class="btn sm" data-a="brcall">Open calendar again</button>` : `<button class="btn sm" data-a="brcall">${IC.cal} Schedule verification video call</button>`}</div></div></div>${S.mf.call ? '' : '<p style="color:var(--muted);font-size:12.5px;margin:12px 0 0;text-align:right">Schedule your verification call to submit</p>'}${acts('msave', 'Submit request', { dis: !S.mf.call })}`);
         case 'bank': return box(`<h3>Edit your payment details</h3>${fld('Bank name', 'mf.b1', { req: 1 })}${fld('Bank address', 'mf.b2', { req: 1 })}${fld('Account number', 'mf.b3', { req: 1 })}${fld('Routing number', 'mf.b4', { req: 1 })}${fld('SWIFT code', 'mf.b5', { ph: 'e.g. GABAARBA', hint: 'For international banks.', max: 11 })}${acts('msave', 'Save changes')}`);
         case 'refer': return box(`<h3>Refer a company or client and they will receive an email to join us!</h3><div class="fld"><label>Referral type</label><div class="rads">${['Client', 'Consultant'].map(t => `<button class="rad ${S.mf.rt === t ? 'on' : ''}" data-a="mset" data-k="rt" data-v="${t}"><i></i>${t}</button>`).join('')}</div></div>${fld('Referral’s full name', 'mf.n', { req: 1, ph: 'Full name' })}${fld('Referral’s email', 'mf.e', { req: 1, type: 'email', ph: 'name@company.com', bad: 'Enter a valid email' })}${fld('Referral’s phone number', 'mf.ph', { ph: '+1 555 0100' })}${fld('Additional info about this referral', 'mf.note', { area: 1, max: 200 })}${acts('msave', 'Invite referral')}`);
