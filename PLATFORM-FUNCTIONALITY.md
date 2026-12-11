@@ -668,3 +668,22 @@ Independent C2C and 1099 consultants now follow the same bank-change rules as ve
 - **Contract onboarding:** when bank details are verified, the "Complete details" step shows them read-only instead of asking for them again.
 
 Demo limitation: requests are held in the consultant page only. Admin approval is not wired yet, because the admin Forms & Compliance page lists vendors only (see the cross-portal gaps).
+
+
+## Update: Shared client/admin requirement entry and result sharing (December 10, 2026)
+
+- Admin **Searches → New search** starts with company/contact selection, request source, end client and position count. Requirement entry then reuses the actual Client Portal screens: project/role basics, the four-step manual form, guided Skai, and form-with-Skai. The embedded editor hides the client sidebar and preserves the admin workspace.
+- Requirement drafts autosave, can be resumed, and stay internal. Completing the requirement finds demo matches for admin review. Existing candidate status, manually added consultants and priority order are retained when refining a search. Named admin profiles, drag-and-drop priority, fit explanations, interview/feedback controls, offers and history remain available.
+- **Publish & notify / Share update & notify** writes a separate client-facing snapshot. Matching client accounts automatically see the search in Searches and receive a prototype in-app notification. The snapshot preserves recommendation order. Unpublished changes remain private until shared.
+- Client-facing results reuse the existing client candidate-card and profile design and the existing multi-step interview scheduler. Candidates are identified by `CC-…` before an interview is scheduled. Names/contact details become visible after admin scheduling; sending proposed interview windows alone does not reveal identity. Private admin notes, vendor/company identity and candidate contact data are excluded before scheduling.
+- New client-created searches are imported into Admin Searches as self-service searches, so staff can refine and manage them using the same controls. Client interview requests are recorded for the admin to coordinate.
+- For prospects without accounts, **Review email summary** previews only the requirement and match count, with no candidate information. Sending records a demo invitation and history entry. Its registration link opens the existing invite-based client onboarding. The admin can link the search to the registered client and publish the reviewed results.
+- **Prototype boundary:** cross-portal exchange uses browser storage on the same web origin/browser profile. Use a local HTTP preview or the hosted site for sharing; independent `file://` pages do not provide reliable shared storage. The embedded editor also supports a parent-message handshake when opened from local files. Email delivery and matching remain simulated; this does not add a backend, production authentication or a real AI/email service.
+- This update supersedes earlier statements that admin-published searches cannot appear in the client portal and that prospects can only be kept as drafts without a summary invitation.
+
+
+### Update: Requirement tab and client-style admin search results
+
+- Admin search details no longer have a separate header button to edit requirements. **Requirement** embeds the actual editable client **Job posting** form, including all four sections and the values saved through manual entry or Skai. **Save changes** updates the complete saved brief, stays on Requirement, and marks a published search as needing an update. End client, positions and representative remain in a separate Search administration section within the same tab.
+- Admin candidate cards now use the client card layout and scoped client styles: avatar/name, role, match ring, availability, experience, region, skill pills, Why they fit, View more and profile/interview actions. Admin identities, priority dragging, fit-note editing, statuses, feedback and offers remain available.
+- **Cards / Compare table** switches between that layout and the client's side-by-side comparison design, including scrolling, best-in-row highlighting and **Show differences only**. View changes retain recommendation order.
