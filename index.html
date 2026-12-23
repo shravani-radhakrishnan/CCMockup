@@ -3515,6 +3515,8 @@
     };
     const COUNTRY_CITIES_FALLBACK = { 'Afghanistan': ['Kabul'], 'Albania': ['Tirana'], 'Algeria': ['Algiers'], 'Andorra': ['Andorra la Vella'], 'Angola': ['Luanda'], 'Argentina': ['Buenos Aires', 'Córdoba'], 'Armenia': ['Yerevan'], 'Austria': ['Vienna', 'Graz'], 'Azerbaijan': ['Baku'], 'Bahamas': ['Nassau'], 'Bahrain': ['Manama'], 'Bangladesh': ['Dhaka', 'Chittagong'], 'Barbados': ['Bridgetown'], 'Belgium': ['Brussels', 'Antwerp'], 'Belize': ['Belize City'], 'Bermuda': ['Hamilton'], 'Bolivia': ['La Paz', 'Santa Cruz'], 'Bosnia and Herzegovina': ['Sarajevo'], 'Bulgaria': ['Sofia'], 'Cambodia': ['Phnom Penh'], 'Cameroon': ['Douala', 'Yaoundé'], 'Chile': ['Santiago', 'Valparaíso'], 'Colombia': ['Bogotá', 'Medellín'], 'Costa Rica': ['San José'], 'Croatia': ['Zagreb'], 'Cyprus': ['Nicosia'], 'Czech Republic': ['Prague', 'Brno'], 'Denmark': ['Copenhagen', 'Aarhus'], 'Dominican Republic': ['Santo Domingo'], 'Ecuador': ['Quito', 'Guayaquil'], 'Egypt': ['Cairo', 'Alexandria'], 'Estonia': ['Tallinn'], 'Ethiopia': ['Addis Ababa'], 'Finland': ['Helsinki', 'Tampere'], 'Georgia': ['Tbilisi'], 'Ghana': ['Accra', 'Kumasi'], 'Greece': ['Athens', 'Thessaloniki'], 'Guatemala': ['Guatemala City'], 'Hong Kong': ['Hong Kong'], 'Hungary': ['Budapest'], 'Iceland': ['Reykjavik'], 'Indonesia': ['Jakarta', 'Surabaya'], 'Ireland': ['Dublin', 'Cork'], 'Israel': ['Tel Aviv', 'Jerusalem'], 'Jamaica': ['Kingston'], 'Jordan': ['Amman'], 'Kazakhstan': ['Almaty', 'Astana'], 'Kenya': ['Nairobi', 'Mombasa'], 'Kuwait': ['Kuwait City'], 'Latvia': ['Riga'], 'Lebanon': ['Beirut'], 'Lithuania': ['Vilnius'], 'Luxembourg': ['Luxembourg City'], 'Malaysia': ['Kuala Lumpur', 'Penang'], 'Malta': ['Valletta'], 'Monaco': ['Monaco'], 'Morocco': ['Casablanca', 'Rabat'], 'Netherlands': ['Amsterdam', 'Rotterdam'], 'New Zealand': ['Auckland', 'Wellington'], 'Nigeria': ['Lagos', 'Abuja'], 'Norway': ['Oslo', 'Bergen'], 'Oman': ['Muscat'], 'Pakistan': ['Karachi', 'Lahore', 'Islamabad'], 'Panama': ['Panama City'], 'Peru': ['Lima', 'Arequipa'], 'Philippines': ['Manila', 'Cebu City'], 'Poland': ['Warsaw', 'Kraków'], 'Portugal': ['Lisbon', 'Porto'], 'Qatar': ['Doha'], 'Romania': ['Bucharest', 'Cluj-Napoca'], 'Saudi Arabia': ['Riyadh', 'Jeddah'], 'Serbia': ['Belgrade'], 'Singapore': ['Singapore'], 'Slovakia': ['Bratislava'], 'Slovenia': ['Ljubljana'], 'South Africa': ['Johannesburg', 'Cape Town'], 'South Korea': ['Seoul', 'Busan'], 'Sri Lanka': ['Colombo'], 'Sweden': ['Stockholm', 'Gothenburg'], 'Switzerland': ['Zürich', 'Geneva', 'Bern'], 'Taiwan': ['Taipei', 'Kaohsiung'], 'Thailand': ['Bangkok', 'Chiang Mai'], 'Trinidad and Tobago': ['Port of Spain'], 'Tunisia': ['Tunis'], 'Turkey': ['Istanbul', 'Ankara'], 'Ukraine': ['Kyiv', 'Lviv'], 'United Arab Emirates': ['Dubai', 'Abu Dhabi'], 'Uruguay': ['Montevideo'], 'Venezuela': ['Caracas'], 'Vietnam': ['Ho Chi Minh City', 'Hanoi'] };
 
+    /* works through a company (employer or another corporation), not independently */
+    const viaCompany = a => a.engage === 'C2C — Through My Employer' || a.engage === 'C2C — Through Another Corporation';
     const ENGAGE_OPTS = ['C2C — Through My Own Corporation', 'C2C — Through My Employer', 'C2C — Through Another Corporation', '1099 — Independent Contractor', 'Not Sure'];
     const AUTH_TYPES = ['H-1B', 'L-1', 'TN', 'E-3', 'OPT / STEM OPT', 'H-4 EAD', 'L-2 EAD', 'Other EAD'];
     const TRAVEL_FREQ = ['1–5 days per month', '6–10 days per month', '11–15 days per month', '16+ days per month', 'Flexible / Depends on the Opportunity'];
@@ -3531,7 +3533,7 @@
       <div class="field oneline-opts" style="margin-bottom:14px"><label>Preferred Work Arrangements</label>${optionCards('workarr', ['Remote', 'Hybrid', 'On-site'], { multi: true, cols: true, auto: false })}</div>
       <div class="row" style="margin-bottom:${a.travel === 'Yes' || a.relocate === 'Yes' ? 14 : 0}px"><div class="field oneline-opts two" style="margin-bottom:0"><label>Willing to Travel?</label>${optionCards('travel', ['Yes', 'No'], { cols: true, auto: false })}</div>
       <div class="field oneline-opts two" style="margin-bottom:0"><label>Open to Relocation?</label>${optionCards('relocate', ['Yes', 'No'], { cols: true, auto: false })}</div></div>
-      ${a.travel === 'Yes' ? `<div class="field" style="margin-bottom:0"><label>How frequently are you willing to travel?</label><div class="chips tight">${TRAVEL_FREQ.map((o, i) => `<span class="chip ${(a.travelfreq || []).includes(o) ? 'sel' : ''}" data-chip="travelfreq" data-val="${esc(o)}" title="${esc(o)}">${['1–5 days', '6–10 days', '11–15 days', '16+ days', 'Flexible'][i]}</span>`).join('')}</div><div class="hint" style="margin:6px 0 0">Days per month. Select all that apply.</div></div>` : ''}${relocBlock(a)}</div>`;
+      ${a.travel === 'Yes' ? `<div class="field" style="margin-bottom:0"><label>How frequently are you willing to travel? (Days per month. Select all that apply.)</label><div class="chips tight">${TRAVEL_FREQ.map((o, i) => `<span class="chip ${(a.travelfreq || []).includes(o) ? 'sel' : ''}" data-chip="travelfreq" data-val="${esc(o)}" title="${esc(o)}">${['1–5 days', '6–10 days', '11–15 days', '16+ days', 'Flexible'][i]}</span>`).join('')}</div></div>` : ''}${relocBlock(a)}</div>`;
     }
 
     /* ============ CANDIDATE ============ */
@@ -3549,7 +3551,7 @@
           let up;
           if (a.resume) {
             const enter = a.resumeJustDone ? ' upload-enter' : '';
-            up = `<div class="upload filled${enter}" data-noop><span class="up-ic">${CHECK}</span><div class="up-main"><div class="up-t">Ramesh_Kumar_Resume.pdf</div><div class="up-s">Uploaded</div></div><div class="up-actions"><button type="button" class="up-btn" data-upload>Replace</button><button type="button" class="up-btn up-rm" data-rmresume aria-label="Remove resume" title="Remove resume">${ICON_TRASH}</button></div></div>`;
+            up = `<div class="upload filled${enter}" data-noop><span class="up-ic">${CHECK}</span><div class="up-main"><div class="up-t">${esc(a._resumeFile || 'Ramesh_Kumar_Resume.pdf')}</div><div class="up-s">${a._resumeByCC ? 'Uploaded by Cloud Club' : 'Uploaded'}</div></div><div class="up-actions"><button type="button" class="up-btn" data-upload>Replace</button><button type="button" class="up-btn up-rm" data-rmresume aria-label="Remove resume" title="Remove resume">${ICON_TRASH}</button></div></div>`;
             a.resumeJustDone = false;
           } else if (a.uploadPct !== undefined) {
             /* quick resumes show fewer stages, long ones show all of them (evenly spaced, first and last always kept) */
@@ -3560,7 +3562,7 @@
             up = `<div class="upload" data-upload><div class="up-ic">⤒</div><div class="up-t">Upload your resume</div><div class="up-s">PDF or Word</div></div>`;
           }
           const links = (a.profiles || []); const rows = links.map((p, i) => `<span class="pill tech profile-pill" style="margin-right:6px"><b>${esc(p.type)}</b>${p.url ? `: ${esc(p.url)}` : ''}<span class="x" data-rmprofile="${i}" title="Remove profile">×</span></span>`).join('');
-          return `<div class="field"><label>Resume<span class="req">*</span></label>${up}</div><div class="field"><label>Professional profiles</label><div class="hint">LinkedIn, GitHub, Trailblazer, Credly, portfolio…</div>${rows ? `<div class="pillset" style="margin-bottom:10px">${rows}</div>` : ''}<div class="addrow profile-addrow"><div class="field"><select data-k="ptype"><option value="">Select...</option>${['LinkedIn', 'GitHub or GitLab', 'Salesforce Trailblazer', 'Credly', 'Portfolio', 'Other'].map(o => `<option value="${esc(o)}" ${a.ptype === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div><div class="field"><input type="text" data-k="purl" placeholder="Profile URL" value="${esc(a.purl || '')}"></div></div><button class="ghostbtn" data-addprofile>+ Add profile</button></div>`;
+          return `${a._resumeByCC && a.resume ? '<div class="hint" style="margin:0 0 12px">Cloud Club uploaded your resume and filled in your profile from it. Check each step and correct anything that’s wrong.</div>' : ''}<div class="field"><label>Resume<span class="req">*</span></label>${up}</div><div class="field"><label>Professional profiles</label><div class="hint">LinkedIn, GitHub, Trailblazer, Credly, portfolio…</div>${rows ? `<div class="pillset" style="margin-bottom:10px">${rows}</div>` : ''}<div class="addrow profile-addrow"><div class="field"><select data-k="ptype"><option value="">Select...</option>${['LinkedIn', 'GitHub or GitLab', 'Salesforce Trailblazer', 'Credly', 'Portfolio', 'Other'].map(o => `<option value="${esc(o)}" ${a.ptype === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div><div class="field"><input type="text" data-k="purl" placeholder="Profile URL" value="${esc(a.purl || '')}"></div></div><button class="ghostbtn" data-addprofile>+ Add profile</button></div>`;
         },
         pv: { k: 'Resume', get: a => a.resume ? 'Uploaded' : '' }
       });
@@ -3608,17 +3610,13 @@
         pv: { k: 'Availability', get: a => a.minhrs && a.maxhrs ? `${a.minhrs}–${a.maxhrs} hrs/wk` : '' }
       });
       S.push({
-        kind: 'form', group: 'Opportunity Preferences and Availability', q: 'Your desired hourly rate range.', sub: 'Enter the lowest hourly rate you’d accept and the rate you’d ideally like to earn. Rates may vary by engagement.',
-        body: () => `<div class="row"><div class="field" style="margin-bottom:11px"><label>Target Rate</label><input type="number" data-k="desrate" placeholder="Target rate" value="${esc(a.desrate || '')}"></div><div class="field" style="margin-bottom:11px"><label>Lowest Acceptable Rate</label><input type="number" data-k="minrate" placeholder="Lowest acceptable rate" value="${esc(a.minrate || '')}"></div><div class="field" style="margin-bottom:11px;flex:0 0 92px"><label>Currency</label>${selRaw('currate', ['USD', 'EUR', 'GBP', 'INR', 'CAD'], { def: 'USD' })}</div></div>`
-      });
-      S.push({
         kind: 'form', group: 'Work Authorization and Engagement Method', q: 'How will you work with us?', sub: 'Entity, payroll, tax, and banking come later — only if you’re selected.',
         body: () => {
           const us = (a.country || 'United States') === 'United States';
           if (Array.isArray(a.engage)) a.engage = a.engage[0] || '';
           let h = '';
           if (us) {
-            h += `<div class="field"><label>What is your current U.S. work authorization status?</label>${optionCards('workauth', ['U.S. Citizen', 'Green Card Holder', 'Work Visa / EAD', 'Not Currently Authorized', 'Not Sure'], { cols: true, auto: false })}</div>`;
+            h += `<div class="field"><label>What is your current U.S. work authorization status?</label>${optionCards('workauth', ['U.S. Citizen', 'Green Card Holder', 'Work Visa / EAD', 'International / outside the US', 'Canadian Resident', 'Canadian Citizen', 'Not Currently Authorized', 'Not Sure'], { cols: true, auto: false })}</div>`;
             if (a.workauth === 'Work Visa / EAD') {
               h += sel('authtype', 'Authorization type', AUTH_TYPES);
               h += `<div class="field oneline-opts" style="margin-top:18px"><label>Will you now or in the future require employer sponsorship to work in the U.S.?</label>${optionCards('sponsor', [{ v: 'Yes' }, { v: 'No' }, { v: 'Not Sure' }], { cols: true, auto: false })}</div>`;
@@ -3626,11 +3624,15 @@
           }
           h += `<div class="field" style="margin-top:${us ? 18 : 0}px"><label>Contract Engagement Method</label>${optionCards('engage', ENGAGE_OPTS, { multi: false, cols: true, auto: false })}</div>`;
           if (a.engage === 'C2C — Through My Employer' || a.engage === 'C2C — Through Another Corporation') {
-            h += `<div class="groupcard"><div class="gh">Employer details</div>${text('emp_name', 'Employer Company Name', { req: true })}<div class="row">${text('emp_contact', 'Primary Contact Name', { req: true })}${text('emp_email', 'Primary Contact Email', { type: 'email', req: true })}</div>${text('emp_phone', 'Primary Contact Phone', { type: 'tel' })}<div class="hint">Employer information stays internal to Cloud Club and is only used by assigned representatives to confirm rate and contracting terms.</div></div>`;
+            h += `<div class="groupcard"><div class="gh">Employer details</div>${text('emp_name', 'Employer Company Name', { req: true })}<div class="row">${text('emp_contact', 'Primary Contact Name', { req: true })}${text('emp_email', 'Primary Contact Email', { type: 'email', req: true })}</div>${text('emp_phone', 'Primary Contact Phone', { type: 'tel' })}<div class="hint">Employer information stays internal to Cloud Club and is only used by assigned representatives to confirm rate and contracting terms. We’ll invite your employer to Cloud Club. They set your rate and whether you can see it, so you won’t enter a rate here.</div></div>`;
           }
           return h;
         },
         pv: { k: 'Engagement', get: a => [].concat(a.engage || []).join(', ') }
+      });
+      if (!viaCompany(a)) S.push({
+        kind: 'form', group: 'Opportunity Preferences and Availability', q: 'Your desired hourly rate range.', sub: 'Enter the lowest hourly rate you’d accept and the rate you’d ideally like to earn. Rates may vary by engagement.',
+        body: () => `<div class="row"><div class="field" style="margin-bottom:11px"><label>Target Rate</label><input type="number" data-k="desrate" placeholder="Target rate" value="${esc(a.desrate || '')}"></div><div class="field" style="margin-bottom:11px"><label>Lowest Acceptable Rate</label><input type="number" data-k="minrate" placeholder="Lowest acceptable rate" value="${esc(a.minrate || '')}"></div><div class="field" style="margin-bottom:11px;flex:0 0 92px"><label>Currency</label>${selRaw('currate', ['USD', 'EUR', 'GBP', 'INR', 'CAD'], { def: 'USD' })}</div></div>`
       });
       S.push({ kind: 'done', group: 'Profile Complete', q: 'Welcome to the Club!', sub: 'Your profile is complete! Explore everything Cloud Club has to offer.', preview: true, dashboardLabel: 'Features you can access from the dashboard', routes: [{ ic: '⌕', t: 'Browse opportunities', d: 'Roles matched to your profile.' }, { ic: '☰', t: 'Review my profile', d: 'See how clients view you.' }, { ic: '✦', t: 'Talk to Skai', d: 'Ask our AI assistant anything.' }, { ic: '✓', t: 'Skills verification', d: 'Verify your skills to strengthen your profile.' }, { ic: '★', t: 'Request a testimonial', d: 'Add a reference.' }, { ic: '◷', t: 'Manage Your Availability', d: 'Keep your availability and preferences up to date.' }], candidate: true });
       return a._inv ? applyInvite(S) : S;
@@ -3678,13 +3680,14 @@
           kind: 'form', group: 'Accept Your Invitation', q: 'Accept your invitation.', sub: 'Create a password to finish setting up your account.',
           body: () => `<div class="invite-from"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="margin-top:2px;flex:none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>${esc(vn)} invited you to Cloud Club</b><span>Your details below were provided by ${esc(vn)}. Your account will be linked to them automatically.</span></div></div>
             <div class="row">${lockedField('First name', a.first)}${lockedField('Last name', a.last)}</div>${lockedField('Email', a.email)}<div class="lockhint" style="margin-top:-6px">Something wrong? Ask ${esc(vn)} to correct it and resend your invitation.</div>${a.phone ? lockedField('Phone number', fmtUS(a.phone)) : phoneInput('phone', 'Phone number', { req: true })}
-            ${text('password', 'Create password', { type: 'password', req: true, ph: '••••••••', hint: 'At least 8 characters. Numbers, letters & special characters recommended.' })}${agreeCheck()}`,
+            ${text('password', 'Create password', { type: 'password', req: true, ph: '••••••••', hint: 'At least 8 characters. Numbers, letters & special characters recommended.' })}
+            <div class="groupcard"><div class="gh">Confirm your arrangement with ${esc(vn)}</div>${['cf_rep', 'cf_pay'].map((k, i) => `<div class="field agree-field${ERRS[k] ? ' field-err' : ''}"><label class="agree-row" for="f_${k}"><input type="checkbox" id="f_${k}" data-k="${k}" ${a[k] ? 'checked' : ''}><span class="agree-text">${i ? `${esc(vn)}, not Cloud Club, is responsible for paying me.` : `I want ${esc(vn)} to manage and represent me.`}</span></label>${errMsg(k)}</div>`).join('')}${a._etype ? `<div class="field agree-field${ERRS.cf_et ? ' field-err' : ''}"><label class="agree-row" for="f_cf_et"><input type="checkbox" id="f_cf_et" data-k="cf_et" ${a.cf_et ? 'checked' : ''}><span class="agree-text">I am ${a._etype === 'FTE' ? 'an employee' : 'a contractor'} of ${esc(vn)}.</span></label>${errMsg('cf_et')}</div>` : sel('cf_etsel', 'Are you an employee or a contractor of ' + vn + '?', ['Employee', 'Contractor'], { req: true })}</div>${agreeCheck()}`,
           pv: { k: 'Account', get: a => [a.first, a.last].filter(Boolean).join(' ') }
         };
         if (s.q === 'How will you work with us?') return {
           kind: 'form', group: 'Work Authorization and Engagement Method', q: 'Your work details.', sub: 'Provided by ' + vn + '. These can’t be edited here.',
           body: () => `<div class="groupcard"><div class="gh">Employer</div><dl style="margin:0">${kv('Company', a.emp_name)}${kv('Address', a.corpaddr)}${kv('Primary contact', [a.emp_contact, a.emp_email].filter(Boolean).join(' · '))}</dl></div>
-            <div class="groupcard"><div class="gh">Employment and authorization</div><dl style="margin:0">${kv('Employment type', a._etype)}${kv('Work authorization', a.workauth)}${a.authtype ? kv('Visa / EAD type', a.authtype) : ''}</dl></div>
+            <div class="groupcard"><div class="gh">Employment and authorization</div><dl style="margin:0">${kv('Employment type', a._etype === 'FTE' ? 'Employee' : a._etype || a.cf_etsel)}${kv('Work authorization', a.workauth)}${a.authtype ? kv('Visa / EAD type', a.authtype) : ''}</dl></div>
             <div class="hint">To change your employer or work authorization details, contact ${esc(vn)}. Rates are managed by ${esc(vn)}.</div>`,
           pv: { k: 'Employer', get: a => a.emp_name || '' }
         };
@@ -3722,11 +3725,27 @@
     function adminInvite(id) {
       try { return (JSON.parse(localStorage.getItem('cc_admin_invites') || '[]') || []).find(x => x.id === id) || null } catch (e) { return null }
     }
+    /* Companies already on Cloud Club (the admin portal's vendors) */
+    const CC_VENDORS = ['Northstar Technology Partners', 'Apex Consulting Group', 'Lumen IT Services', 'Zenith Staffing', 'Brightwave Systems'];
+    /* An admin-invited consultant who works through a company that isn't on Cloud Club yet: invite that company, using the contact they entered */
+    function inviteVendorFromOnboarding(a) {
+      const co = String(a.emp_name || '').trim(), email = String(a.emp_email || '').trim();
+      if (!viaCompany(a) || !co || !email) return;
+      if (CC_VENDORS.some(n => n.toLowerCase() === co.toLowerCase())) return;
+      try {
+        const L = JSON.parse(localStorage.getItem('cc_admin_invites') || '[]') || [];
+        if (L.some(x => x.type === 'Vendor' && x.st !== 'revoked' && (x.co.toLowerCase() === co.toLowerCase() || x.email.toLowerCase() === email.toLowerCase()))) return;
+        const nid = 'i' + Date.now().toString(36), d = new Date();
+        L.unshift({ id: nid, type: 'Vendor', name: String(a.emp_contact || '').trim() || co, email, co, st: 'invited', sent: d.toISOString().slice(0, 10), via: [a.first, a.last].filter(Boolean).join(' ') });
+        localStorage.setItem('cc_admin_invites', JSON.stringify(L));
+        const R = JSON.parse(localStorage.getItem('cca_irep') || '{}') || {}; if (a._ainv && R[a._ainv]) { R[nid] = R[a._ainv]; localStorage.setItem('cca_irep', JSON.stringify(R)) }
+      } catch (e) { }
+    }
     function startInvitedAdmin(kind, id) {
       const q = new URLSearchParams(location.search), inv = Object.assign({}, adminInvite(id) || {}, q.get('n') ? { name: q.get('n') } : {}, q.get('e') ? { email: q.get('e') } : {}, q.get('c') ? { co: q.get('c') } : {}), parts = String(inv.name || '').trim().split(/\s+/).filter(Boolean), first = parts[0] || '', last = parts.slice(1).join(' ');
       if (kind === 'vendor') {
         const a = (state.ans.vendor = {});
-        Object.assign(a, { first, last, workemail: inv.email || '', legal: inv.co || '' });
+        Object.assign(a, { first, last, workemail: inv.email || '', legal: inv.co || '', _ainv: id || '', _via: inv.via || '' });
         state.flow = 'vendor';
       } else if (kind === 'client') {
         const a = (state.ans.hiring = {});
@@ -3734,12 +3753,20 @@
         state.flow = 'hiring';
       } else {
         const a = (state.ans.candidate = {});
-        Object.assign(a, { first, last, email: inv.email || '' });
+        Object.assign(a, { first, last, email: inv.email || '', _ainv: id });
+        /* What the admin knew at invite. "Managed" with no company, or "Not sure yet", is settled by what they pick in onboarding. */
+        if (inv.rel === 'independent') a.engage = '1099 — Independent Contractor';
+        /* Prefill only questions onboarding asks: company and work authorization. Onboarding has no employment type question, so the consultant picks their engagement method. */
+        if (inv.rel === 'managed') Object.assign(a, { emp_name: inv.co || '', workauth: ['U.S. Citizen', 'Green Card Holder', 'Work Visa / EAD', 'International / outside the US', 'Canadian Resident', 'Canadian Citizen', 'Not Currently Authorized', 'Not Sure'].includes(inv.auth) ? inv.auth : '', _etype: inv.etype || '', ratevis: inv.vis || 'hidden' });
+        /* Cloud Club uploaded their resume at invite: the profile is filled in from it, they confirm each step */
+        if (inv.resume) Object.assign(a, { resume: true, _resumeFile: inv.resume.file, _resumeByCC: true });
         state.flow = 'candidate';
       }
       state.idx = 0; state.busy = false; state.finished = false;
       hideAllShells(); document.getElementById('appWrap').style.display = 'flex'; render(true);
     }
+    /* every new candidate and vendor waits for approval in the admin portal (Approvals) */
+    function queueApproval(e) { const id = 'su' + Date.now().toString(36); try { const L = JSON.parse(localStorage.getItem('cc_signup_approvals') || '[]') || []; L.unshift(Object.assign({ id, at: new Date().toISOString(), st: 'pending' }, e)); localStorage.setItem('cc_signup_approvals', JSON.stringify(L)) } catch (x) { } return id }
     function startVendor(id) { startInvitedAdmin('vendor', id) }
 
     /* ============ HIRE (internal) ============ */
@@ -4211,6 +4238,7 @@
           const code = Array.from({ length: 6 }, (_, i) => a[`code${i}`] || '').join('');
           if (!/^\d{6}$/.test(code)) { fail('code', 'Enter the 6-digit code'); }
         }
+        if (q === 'Accept your invitation.' && a.vendorLinked) { const vn = a._vname || 'your company'; if (!a.cf_rep) fail('cf_rep', 'Confirm you want ' + vn + ' to manage and represent you'); if (!a.cf_pay) fail('cf_pay', 'Confirm ' + vn + ' is responsible for paying you'); if (a._etype && !a.cf_et) fail('cf_et', 'Confirm your employment with ' + vn); if (!a._etype && !a.cf_etsel) fail('cf_etsel', 'Select employee or contractor'); }
         if (/^(Create your (company |vendor )?account|Accept your invitation)/.test(q) && !a.agreeTerms) { fail('agreeTerms', 'You must agree to the Terms of Service and Privacy Policy to continue'); }
       }
 
@@ -4309,7 +4337,7 @@
       const routeBtn = e.target.closest('[data-route]');
       if (routeBtn) { a.nextRoute = Number(routeBtn.dataset.route); render(); return; }
       if (e.target.closest('[data-rmresume]')) {
-        a.resume = false; a.resumeJustDone = false;
+        a.resume = false; a.resumeJustDone = false; a._resumeByCC = false; a._resumeFile = '';
         if (a.expSeeded) { a.experiences = []; a.expSeeded = false; }
         if (a.credentialsSeeded) { a.credentials = []; a.credentialsSeeded = false; }
         render(); return;
@@ -4328,7 +4356,7 @@
           if (a.uploadPct >= 100) {
             clearInterval(iv);
             delete a.uploadPct;
-            a.resume = true;
+            a.resume = true; a._resumeByCC = false; a._resumeFile = '';
             a.resumeJustDone = true;
             render();
             return;
@@ -4517,7 +4545,8 @@
       }
       if (state.flow === 'vendor') {
         try {
-          localStorage.setItem('cc_vendor_profile', JSON.stringify({ legal: a.legal, addr: [a.addr1, a.city, a.state, a.vzip].filter(Boolean).join(', '), signedUp: true, admin: [a.first, a.last].filter(Boolean).join(' '), title: a.jobtitle, email: a.workemail, phone: ((a.phone_dial || '+1') + ' ' + (a.phone || '')).trim(), team: a.vteam || '', bench: a.vbench || '', software: vendorSoftware(a), bank: '' }));
+          const nm = [a.first, a.last].filter(Boolean).join(' '), invited = !!(a._ainv && adminInvite(a._ainv)), apr = invited && !a._via ? '' : queueApproval({ kind: 'vendor', name: a.legal, email: a.workemail, role: 'Contact: ' + nm, how: a._via ? 'Entered by candidate ' + a._via : 'Applied on the platform', cand: a._via ? 1 : 0 });
+          localStorage.setItem('cc_vendor_profile', JSON.stringify({ apr, byCandidate: !!a._via, legal: a.legal, addr: [a.addr1, a.city, a.state, a.vzip].filter(Boolean).join(', '), signedUp: true, admin: [a.first, a.last].filter(Boolean).join(' '), title: a.jobtitle, email: a.workemail, phone: ((a.phone_dial || '+1') + ' ' + (a.phone || '')).trim(), team: a.vteam || '', bench: a.vbench || '', software: vendorSoftware(a), bank: '' }));
           localStorage.removeItem('cc_vendor_invites');
           /* a new vendor starts clean: drop team, photo and notification state left by an earlier session */
           ['cc_vendor_team', 'cc_vendor_team_v2', 'ccv_av', 'ccv_read', 'ccv_prefs'].forEach(k => localStorage.removeItem(k));
@@ -4526,7 +4555,12 @@
       }
       if (state.flow === 'candidate') {
         if (a._inv) setInviteStatus(a._inv, 'active');
-        try { localStorage.setItem('cc_consultant_profile', JSON.stringify({ first: a.first, last: a.last, email: a.email, vendor: a._inv ? { id: a._inv, name: a._vname, ratevis: a.ratevis, rate: a._rate || '' } : undefined })); } catch (e) { }
+        if (!a._inv) inviteVendorFromOnboarding(a);
+        /* who referred them comes with the invite (set by the backend), never asked in the UI */
+        const refBy = String(new URLSearchParams(location.search).get('ref') || (a._ainv && (adminInvite(a._ainv) || {}).ref) || '').trim();
+        const apr = queueApproval({ kind: 'candidate', name: [a.first, a.last].filter(Boolean).join(' '), email: a.email, role: a.title || a.role || 'Consultant', how: refBy ? 'Referred by ' + refBy : a._inv ? 'Invited by ' + (a._vname || 'a vendor') : a._ainv ? 'Invited by Cloud Club' : 'Applied on the platform' });
+        try { localStorage.setItem('cc_consultant_profile', JSON.stringify({ apr, first: a.first, last: a.last, email: a.email, vendor: a._inv ? { id: a._inv, name: a._vname, ratevis: a.ratevis, rate: a._rate || '' } : undefined })); } catch (e) { }
+        if (a._inv && !a._etype && a.cf_etsel) try { const NS = (() => { const x = (new URLSearchParams(location.search).get('account') || '').replace(/[^a-z0-9]/gi, '').toLowerCase(); return x ? '_' + x : '' })(), K = 'cc_vendor_invites' + NS, l = JSON.parse(localStorage.getItem(K) || 'null'), i = l && l.find(x => x.id === a._inv); if (i) { i.type = a.cf_etsel === 'Employee' ? 'FTE' : 'Contractor'; localStorage.setItem(K, JSON.stringify(l)) } } catch (e) { }
         persistCandidate();
         renderRedirect('your consultant portal', 'consultant-portal.html?new=1'); return;
       }

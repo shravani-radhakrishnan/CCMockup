@@ -12812,8 +12812,10 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     const FIRM_TYPE_LABELS = { it: 'IT Consulting / Systems Integration', mgmt: 'Business / Management Consulting', agency: 'Marketing, Digital, or Creative agency', staffing: 'Staffing or Recruiting firm', software: 'Software / Tech company with services', other: 'Other professional services' };
     const NOT_SURE = TECH_AREA_LABELS.unsure, TECH_CHIPS = Object.values(TECH_AREA_LABELS);
     const FRESH = /[?&]new\b/.test(location.search); /* first visit after onboarding: no postings, interviews, projects or payments yet */
-    const _co = (ONB && ONB.company) || 'Orion Pharma';
-    const ORG = { name: _co, first: (ONB && ONB.first) || 'Olivia', email: (ONB && ONB.workemail) || 'olivia.park@orionpharma.com', ini: _co.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() };
+    /* Cloud Club staff logged in as this client from the Admin Portal (?as=token) */
+    const IMP = (() => { const t = new URLSearchParams(location.search).get('as'); if (!t) return null; try { return JSON.parse(localStorage.getItem('cc_imp:' + t) || 'null') } catch (e) { return null } })();
+    const _co = IMP ? IMP.company : (ONB && ONB.company) || 'Orion Pharma';
+    const ORG = { name: _co, first: IMP ? IMP.first : (ONB && ONB.first) || 'Olivia', email: IMP ? IMP.email : (ONB && ONB.workemail) || 'olivia.park@orionpharma.com', ini: _co.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() };
     const _uc = !ONB ? 'Hire for our company' : (ONB.usecase === 'client' ? 'Hire for client projects' : (ONB.usecase === 'both' ? 'Hire for our company & client projects' : 'Hire for our company'));
     const _join = v => Array.isArray(v) ? v.join(', ') : (v || '');
     const PROFILE0 = {
@@ -13536,7 +13538,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       if (m === 'clientResume') {
         const c = getC(S.resumePid), jobs = c.jobs || (c.exp || []).map(e=>({t:e[1],co:e[2],p:e[0],b:[]}));
         const alias = /^CC-/.test(c.n) ? c.n : /^CC-/.test(String(c.id)) ? c.id : 'CC-' + c.id;
-        return CCResumeDocument({closeAction:'clientResumeClose',profile:{name:alias,role:c.r,location:c.tz,summary:[c.spec,c.proj].filter(Boolean).join('. '),jobs:jobs.map(j=>({role:j.t,employer:j.co || 'Employer confidential',period:j.p,bullets:j.b || []})),skills:c.sk,certs:c.certs,education:c.edu,languages:(c.lang || []).map(l=>l.join(' · '))}});
+        return CCResumeDocument({closeAction:'clientResumeClose',file:CCResumeStore.forClientAlias(alias),profile:{name:alias,role:c.r,location:c.tz,summary:[c.spec,c.proj].filter(Boolean).join('. '),jobs:jobs.map(j=>({role:j.t,employer:j.co || 'Employer confidential',period:j.p,bullets:j.b || []})),skills:c.sk,certs:c.certs,education:c.edu,languages:(c.lang || []).map(l=>l.join(' · '))}});
       }
 
       const box = b => `<div class="mov" data-a="closem" data-bg="1"><div class="mbox" role="dialog" aria-modal="true">${b}</div></div>`, x = `<button class="x" data-a="closem" aria-label="Close">×</button>`;
@@ -15310,14 +15312,15 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
         case 'savec': { SV.k = v; const e = svGet(v); SV.sel = e ? e.lists.slice() : []; if (!e) { const c = cOf(v); TL.forEach(l => { if (svSuggest(c, l) && SV.sel.length < 2) SV.sel.push(l.n) }) } S.modal = 'savel'; render(false); break }
         case 'svtog': { const i = SV.sel.indexOf(v); i < 0 ? SV.sel.push(v) : SV.sel.splice(i, 1); render(false); break }
         case 'svadd': { const el = document.getElementById('svnew'), n = el ? el.value.trim() : ''; if (!n) break; if (!TL.some(l => l.n.toLowerCase() === n.toLowerCase())) TL.push({ n, kw: [n.toLowerCase()] }); const nm = TL.find(l => l.n.toLowerCase() === n.toLowerCase()).n; if (!SV.sel.includes(nm)) SV.sel.push(nm); render(false); break }
-        case 'svok': { const e = svGet(SV.k); if (!SV.sel.length) { if (e) { SAVED.splice(SAVED.indexOf(e), 1); S.modal = null; render(false); toast('Removed from saved talent'); } else toast('Pick at least one list'); break } if (e) e.lists = SV.sel.slice(); else SAVED.unshift({ k: SV.k, lists: SV.sel.slice(), pos: [] }); S.modal = null; render(false); toast('Saved to ' + SV.sel.join(', ')); break }
+        case 'svok': { const had = !!svGet(SV.k), on = SV.sel.length > 0; if (had !== on) likeSync(SV.k, on) }
+        case 'svok2': { const e = svGet(SV.k); if (!SV.sel.length) { if (e) { SAVED.splice(SAVED.indexOf(e), 1); S.modal = null; render(false); toast('Removed from saved talent'); } else toast('Pick at least one list'); break } if (e) e.lists = SV.sel.slice(); else SAVED.unshift({ k: SV.k, lists: SV.sel.slice(), pos: [] }); S.modal = null; render(false); toast('Saved to ' + SV.sel.join(', ')); break }
         case 'sfilt': SV.f = v; render(false); break
         case 'slnew': S.modal = 'slnew'; render(false); break
         case 'slnewok': { const el = document.getElementById('slname'), n = el ? el.value.trim() : ''; if (!n) break; if (!TL.some(l => l.n.toLowerCase() === n.toLowerCase())) TL.push({ n, kw: [n.toLowerCase()] }); SV.f = TL.find(l => l.n.toLowerCase() === n.toLowerCase()).n; S.modal = null; render(false); toast('List created'); break }
         case 'spos': SV.pk = v; S.modal = 'savepos'; render(false); break
         case 'sposok': { const p = SEARCHES[+v], e = svGet(SV.pk); if (!p || !e) break; const i = e.pos.indexOf(p.title); i < 0 ? e.pos.push(p.title) : e.pos.splice(i, 1); render(false); toast(i < 0 ? 'Added to “' + p.title + '”' : 'Removed from “' + p.title + '”'); break }
         case 'sposnew': S.modal = null; startIntake(); break
-        case 'srm': { const e = svGet(v); if (e) { SAVED.splice(SAVED.indexOf(e), 1); render(false); toast('Removed from saved talent') } break }
+        case 'srm': { const e = svGet(v); if (e) { likeSync(v, false); SAVED.splice(SAVED.indexOf(e), 1); render(false); toast('Removed from saved talent') } break }
         case 'sview': { const i = CONS.findIndex(x => x.n === v); S.pid = i >= 0 ? i : v; S.from = 'saved'; S.view = 'cprofile'; window.scrollTo(0, 0); render(); break }
         case 'invite1': S.from = 'results'; startSched([+v]); break;
         case 'invite': S.from = 'results'; startSched([...S.sel]); break;
@@ -15431,13 +15434,22 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
         const model = { id: c.alias, role: c.role, fit: i === 0 ? 'Top match' : 'Strong match', match: c.score, avail: c.availability || 'To be confirmed', exp: c.experience + ' years', region: c.location, skills: c.skills, why: String(c.fit || '').split('\n').filter(Boolean).map(t => t.replace(/^[•\-]\s*/, '')), rate: 'Managed by Cloud Club', certs: [], industries: [], standout: [] };
         let html = candCard(model, i);
         html = html.replace(`data-viewprofile="${c.alias}"`, `data-a="sharedProfile" data-v="${c.id}"`).replace(`data-bookinterview="${c.alias}"`, `data-a="sharedInterview" data-v="${c.id}"`);
-        if (c.identity) html = html.replace(c.alias + ' <span class="badge', esc(c.identity.name) + ' <span class="badge');
+        if (c.identity || c.name) html = html.replace(c.alias + ' <span class="badge', esc(c.identity ? c.identity.name : c.name) + ' <span class="badge');
         return html + (c.identity ? `<div class="card" style="padding:12px 18px;margin-top:-12px"><b>Interview scheduled</b> · ${esc(c.identity.email)}${c.identity.phone ? ' · ' + esc(c.identity.phone) : ''}</div>` : '');
       }).join('');
-      return `<div class="ph"><div><button class="tsback" data-go="searches">‹ Searches</button><h1>${esc(x.title)}</h1><p>${esc(x.role)} · <span class="pill ok">Shared by Cloud Club</span></p></div></div><div class="sqtabs"><button class="${S.rtab !== 'job' ? 'on' : ''}" data-a="rtab" data-v="cons">Matched consultants <em>${x.n}</em></button><button class="${S.rtab === 'job' ? 'on' : ''}" data-a="rtab" data-v="job">Job posting</button></div><div class="card jsum" style="margin:16px 0"><div><p>Reviewed and prioritized by your Cloud Club representative. Candidate identities remain confidential until a call is scheduled.</p><div class="meta"><span class="pill">${esc(r.loc || 'Location to be confirmed')}</span><span class="pill">${esc(r.rate || 'Budget to be confirmed')}</span><span class="pill">${esc(r.start || 'Start to be confirmed')}</span></div></div></div>${S.rtab === 'job' ? `<div class="card" style="padding:22px"><h3>Client requirement</h3><dl class="kv"><dt>Role</dt><dd>${esc(r.role)}</dd><dt>Technology and skills</dt><dd>${esc(r.skills)}</dd><dt>Positions</dt><dd>${z.pos}</dd><dt>End client</dt><dd>${esc(z.ec || '—')}</dd><dt>Dates</dt><dd>${esc(r.start || 'To be confirmed')} – ${esc(r.dur || 'To be confirmed')}</dd></dl><p>Contact your Cloud Club representative to refine this requirement.</p></div>` : `<div class="skai"><div class="candidates-list">${cards || '<div class="card empty">Cloud Club is reviewing matches for this requirement.</div>'}</div></div>`}`;
+      return `<div class="ph"><div><button class="tsback" data-go="searches">‹ Searches</button><h1>${esc(x.title)}</h1><p>${esc(x.role)} · <span class="pill ok">Shared by Cloud Club</span></p></div></div><div class="sqtabs"><button class="${S.rtab !== 'job' ? 'on' : ''}" data-a="rtab" data-v="cons">Matched consultants <em>${x.n}</em></button><button class="${S.rtab === 'job' ? 'on' : ''}" data-a="rtab" data-v="job">Job posting</button></div><div class="card jsum" style="margin:16px 0"><div><p>Reviewed and prioritized by your Cloud Club representative.${z.candidates.some(c => c.name) ? '' : ' Candidate identities remain confidential until a call is scheduled.'}</p><div class="meta"><span class="pill">${esc(r.loc || 'Location to be confirmed')}</span><span class="pill">${esc(r.rate || 'Budget to be confirmed')}</span><span class="pill">${esc(r.start || 'Start to be confirmed')}</span></div></div></div>${S.rtab === 'job' ? `<div class="card" style="padding:22px"><h3>Client requirement</h3><dl class="kv"><dt>Role</dt><dd>${esc(r.role)}</dd><dt>Technology and skills</dt><dd>${esc(r.skills)}</dd><dt>Positions</dt><dd>${z.pos}</dd><dt>End client</dt><dd>${esc(z.ec || '—')}</dd><dt>Dates</dt><dd>${esc(r.start || 'To be confirmed')} – ${esc(r.dur || 'To be confirmed')}</dd></dl><p>Contact your Cloud Club representative to refine this requirement.</p></div>` : `<div class="skai"><div class="candidates-list">${cards || '<div class="card empty">Cloud Club is reviewing matches for this requirement.</div>'}</div></div>`}`;
     }
     function cacheSharedCandidate(c) {
-      extCache[c.alias] = { id: c.alias, n: c.identity ? c.identity.name : c.alias, r: c.role, y: c.experience + ' years experience', tz: c.location, rate: 0, bw: 0, av: c.availability, m: c.score, spec: c.role, proj: '', sk: c.skills, ind: [], ver: 0, pc: 0, fit: [['Overall match', c.score]], lang: [], edu: [], certs: [], exp: [], jobs: [] };
+      extCache[c.alias] = { id: c.alias, n: c.identity ? c.identity.name : c.name || c.alias, r: c.role, y: c.experience + ' years experience', tz: c.location, rate: 0, bw: 0, av: c.availability, m: c.score, spec: c.role, proj: '', sk: c.skills, ind: [], ver: 0, pc: 0, fit: [['Overall match', c.score]], lang: [], edu: [], certs: [], exp: [], jobs: [] };
+    }
+    /* saving a candidate tags them as one this client likes, shared with the Admin Portal */
+    function likeSync(k, on) {
+      try { const K = 'cc_client_likes', norm = x => String(x || '').trim().toLowerCase(); let L = JSON.parse(localStorage.getItem(K) || '[]'); L = L.filter(x => !(norm(x.company) === norm(ORG.name) && x.c === k)); if (on) L.push({ company: ORG.name, c: k, by: 'client', who: ORG.first || ORG.name, at: new Date().toISOString() }); localStorage.setItem(K, JSON.stringify(L)) } catch (e) { }
+    }
+    function syncLikeAlerts() {
+      let L = []; try { L = JSON.parse(localStorage.getItem('cc_like_alerts') || '[]') } catch (e) { }
+      const norm = x => String(x || '').trim().toLowerCase();
+      L.filter(a => norm(a.company) === norm(ORG.name)).forEach(a => { S.notifs = S.notifs || NOTIFS.map(n => ({ ...n })); if (!S.notifs.some(n => n.like === a.at + a.c)) S.notifs.unshift({ k: 'm', t: 'A candidate you like is available', s: a.alias + ' · ' + a.role + ' · ' + a.sig, w: 'Just now', go: 'saved', u: 1, like: a.at + a.c }) });
     }
     function syncAdminSearches() {
       if (ADMIN_INTAKE_TOKEN) return;
@@ -15453,7 +15465,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
         if (!S.notifs.some(n => n.shared === id && n.version === z.updated)) S.notifs.unshift({ k: 'm', t: 'Search shared by Cloud Club', s: z.title + ' · ' + z.candidates.length + ' reviewed matches', w: 'Just now', go: 'searches', u: 1, shared: id, version: z.updated });
       });
     }
-    window.addEventListener('storage', e => { if (e.key === 'cc_shared_searches_v1') { syncAdminSearches(); render(false) } });
+    window.addEventListener('storage', e => { if (e.key === 'cc_shared_searches_v1') { syncAdminSearches(); render(false) } if (e.key === 'cc_like_alerts') { syncLikeAlerts(); render(false) } });
     /* Shared client requirement editor, embedded by the admin portal. No results are published here. */
     const ADMIN_INTAKE_TOKEN = new URLSearchParams(location.search).get('adminIntake');
     let ADMIN_INTAKE = null;
@@ -15514,9 +15526,15 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       if (m.kind === 'cc-admin-intake-command' && m.proxy && ADMIN_INTAKE) { const el = document.querySelector(m.proxy); if (el) el.click(); return }
       if (m.kind === 'cc-admin-intake-command' && ADMIN_INTAKE && !ADMIN_INTAKE.pending) adminIntakeEmit('draft');
     });
-    syncAdminSearches();
+    syncAdminSearches(); syncLikeAlerts();
     NARROW.addEventListener('change', () => render(false));
     render();
+    /* opened from a Cloud Club email: go straight to that search or on-spec list */
+    { const sid = new URLSearchParams(location.search).get('search'), i = sid ? SEARCHES.findIndex(x => x.id === 'admin:' + sid) : -1; if (i >= 0) { const b = document.createElement('button'); b.dataset.a = 'opensearch'; b.dataset.v = String(i); document.body.appendChild(b); b.click(); b.remove() } }
+    if (IMP) { const bar = document.createElement('div'); bar.setAttribute('role', 'status'); bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#7a4b00;color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:center;font:600 13px Manrope,sans-serif';
+      bar.innerHTML = '<span>Logged in as ' + esc(IMP.company) + ' (' + esc(IMP.email) + ') by ' + esc(IMP.by) + ' · Reason: ' + esc(IMP.reason) + ' · Recorded in audit history</span><button type="button" style="border:0;border-radius:8px;padding:6px 12px;font:600 13px Manrope,sans-serif;cursor:pointer">Return to Admin Portal</button>';
+      bar.querySelector('button').onclick = () => { try { const L = JSON.parse(localStorage.getItem('cc_imp_end') || '[]'); L.push({ id: IMP.id, at: new Date().toISOString() }); localStorage.setItem('cc_imp_end', JSON.stringify(L)) } catch (e) { } window.close(); location.href = 'admin-portal.html' };
+      document.body.appendChild(bar) }
   </script>
   <script type="text/plain" id="app-vendor">
     /* ---------- helpers & icons ---------- */
@@ -15558,7 +15576,8 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
        The Northstar / Priya Nair details are only a built-in demo, used when nobody has signed up. */
     const SAVED = load(KEYS.vendor, {});
     const SIGNED_UP = !ACC && !!(SAVED.signedUp || (SAVED.legal && SAVED.legal !== 'Northstar Technology Partners LLC'));   /* edits to a demo account's profile don't make it a "signed-up" account */
-    const DEMO = !SIGNED_UP && !FRESH;                 /* demo seed data (roster, team, projects, money) */
+    const DEMO = !SIGNED_UP && !FRESH;
+    const VAPR_HOLD = () => !!SAVED.byCandidate && load('cc_approval_status', {})[SAVED.apr] !== 'approved';   /* a vendor entered by a candidate can sign up, but can't invite until Cloud Club approves it */                 /* demo seed data (roster, team, projects, money) */
     const DEMO_V = ACC === 'lumen' ? {
       legal: 'Lumen IT Services Inc.', addr: '500 W 2nd St, Suite 1200, Austin, TX 78701',
       admin: 'Sofia Marino', title: 'Director of Delivery', email: 'sofia@lumenit.com', phone: '+1 737 555 0173',
@@ -15572,6 +15591,8 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     };
     const BLANK_V = { legal: '', addr: '', website: '', taxid: '', admin: '', title: '', email: '', phone: '', team: '', bench: '', software: [], bankname: '', acctname: '', accttype: '', routing4: '', bank: '', bstreet: '', bcity: '', bstate: '', bzip: '', bcountry: 'United States' };
     const VENDOR = Object.assign({}, SIGNED_UP ? BLANK_V : DEMO_V, SAVED);
+    const IMP = (() => { const t = new URLSearchParams(location.search).get('as'); if (!t) return null; try { return JSON.parse(localStorage.getItem('cc_imp:' + t) || 'null') } catch (e) { return null } })();
+    if (IMP) Object.assign(VENDOR, { legal: IMP.company, acctname: IMP.company, admin: IMP.name, title: IMP.title, email: IMP.email });
     if (SIGNED_UP) { VENDOR.admin = VENDOR.admin || 'Vendor admin'; VENDOR.legal = VENDOR.legal || 'Your company' }
     if (FRESH && !SAVED.bank) { VENDOR.bankname = VENDOR.acctname = VENDOR.accttype = VENDOR.routing4 = VENDOR.bank = VENDOR.bstreet = VENDOR.bcity = VENDOR.bstate = VENDOR.bzip = '' }
     VENDOR.ini = VENDOR.admin.split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
@@ -15595,7 +15616,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     const persist = () => save(KEYS.invites, invites);
     persist();
 
-    const AUTH = ['U.S. Citizen', 'Green Card Holder', 'Work Visa / EAD', 'International', 'Not Currently Authorized'];
+    const AUTH = ['U.S. Citizen', 'Green Card Holder', 'Work Visa / EAD', 'International / outside the US', 'Canadian Resident', 'Canadian Citizen', 'Not Currently Authorized'];
     const VISA = ['H-1B', 'L-1', 'TN', 'E-3', 'OPT / STEM OPT', 'H-4 EAD', 'L-2 EAD', 'Other EAD'];
     const VIS = {
       hidden: ['Hidden', 'Consultant never sees their rate.'],
@@ -15747,7 +15768,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     function resumeModal(i) {
       if (!i) return '';
       const d = cprofData(i);
-      return CCResumeDocument({closeAction:'close', file:RES[i.id], profile:{name:i.name,role:d.r,summary:[d.spec,d.sum].filter(Boolean).join('. '), jobs:d.jobs.map(j=>({role:j[0],employer:j[1],period:j[2],bullets:j[3]})), skills:d.sk,certs:d.certs,education:d.edu}, onUpload:can('cons_edit') ? file => { RES[i.id]=file;save(RSK,RES);render() } : null});
+      return CCResumeDocument({closeAction:'close', file:CCResumeStore.latest(RES[i.id], CCResumeStore.get(i.email)), profile:{name:i.name,role:d.r,summary:[d.spec,d.sum].filter(Boolean).join('. '), jobs:d.jobs.map(j=>({role:j[0],employer:j[1],period:j[2],bullets:j[3]})), skills:d.sk,certs:d.certs,education:d.edu}, onUpload:can('cons_edit') ? file => { RES[i.id]=file;save(RSK,RES);render() } : null});
     }
 
     function availModal() {
@@ -15772,7 +15793,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       const tags = a => `<div class="cpt">${a.map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
       const mid = (i.name.length * 7) % 9 + 88, yrs = 8 + (i.name.length % 9);
       const fv = (l, v) => `<div class="cpf"><small>${l}</small><div>${v}</div></div>`;
-      const side = `<div class="card cps cps2"><div class="cpsh"><span class="av cpav">${esc(ini(i.name))}</span><div><b class="cpnm">${esc(i.name)}</b><div class="cpsub">${rate(i)} · ${i.type === 'FTE' ? 'Full-time employee' : 'Contractor'}</div></div></div>
+      const side = `<div class="card cps cps2"><div class="cpsh"><span class="av cpav">${esc(ini(i.name))}</span><div><b class="cpnm">${esc(i.name)}</b><div class="cpsub">${rate(i)} · ${i.type === 'FTE' ? 'Full-time employee' : i.type === 'Contractor' ? 'Contractor' : 'Consultant selects employee or contractor'}</div></div></div>
         <div class="cpsec"><h4>Cloud Club relationship</h4><div class="cpbs"><span class="cpb2">Vendor represented</span>${ok ? '<span class="cpb2">' + (IC.check || '') + 'Verified skills</span>' : ''}</div>${cresume(i)}</div>
         <div class="cpsec cpdiv"><h4>Contact</h4>${fv('Email', esc(i.email))}${fv('Phone', esc(i.phone || 'Not provided'))}</div>
         <div class="cpsec"><h4>Work authorization</h4><div class="cpv">${esc(i.auth)}</div>${i.authtype ? '<div class="cpnote">' + esc(i.authtype) + '</div>' : ''}</div>
@@ -15794,7 +15815,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       const c = counts();
       const rows = invites.filter(i => i.st !== 'revoked' && (S.filter === 'all' || i.st === S.filter) && (!S.q || (i.name + i.email).toLowerCase().includes(S.q.toLowerCase())));
       const banner = !S.hideBanner ? `<div class="banner"><span style="color:var(--slate-d)">${IC.mail}</span><div><h4>Welcome to Cloud Club, ${esc(VENDOR.admin.split(' ')[0])}.</h4><p>Invite your consultants to get started. Each one completes a short onboarding and is linked to ${esc(VENDOR.legal)} automatically. You can finish the rest of your company profile any time.</p></div><button class="x" data-a="hideBanner" aria-label="Dismiss">×</button></div>` : '';
-      return `<div class="ph"><div><h1>Consultants</h1><p>Invite your consultants and track their onboarding.</p></div>${can('cons_edit') ? `<button class="btn primary" data-a="invite">${IC.plus} Invite consultant</button>` : ''}</div>
+      return `<div class="ph"><div><h1>Consultants</h1><p>Invite your consultants and track their onboarding.</p></div>${can('cons_edit') ? `<button class="btn primary" data-a="invite" ${VAPR_HOLD() ? 'disabled' : ''}>${IC.plus} Invite consultant</button>` : ''}</div>${VAPR_HOLD() ? '<div class="card" style="margin-bottom:16px;padding:14px 18px;border-left:4px solid var(--amber,#d97706)">Your account is waiting for Cloud Club’s approval. You can invite new consultants once it’s approved.</div>' : ''}
       ${banner}
       <div class="stats"><div class="stat"><small>Total on roster</small><b>${c.all}</b><span>Invited + active</span></div><div class="stat"><small>Awaiting response</small><b>${c.invited}</b><span>Invitation sent</span></div><div class="stat"><small>In onboarding</small><b>${c.onboarding}</b><span>Started, not finished</span></div><div class="stat"><small>Active</small><b>${c.active}</b><span>Linked &amp; ready to match</span></div></div>
       <div class="card" style="padding:0;overflow:hidden">
@@ -15916,7 +15937,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
         <div class="row2">${fld('name', 'Full name', { req: 1, ph: 'Jordan Lee', dis: lock })}${fld('email', 'Email', { req: 1, type: 'email', ph: 'jordan@yourcompany.com', dis: lock })}</div>
         ${fld('phone', 'Phone number', { opt: 1, type: 'tel', ph: '+1 (555) 000-0000', dis: lock, ml: 20 })}
         <div class="sec">Engagement</div>
-        <div class="fld"><label>Employment type<span class="req">*</span></label><div class="opts c2">${opt('type', 'FTE', 'FTE', 'Your W-2 employee')}${opt('type', 'Contractor', 'Contractor', '1099 or C2C')}</div>${e.type ? `<div class="em">${e.type}</div>` : ''}</div>
+        <div class="fld"><label>Employment type</label><div class="opts c2">${opt('type', 'FTE', 'FTE', 'Your W-2 employee')}${opt('type', 'Contractor', 'Contractor', '1099 or C2C')}</div><div class="hint">If left blank, the consultant selects employee or contractor when they accept the invite.</div></div>
         <div class="row2"><div class="fld ${e.auth ? 'err' : ''}"><label for="f_auth">Work authorization<span class="req">*</span></label><select class="in" id="f_auth" data-k="auth"><option value="">Select…</option>${AUTH.map(a => `<option ${f.auth === a ? 'selected' : ''}>${a}</option>`).join('')}</select>${e.auth ? `<div class="em">${e.auth}</div>` : ''}</div>
         ${f.auth === 'Work Visa / EAD' ? `<div class="fld ${e.authtype ? 'err' : ''}"><label for="f_authtype">Visa / EAD type<span class="req">*</span></label><select class="in" id="f_authtype" data-k="authtype"><option value="">Select…</option>${VISA.map(a => `<option ${f.authtype === a ? 'selected' : ''}>${a}</option>`).join('')}</select>${e.authtype ? `<div class="em">${e.authtype}</div>` : ''}</div>` : '<div></div>'}</div>
         <div class="sec" style="display:flex;align-items:center;gap:6px">Rate<span class="inf" tabindex="0" aria-label="About the target hourly rate">${IC.info}<em role="tooltip" style="text-transform:none;letter-spacing:0;font-weight:500">The target hourly rate range should include your markup and represent the total hourly rate payable to your company by Cloud Club.</em></span></div>
@@ -16581,7 +16602,7 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
  <div class="mf">${S.brcall ? '' : '<span class="hint" style="margin:0 auto 0 0;align-self:center">Schedule your verification call to submit</span>'}<button class="btn" data-a="brclose">Cancel</button><button class="btn primary" data-a="brsubmit" ${S.brcall ? '' : 'disabled aria-disabled="true"'}>Submit request</button></div></div></div>`;
     }
     document.addEventListener('change', ev => {
-      const t = ev.target; if (t && t.id === 'res_file' && t.files && t.files[0] && S.resFor) { RES[S.resFor] = { file: t.files[0].name, date: lid(today0()), st: 'draft' }; save(RSK, RES); t.value = ''; render(); return }
+      const t = ev.target; if (t && t.id === 'res_file' && t.files && t.files[0] && S.resFor) { const fl = t.files[0], who = S.resFor, r = new FileReader(); t.value = ''; r.onload = () => { RES[who] = { file: fl.name, data: r.result, date: lid(today0()), st: 'draft', at: Date.now() }; save(RSK, RES); render() }; r.readAsDataURL(fl); return }
       if (t && t.dataset && t.dataset.actype !== undefined) { try { localStorage.setItem('ccv_acttype' + NS, t.value) } catch (e) { } S.enter = false; render(); return }
       if (!t || !t.files || !t.files[0] || (t.id !== 'coi_file' && t.id !== 'w9_file')) return;
       const k = cKey(), e = COMPE.get(k), f = t.files[0].name;
@@ -16630,7 +16651,6 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
         if (!f.email.trim()) e.email = 'Email is required'; else if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Enter a valid email address';
         else if (invites.some(x => x.id !== f.id && x.st !== 'revoked' && x.email.toLowerCase() === f.email.trim().toLowerCase())) e.email = 'This email has already been invited';
       }
-      if (!f.type) e.type = 'Select FTE or contractor';
       if (!f.auth) e.auth = 'Select work authorization';
       if (f.auth === 'Work Visa / EAD' && !f.authtype) e.authtype = 'Select the visa or EAD type';
       if (f.rmin === '' || +f.rmin <= 0) e.rmin = 'Enter a rate';
@@ -16656,10 +16676,10 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
       if (!el) { if (S.menu || (S.pop && !ev.target.closest('.pop'))) { S.menu = null; S.pop = false; render() } return }
       const a = el.dataset.a, v = el.dataset.v;
       if (a === 'closeBg') { if (ev.target !== el) return; S.modal = null; S.edit = null; S.sg = null; S.dvw = null; render(); return }
-      if (a === 'invite') { S.form = blank(); S.err = {}; S.modal = 'form'; S.menu = null; S.enter = true; render(); setTimeout(() => $('#f_name') && $('#f_name').focus(), 30) }
+      if (a === 'invite') { if (VAPR_HOLD()) { toast('You can invite consultants once Cloud Club approves your account'); return } S.form = blank(); S.err = {}; S.modal = 'form'; S.menu = null; S.enter = true; render(); setTimeout(() => $('#f_name') && $('#f_name').focus(), 30) }
       else if (a === 'edit') { const i = invites.find(x => x.id === v); S.form = Object.assign({}, i, { rmin: String(i.rmin), rmax: String(i.rmax) }); S.err = {}; S.modal = 'form'; S.menu = null; S.enter = true; render() }
       else if (a === 'close') { S.modal = null; render() }
-      else if (a === 'pick') { S.form[el.dataset.k] = v; delete S.err[el.dataset.k]; render() }
+      else if (a === 'pick') { S.form[el.dataset.k] = el.dataset.k === 'type' && S.form.type === v ? '' : v; delete S.err[el.dataset.k]; render() }
       else if (a === 'submit') submit();
       else if (a === 'cprof') { S.cprof = v; S.menu = null; S.enter = true; render(); window.scrollTo(0, 0) }
       else if (a === 'ofsign') { const o = VOFS.find(x => x.id === v); if (o && can('docs')) { o.sign = 'signed'; save(OFK, VOFS); toast('Paperwork signed. Cloud Club and ' + o.cons + ' were notified') } }
@@ -16813,6 +16833,9 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('tr.hrw')) { ev.target.click(); return } if (ev.key === 'Escape' && (S.modal || S.menu || S.pop || S.edit === 'bank')) { S.pop = false; S.modal = null; S.menu = null; if (S.edit === 'bank') S.edit = null; render() } if (ev.key === 'Enter' && S.modal === 'form' && ev.target.matches('input')) { ev.preventDefault(); submit() } });
     addEventListener('scroll', () => { if (S.menu) { S.menu = null; render() } }, true); addEventListener('resize', () => { if (S.menu) { S.menu = null; render() } });
     S.enter = true; render();
+    if (IMP) { const bar = document.createElement('div'); bar.setAttribute('role', 'status'); bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#7a4b00;color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:center;font:600 13px Manrope,sans-serif';
+      bar.innerHTML = '<span>Logged in as ' + esc(IMP.company) + ' (' + esc(IMP.email) + ') by ' + esc(IMP.by) + ' · Reason: ' + esc(IMP.reason) + ' · Recorded in audit history</span><button type="button" style="border:0;border-radius:8px;padding:6px 12px;font:600 13px Manrope,sans-serif;cursor:pointer">Return to Admin Portal</button>';
+      bar.querySelector('button').onclick = () => { try { const L = JSON.parse(localStorage.getItem('cc_imp_end') || '[]'); L.push({ id: IMP.id, at: new Date().toISOString() }); localStorage.setItem('cc_imp_end', JSON.stringify(L)) } catch (e) { } window.close(); location.href = 'admin-portal.html' }; document.body.appendChild(bar) }
   </script>
 <script>
   (() => {
@@ -16825,6 +16848,12 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     document.addEventListener('focusout', hide); document.addEventListener('click', hide, true);
     document.addEventListener('scroll', hide, true); window.addEventListener('resize', hide);
   })();
+</script>
+<script>
+  /* new vendor waiting for Cloud Club approval: nothing else is available until approved */
+  (function () { try { var P = JSON.parse(localStorage.getItem('cc_vendor_profile') || '{}') || {}; if (window.CC_ACCOUNT_TYPE !== 'vendor' || new URLSearchParams(location.search).get('account')) return; if (!P.apr || P.byCandidate) return; var st = (JSON.parse(localStorage.getItem('cc_approval_status') || '{}') || {})[P.apr]; if (st === 'approved') return;
+    var hold = function () { document.body.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;padding:24px;font-family:inherit"><div style="max-width:460px;text-align:center"><img src="assets/logo-light.png" alt="Cloud Club" style="height:34px;margin-bottom:22px"><h1 style="font-size:22px;margin:0 0 10px">' + (st === 'rejected' ? 'Your account wasn’t approved' : 'Your account is waiting for approval') + '</h1><p style="color:#667085;line-height:1.55;margin:0">' + (st === 'rejected' ? 'Cloud Club reviewed your sign-up and couldn’t approve it. Contact support@cloudclub.com with any questions.' : 'Thanks for signing up. Every vendor is approved by the Cloud Club team before they’re allowed on the platform. We’ll email you once your account is approved.') + '</p></div></div>' }; document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', hold) : hold();
+  } catch (e) { } })();
 </script>
 </body>
 </html>

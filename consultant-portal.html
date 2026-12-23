@@ -6546,7 +6546,8 @@
     const ONB = (() => { try { const r = localStorage.getItem('cc_consultant_profile'); return r ? JSON.parse(r) : null } catch (e) { return null } })();
     /* vendor-linked consultant: employer, authorization and rates are managed by the vendor */
     const VEN = (ONB && ONB.vendor) || null;
-    const ME = { first: (ONB && ONB.first) || 'John', last: (ONB && ONB.last) || 'Davis', email: (ONB && ONB.email) || 'john.davis@email.com' };
+    const IMP = (() => { const t = new URLSearchParams(location.search).get('as'); if (!t) return null; try { return JSON.parse(localStorage.getItem('cc_imp:' + t) || 'null') } catch (e) { return null } })();
+    const ME = IMP ? { first: IMP.first, last: IMP.last, email: IMP.email } : { first: (ONB && ONB.first) || 'John', last: (ONB && ONB.last) || 'Davis', email: (ONB && ONB.email) || 'john.davis@email.com' };
     ME.name = ME.first + ' ' + ME.last; ME.ini = ((ME.first[0] || '') + (ME.last[0] || '')).toUpperCase() || 'CC';
     const NAV = [['profile', 'My Profile', PortalIcons.icon('profile')], ['interviews', 'Interviews', PortalIcons.icon('interviews')], ['offers', 'Offers', PortalIcons.icon('offers')], ['projects', 'Projects', PortalIcons.icon('projects')], ['payments', 'Invoices & Payments', PortalIcons.icon('invoices')], ['referrals', 'Referrals', PortalIcons.icon('referrals')]];
     const NARROW = window.matchMedia('(max-width:1024px)');
@@ -6619,7 +6620,7 @@
     const ENG_OPTS = ['C2C — Through My Own Corporation', 'C2C — Through My Employer', 'C2C — Through Another Corporation', '1099 — Independent Contractor', 'Not Sure'];
     const DAY_OPTS = ['Weekdays', 'Weekends', 'Every day', 'Custom by day'];
     const SPON_OPTS = ['Yes', 'No', 'Not Sure'];
-    const WAUTH_OPTS = ['U.S. Citizen', 'Green Card Holder', 'Work Visa / EAD', 'Not Currently Authorized', 'Not Sure'];
+    const WAUTH_OPTS = ['U.S. Citizen', 'Green Card Holder', 'Work Visa / EAD', 'International / outside the US', 'Canadian Resident', 'Canadian Citizen', 'Not Currently Authorized', 'Not Sure'];
     const AUTH_TYPES = ['H-1B', 'L-1', 'TN', 'E-3', 'OPT / STEM OPT', 'H-4 EAD', 'L-2 EAD', 'Other EAD'];
     const ARR_OPTS = ['Remote', 'Hybrid', 'On-site'];
     const TRAVEL_FREQ = ['1–5 days per month', '6–10 days per month', '11–15 days per month', '16+ days per month', 'Flexible / Depends on the Opportunity'];
@@ -7313,7 +7314,7 @@
   <div class="mact"><button class="btn p" data-a="mclose">Done</button></div>`);
         case 'resumes': {
           const P = S.prof, mo = x => x ? new Date(x.slice(0,10) + (x.length === 7 ? '-01' : '') + 'T00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}) : 'Present';
-          return CCResumeDocument({closeAction:'mclose',file:S.resume ? (S.resumeDocument || {file:S.resume}) : null,profile:{name:ME.first+' '+ME.last,role:P.headline,location:P.loc,summary:P.about,jobs:P.jobs.map(j=>({role:j.role,employer:j.emp,period:mo(j.start)+' – '+mo(j.end)+(j.client?' · Client: '+j.client:''),bullets:j.resp?[j.resp]:[]})),skills:P.skills.flatMap(k=>k[1]),certs:P.certs.map(c=>c.n+(c.i?' ('+c.i+')':'')),education:P.edu.map(e=>e.join(', '))},onUpload:file=>{S.resume=file.file;S.resumeDocument=file;render();}});
+          return CCResumeDocument({closeAction:'mclose',file:CCResumeStore.get(ME.email) || (S.resume ? (S.resumeDocument || {file:S.resume}) : null),profile:{name:ME.first+' '+ME.last,role:P.headline,location:P.loc,summary:P.about,jobs:P.jobs.map(j=>({role:j.role,employer:j.emp,period:mo(j.start)+' – '+mo(j.end)+(j.client?' · Client: '+j.client:''),bullets:j.resp?[j.resp]:[]})),skills:P.skills.flatMap(k=>k[1]),certs:P.certs.map(c=>c.n+(c.i?' ('+c.i+')':'')),education:P.edu.map(e=>e.join(', '))},onUpload:file=>{S.resume=file.file;S.resumeDocument=file;render();}});
         }
         case 'accd': return box(`<h3>Edit profile</h3><p>Update your account details. Your headline is shown on your profile and as your role.</p><div class="row2">${fld('First name', 'mf.f', { req: 1 })}${fld('Last name', 'mf.l', { req: 1 })}</div>${fld('Email', 'mf.em', { req: 1, type: 'email', bad: 'Enter a valid email' })}${fld('Phone number', 'mf.ph', { type: 'tel', ph: '+1 555 0100' })}${fld('Role', 'mf.role', { max: 80, ph: 'e.g. SF Senior Engineer' })}${acts('msave', 'Save changes')}`);
         case 'pdocs': { const pr = PROJ.find(z => z.id === p); return box(`<h3>Contracts and documents</h3><p>${esc(pr.t)}</p><div class="docs" style="max-height:260px">${pr.docs.map(d => `<div class="doc"><div class="fi">${IC.offer}</div><div class="t"><b>${esc(d)}</b></div><button class="ib" data-a="toast" data-v="Downloading ${esc(d)}" aria-label="Download">${IC.down}</button></div>`).join('')}</div><div class="mact"><button class="btn p" data-a="mclose">Close</button></div>`) }
@@ -7370,7 +7371,7 @@
       if (!f || !inp) return; const id = inp.id, ok = id === 'resumefile' ? /\.(pdf|docx?)$/i : /\.pdf$/i;
       if (!ok.test(f.name)) { toast(id === 'resumefile' ? 'Only PDF or Word files are supported' : 'Only PDF files are supported'); return }
       if (f.size > 3 * 1048576) { toast('File is larger than 3 MB'); return }
-      if (id === 'resumefile') { S.mf.file = { n: f.name, p: 0 }; render(); const t = setInterval(() => { if (!S.mf.file || S.modal?.t !== 'resume') { clearInterval(t); return } S.mf.file.p = Math.min(100, S.mf.file.p + Math.random() * 30 + 12); render(); if (S.mf.file.p >= 100) clearInterval(t) }, 200) }
+      if (id === 'resumefile') { S.mf.file = { n: f.name, p: 0 }; { const r = new FileReader(), mfF = S.mf.file; r.onload = () => { mfF.data = r.result }; r.readAsDataURL(f) } render(); const t = setInterval(() => { if (!S.mf.file || S.modal?.t !== 'resume') { clearInterval(t); return } S.mf.file.p = Math.min(100, S.mf.file.p + Math.random() * 30 + 12); render(); if (S.mf.file.p >= 100) clearInterval(t) }, 200) }
       else if (id === 'c2cfile') { S.c2c.push([f.name, '']); S.c2c = S.c2c.map(x => [x[0], x[0] === f.name ? '' : x[1]]); render(); toast('File uploaded') }
       else if (id === 'onbfile') { S.mf.doc = f.name; render() }
     }
@@ -7399,7 +7400,7 @@
       switch (m.t) {
         case 'accd': if (!need(['mf.f', 'mf.l', 'mf.em'], { 'mf.em': isMail })) return render(); ME.first = mf.f.trim(); ME.last = mf.l.trim(); ME.name = ME.first + ' ' + ME.last; ME.ini = ((ME.first[0] || '') + (ME.last[0] || '')).toUpperCase() || 'CC'; ME.email = mf.em.trim(); S.phone = (mf.ph || '').trim(); P.headline = (mf.role || '').trim(); toast('Profile updated'); break;
         case 'head': if (!need(['mf.head', 'mf.loc'])) return render(); P.headline = mf.head.trim(); P.loc = mf.loc.trim(); toast('Headline updated'); break;
-        case 'resume': S.resume = mf.file.n; toast('Resume uploaded — your profile is being refreshed'); break;
+        case 'resume': S.resume = mf.file.n; S.resumeDocument = mf.file.data ? { file: mf.file.n, data: mf.file.data, date: new Date().toISOString().slice(0, 10) } : null; if (S.resumeDocument) CCResumeStore.save(ME.email, S.resumeDocument); toast('Resume uploaded — your profile is being refreshed'); break;
         case 'overview': { const y = new Date().getFullYear(), okY = v => /^\d{4}$/.test(v) && +v >= 1970 && +v <= y; if (!need(['mf.sf', 'mf.sw'], { 'mf.sf': okY, 'mf.sw': okY })) return render(); P.about = (mf.about || '').trim(); P.beganSF = mf.sf; P.beganSW = mf.sw; toast('Experience overview updated'); break }
         case 'skills': P.skills = S.sk; toast('Skills updated'); break;
         case 'add': {
@@ -7634,6 +7635,9 @@
     window.addEventListener('resize', () => render());
     if (lcDays() >= 60) { S.reconSeen = true; openModal('recon') }
     render();
+    if (IMP) { const bar = document.createElement('div'); bar.setAttribute('role', 'status'); bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#7a4b00;color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:center;font:600 13px Manrope,sans-serif';
+      bar.innerHTML = '<span>Logged in as ' + esc(IMP.name) + ' (' + esc(IMP.email) + ') by ' + esc(IMP.by) + ' · Reason: ' + esc(IMP.reason) + ' · Recorded in audit history</span><button type="button" style="border:0;border-radius:8px;padding:6px 12px;font:600 13px Manrope,sans-serif;cursor:pointer">Return to Admin Portal</button>';
+      bar.querySelector('button').onclick = () => { try { const L = JSON.parse(localStorage.getItem('cc_imp_end') || '[]'); L.push({ id: IMP.id, at: new Date().toISOString() }); localStorage.setItem('cc_imp_end', JSON.stringify(L)) } catch (e) { } window.close(); location.href = 'admin-portal.html' }; document.body.appendChild(bar) }
   </script>
 <script>
   (() => {
@@ -7646,6 +7650,12 @@
     document.addEventListener('focusout', hide); document.addEventListener('click', hide, true);
     document.addEventListener('scroll', hide, true); window.addEventListener('resize', hide);
   })();
+</script>
+<script>
+  /* new consultant waiting for Cloud Club approval: nothing else is available until approved */
+  (function () { try { var P = JSON.parse(localStorage.getItem('cc_consultant_profile') || '{}') || {}; if (!P.apr || P.byCandidate) return; var st = (JSON.parse(localStorage.getItem('cc_approval_status') || '{}') || {})[P.apr]; if (st === 'approved') return;
+    var hold = function () { document.body.innerHTML = '<div style="min-height:100vh;display:grid;place-items:center;padding:24px;font-family:inherit"><div style="max-width:460px;text-align:center"><img src="assets/logo-light.png" alt="Cloud Club" style="height:34px;margin-bottom:22px"><h1 style="font-size:22px;margin:0 0 10px">' + (st === 'rejected' ? 'Your account wasn’t approved' : 'Your account is waiting for approval') + '</h1><p style="color:#667085;line-height:1.55;margin:0">' + (st === 'rejected' ? 'Cloud Club reviewed your sign-up and couldn’t approve it. Contact support@cloudclub.com with any questions.' : 'Thanks for signing up. Every consultant is approved by the Cloud Club team before they’re allowed on the platform. We’ll email you once your account is approved.') + '</p></div></div>' }; document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', hold) : hold();
+  } catch (e) { } })();
 </script>
 </body>
 
