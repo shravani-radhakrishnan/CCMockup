@@ -304,7 +304,7 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: linear-gradient(145deg, var(--slate), var(--slate-d));
+      background: var(--slate-d);
       display: grid;
       place-items: center;
       box-shadow: 0 8px 18px -6px rgba(var(--brand-d-rgb), .55)
@@ -367,7 +367,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      background: var(--slate-d);
       box-shadow: 0 10px 22px -10px rgba(var(--brand-d-rgb), .7);
       transition: .2s;
       white-space: nowrap;
@@ -709,7 +709,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: linear-gradient(145deg, var(--accent), var(--slate));
+      background: var(--slate-d);
       color: #fff;
       font: 700 12.5px Manrope;
       display: grid;
@@ -1066,7 +1066,7 @@
     }
 
     .btn.p {
-      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      background: var(--slate-d);
       color: #fff;
       border-color: transparent;
       box-shadow: 0 8px 18px -8px rgba(var(--brand-d-rgb), .7)
@@ -2612,7 +2612,7 @@
       height: 54px;
       border-radius: 50%;
       border: 0;
-      background: linear-gradient(135deg, var(--slate), var(--slate-d));
+      background: var(--slate-d);
       color: #fff;
       display: grid;
       place-items: center;
@@ -2641,7 +2641,7 @@
 
     .chat header {
       padding: 14px 16px;
-      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      background: var(--slate-d);
       color: #fff;
       font: 700 14px Manrope
     }
@@ -3347,7 +3347,7 @@
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      background: linear-gradient(145deg, var(--slate), var(--slate-d));
+      background: var(--slate-d);
       color: #fff;
       display: grid;
       place-items: center;
@@ -4169,7 +4169,7 @@
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: linear-gradient(155deg, var(--slate), var(--slate-d));
+      background: var(--slate-d);
       color: #fff;
       display: flex;
       align-items: center;
@@ -5379,7 +5379,7 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: linear-gradient(145deg, var(--slate), var(--slate-d));
+      background: var(--slate-d);
       color: #fff;
       display: grid;
       place-items: center;
@@ -6484,7 +6484,7 @@
     .sk2-chat .msg.user {
       align-self: flex-end;
       border-radius: 16px 16px 5px 16px;
-      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      background: var(--slate-d);
       color: #fff
     }
 
@@ -7731,7 +7731,7 @@
     .svf { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px }
     .svg { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px }
     .svc { display: flex; flex-direction: column; gap: 10px }
-    .svc-h { display: flex; align-items: center; gap: 10px } .svc-t { flex: 1; min-width: 0 } .svc-t b { display: block } .svc-t small { color: var(--muted) } .svc-r { font-weight: 700; font-size: 13px }
+    .svc-h { display: flex; align-items: flex-start; gap: 12px } .svc-h .av { margin-top: 2px } .svc-r { padding-top: 8px; white-space: nowrap } .svc-t small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; margin-top: 2px } .svc-t { flex: 1; min-width: 0 } .svc-t b { display: block } .svc-t small { color: var(--muted) } .svc-r { font-weight: 700; font-size: 13px }
     .ivsv { margin: 2px 0 8px }
     .ivh .svb { margin-left: 8px }
     .svc-pen { width: 30px; height: 30px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 8px; display: grid; place-items: center; color: var(--muted); cursor: pointer; flex: none }
@@ -8092,7 +8092,7 @@
       border-radius: 6px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      background: var(--slate-d);
       color: #fff;
       font-size: 11px;
       font-style: normal;
@@ -8126,7 +8126,7 @@
       align-items: center;
       gap: 14px;
       padding: 20px 24px;
-      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      background: var(--slate-d);
       color: #fff
     }
 
@@ -8312,7 +8312,7 @@
       height: 38px;
       border-radius: 12px;
       border: 0;
-      background: linear-gradient(135deg, var(--slate-d), var(--slate));
+      background: var(--slate-d);
       color: #fff;
       display: grid;
       place-items: center;
@@ -12745,7 +12745,7 @@ a.btn { text-decoration: none; display: inline-flex }
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/favicon-192.png">
-  <script src="theme-picker.js"></script>
+  <script src="theme-picker.js?v=20261224"></script>
   <script src="search-candidate-card.js"></script>
   <link rel="stylesheet" href="resume-document.css">
   <script src="resume-document.js"></script>
@@ -12773,9 +12773,10 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
 .admin-embedded .gf .g-drawer, .admin-embedded .gf .g-scrim { display:none !important; }
 .admin-embedded .gf { height:100vh; min-height:0; max-width:none; }
 </style>
-  <link rel="stylesheet" href="sidebar-icons.css">
-  <script src="sidebar-icons.js"></script>
-<link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="sidebar-icons.css?v=20261224">
+  <script src="sidebar-icons.js?v=20261224"></script>
+<link rel="stylesheet" href="popup.css?v=20261224">
+<link rel="stylesheet" href="stat-cards.css?v=20261224">
 </head>
 
 <body>
@@ -14751,8 +14752,8 @@ html.admin-embedded, .admin-embedded body { background:transparent; overflow-x:h
     function skaiAfter() {
       if ((S.view === 'skai' || S.view === 'results' || (S.view === 'wizard' && S.wiz.skai)) && NS) chatAutoScroll();
     }
-    function vIntake() { return `<div class="skai">${viewIntake()}</div>` }
-    function vSkai() { return `<div class="skai">${viewNewSearch()}</div>` }
+    function vIntake() { return `<div class="skai nv">${viewIntake()}</div>` }
+    function vSkai() { return `<div class="skai nv">${viewNewSearch()}</div>` }
 
 
     /* ---- Guided Skai job posting: one conversation, one question at a time ---- */

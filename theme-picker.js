@@ -4,95 +4,22 @@
    To add or change a palette, edit PALETTES below: one main colour is enough, the rest is derived. */
 (function () {
   'use strict';
-  var GROUPS = ['Our palettes', 'Recruiting & talent platforms', 'Enterprise products & workflows', 'Landing pages & technical products', 'Neutral & grey', 'Light & soft', 'Bold & two-tone'];
+  var GROUPS = ['Navy options'];
   var PALETTES = [
-    { id: 'slate', g: 0,   name: 'Slate',   note: 'Original',            c: '#547691' },
-    { id: 'graphite',name: 'Graphite',note: 'Neutral, minimal',    c: '#3b4450' },
-    { id: 'amber', g: 0,   name: 'Amber',   note: 'Warm, energetic',     c: '#c2620a' },
-    { id: 'gold', g: 0,    name: 'Gold',    note: 'Rich, optimistic',    c: '#9a6f06' },
-    { id: 'forest', g: 0,  name: 'Forest',  note: 'Grounded, steady',    c: '#2f6b3f' },
-    { id: 'emerald', g: 0, name: 'Emerald', note: 'Growth, finance',     c: '#1f9462' },
-    { id: 'teal', g: 0,    name: 'Teal',    note: 'Fresh, calm',         c: '#0f8f90' },
-    { id: 'ocean', g: 0,   name: 'Ocean',   note: 'Deep, confident',     c: '#0b6a8f' },
-    { id: 'sky', g: 0,     name: 'Sky',     note: 'Open, friendly',      c: '#0a78bd' },
-    { id: 'navy', g: 0,    name: 'Navy',    note: 'Trusted, formal',     c: '#24427f' },
-    { id: 'cobalt', g: 0,  name: 'Cobalt',  note: 'Classic enterprise',  c: '#2f5fd0' },
-    { id: 'indigo', g: 0,  name: 'Indigo',  note: 'Modern, creative',    c: '#5b52d9' },
-    { id: 'violet', g: 0,  name: 'Violet',  note: 'Premium, vibrant',    c: '#7a3fe0' },
-    { id: 'plum', g: 0,    name: 'Plum',    note: 'Refined, boutique',   c: '#6b3a7a' },
-    { id: 'berry', g: 0,   name: 'Berry',   note: 'Bold, distinctive',   c: '#b83280' },
-    { id: 'rose', g: 0,    name: 'Rose',    note: 'Warm, approachable',  c: '#cf3f67' },
-{ id: 'greenhouse', g: 1, name: 'Greenhouse', note: 'Evergreen + mint, recruiting', c: '#008561', sw: ['#031c17', '#008561', '#e6fff8'] },
-{ id: 'workday', g: 1, name: 'Workday', note: 'Enterprise blue, orange accent', c: '#005cb9', sw: ['#005cb9', '#f38b00', '#e6f0fa'] },
-{ id: 'ashby', g: 1, name: 'Ashby', note: 'Clear blue, pale lavender', c: '#1863dc', sw: ['#1863dc', '#f3f2ff', '#fcfcfe'] },
-{ id: 'asana', g: 2, name: 'Asana', note: 'Approachable coral', c: '#f06a6a', sw: ['#f06a6a', '#c94444', '#fde8e8'] },
-    { id: 'hubspot', g: 2,    name: 'HubSpot',    note: 'Warm coral, marketing & CRM',     c: '#ff5c35', sw: ['#ff5c35', '#33475b', '#00a4bd'] },
-    { id: 'zendesk', g: 2,    name: 'Zendesk',    note: 'Forest green + lime, warm neutrals', c: '#2d4c33', sw: ['#203524', '#2d4c33', '#c6e95e'],
-      x: {
-        light: { '--brand-d': '#203524', '--brand-dd': '#11110d', '--brand-h': '#355e34', '--brand-hi': '#c6e95e', '--brand-hi2': '#e0f3a6', '--brand-soft': '#d5ec8a',
-          '--slate-d': '#203524', '--slate-dd': '#11110d', '--slate-text': '#355e34', '--slate-tint': '#f3fadd', '--slate-tint-2': '#e1f2a8', '--accent': '#4e8336', '--accent-tint': '#c6e95e', '--pc-3': '#4e8336', '--pc-4': '#9bc22a',
-          '--bg': '#f5f5f2', '--surface-2': '#f5f5f2', '--line': '#e4e4e0', '--line-2': '#d5d5d2', '--track': '#e8e8e4', '--card-border': '#e4e4e0',
-          '--ink': '#11110d', '--body': '#4b4b39', '--muted': '#6b6b60', '--faint': '#90918c' },
-        dark: { '--brand-d': '#203524', '--brand-dd': '#11110d', '--brand-h': '#355e34', '--brand-hi': '#c6e95e', '--brand-hi2': '#e0f3a6', '--brand-soft': '#d5d5d2',
-          '--slate': '#b9d46a', '--slate-d': '#4e8336', '--slate-dd': '#f5f5f2', '--slate-tint': '#28331a', '--slate-tint-2': '#3a4a1a', '--accent': '#c6e95e', '--accent-tint': '#3a4a1a', '--pc-3': '#b9d95a', '--pc-4': '#70a32a',
-          '--bg': '#11110d', '--surface': '#1a1a14', '--surface-2': '#1f1f18', '--line': '#2e2e23', '--line-2': '#3c3c2e', '--track': '#26261c',
-          '--ink': '#f5f5f2', '--body': '#d5d5d2', '--muted': '#90918c', '--faint': '#70716b' } } },
-    { id: 'shopify', g: 2,    name: 'Shopify',    note: 'Commerce green',                  c: '#008060' },
-{ id: 'servicenow', g: 2, name: 'ServiceNow', note: 'Deep teal + bright green', c: '#032d42', sw: ['#032d42', '#0a4a63', '#62d84e'],
-      x: { light: { '--brand-d': '#032d42', '--brand-dd': '#021f2e', '--brand-h': '#0a4a63', '--brand-hi': '#62d84e', '--brand-hi2': '#c9f5c1' }, dark: { '--brand-d': '#0a4a63', '--brand-dd': '#021f2e', '--brand-h': '#0e5f80', '--brand-hi': '#62d84e', '--brand-hi2': '#c9f5c1' } } },
-    { id: 'salesforce', g: 2, name: 'Salesforce', note: 'Cloud blue, CRM standard',        c: '#0176d3' },
-    { id: 'atlassian', g: 2,  name: 'Atlassian',  note: 'Deep blue, team software',        c: '#1868db' },
-{ id: 'intercom', g: 2, name: 'Intercom', note: 'Conversational blue', c: '#286efa', sw: ['#286efa', '#0a2a66', '#e6eeff'] },
-{ id: 'monday', g: 2, name: 'monday.com', note: 'Playful purple-blue', c: '#6161ff', sw: ['#6161ff', '#ffffff', '#e8e8ff'] },
-{ id: 'docusign', g: 2, name: 'Docusign', note: 'Electric indigo, deep purple', c: '#4c00ff', sw: ['#26065d', '#4c00ff', '#ebe3ff'] },
-    { id: 'slack', g: 2,      name: 'Slack',      note: 'Aubergine, friendly workspace',   c: '#4a154b', sw: ['#4a154b', '#36c5f0', '#ecb22e'] },
-{ id: 'vercel', g: 3, name: 'Vercel', note: 'Pure black and white', c: '#171717', sw: ['#000000', '#171717', '#ffffff'] },
-    { id: 'notion', g: 3,     name: 'Notion',     note: 'Warm charcoal, minimal',          c: '#37352f' },
-{ id: 'snowflake', g: 3, name: 'Snowflake', note: 'Sky blue, deep-sea ink', c: '#29b5e8', sw: ['#29b5e8', '#0f7fae', '#11567f'] },
-{ id: 'webflow', g: 3, name: 'Webflow', note: 'Bold blue, big type', c: '#146ef5', sw: ['#146ef5', '#080808', '#e8f0ff'] },
-    { id: 'linear', g: 3,     name: 'Linear',     note: 'Calm violet-blue, product teams', c: '#5e6ad2' },
-    { id: 'stripe', g: 3,     name: 'Stripe',     note: 'Blurple, payments-grade polish',  c: '#635bff' },
-    { id: 'datadog', g: 3,    name: 'Datadog',    note: 'Purple, observability dashboards', c: '#632ca6' },
-    { id: 'charcoal', g: 4, name: 'Charcoal', note: 'Deep, serious', c: '#2f3438' },
-    { id: 'mocha', g: 4, name: 'Mocha', note: 'Rich, earthy', c: '#5a4a42' },
-    { id: 'zinc', g: 4, name: 'Zinc', note: 'Cool, technical', c: '#52525b' },
-    { id: 'stone', g: 4, name: 'Stone', note: 'Warm, natural', c: '#6f675e' },
-    { id: 'coolgrey', g: 4, name: 'Cool Grey', note: 'Calm, corporate', c: '#5f6b7a' },
-    { id: 'taupe', g: 4, name: 'Taupe', note: 'Gentle, refined', c: '#7d6b5d' },
-    { id: 'pewter', g: 4, name: 'Pewter', note: 'Soft blue-grey', c: '#6e7b85' },
-    { id: 'sand', g: 4, name: 'Sand', note: 'Light, sunlit neutral', c: '#9a8467' },
-    { id: 'peach', g: 5,      lt: 1, name: 'Peach',      note: 'Warm, welcoming coral',    c: '#e8643f' },
-    { id: 'apricot', g: 5, lt: 1, name: 'Apricot', note: 'Warm, friendly orange', c: '#d9772a' },
-    { id: 'linen', g: 5, lt: 1, name: 'Linen', note: 'Soft, natural tan', c: '#a08462' },
-    { id: 'oat', g: 5, lt: 1, name: 'Oat', note: 'Muted, creamy', c: '#8f7f66' },
-    { id: 'honey', g: 5,      lt: 1, name: 'Honey',      note: 'Sunny, optimistic amber',  c: '#b9790c' },
-    { id: 'pistachio', g: 5, lt: 1, name: 'Pistachio', note: 'Fresh, gentle green', c: '#5d9a3c' },
-    { id: 'sage', g: 5,       lt: 1, name: 'Sage',       note: 'Muted, calming',           c: '#5f9078' },
-    { id: 'mint', g: 5,       lt: 1, name: 'Mint',       note: 'Soft, modern green',       c: '#1c9f7b' },
-    { id: 'aqua', g: 5,       lt: 1, name: 'Aqua',       note: 'Fresh and clear',          c: '#1a9fbb' },
-    { id: 'ice', g: 5, lt: 1, name: 'Ice', note: 'Crisp, cool blue', c: '#3d9fc4' },
-    { id: 'skylight', g: 5,   lt: 1, name: 'Sky Light',  note: 'Airy, open blue',          c: '#3b94dc' },
-    { id: 'pearl', g: 5, lt: 1, name: 'Pearl', note: 'Quiet blue-grey', c: '#7a8aa0' },
-    { id: 'periwinkle', g: 5, lt: 1, name: 'Periwinkle', note: 'Light blue-violet',        c: '#6a85ee' },
-    { id: 'lavender', g: 5,   lt: 1, name: 'Lavender',   note: 'Gentle, creative',         c: '#8a73e6' },
-    { id: 'lilac', g: 5, lt: 1, name: 'Lilac', note: 'Soft, creative violet', c: '#8e6fd0' },
-    { id: 'blush', g: 5,      lt: 1, name: 'Blush',      note: 'Soft, friendly pink',      c: '#e05a85' },
-    { id: 'rosewater', g: 5, lt: 1, name: 'Rosewater', note: 'Delicate rose', c: '#cc6177' },
-  { id: 'sunset', g: 6, name: 'Sunset', note: 'Warm red-orange, apricot glow', c: '#c2452b', sw: ['#39160e', '#c2452b', '#f6c98a'], hl: '#f6c98a' },
-  { id: 'terracotta', g: 6, name: 'Terracotta', note: 'Earthy clay, soft cream', c: '#a8512f', sw: ['#381b10', '#a8512f', '#f2dcb4'], hl: '#f2dcb4' },
-  { id: 'crimson', g: 6, name: 'Crimson', note: 'Confident, high-contrast red', c: '#b0213f', sw: ['#390e17', '#b0213f', '#ffd3dc'], hl: '#ffd3dc' },
-  { id: 'magenta', g: 6, name: 'Magenta Pop', note: 'Vivid magenta, pink wash', c: '#a3207f', sw: ['#390e2d', '#a3207f', '#ffcfe9'], hl: '#ffcfe9' },
-  { id: 'teal-coral', g: 6, name: 'Teal & Coral', note: 'Deep teal with coral accent', c: '#0b7a75', sw: ['#0e3937', '#0b7a75', '#ffb7a3'], hl: '#ffb7a3' },
-  { id: 'ocean-citrus', g: 6, name: 'Ocean & Citrus', note: 'Ocean blue, citrus yellow', c: '#0a5c8a', sw: ['#0e2a39', '#0a5c8a', '#ffe08a'], hl: '#ffe08a' },
-  { id: 'ultraviolet', g: 6, name: 'Ultraviolet', note: 'Electric violet, mint accent', c: '#5b2bd1', sw: ['#1b0e39', '#5b2bd1', '#b9f0d6'], hl: '#b9f0d6' },
-  { id: 'olive', g: 6, name: 'Olive', note: 'Grounded olive, pale lime', c: '#5f6b2c', sw: ['#2d3315', '#5f6b2c', '#e4edb0'], hl: '#e4edb0' },
-  { id: 'emerald-gold', g: 6, name: 'Emerald & Gold', note: 'Deep emerald, warm gold', c: '#0f6b4f', sw: ['#0e392c', '#0f6b4f', '#f0cf6b'], hl: '#f0cf6b' },
-  { id: 'cherry-blush', g: 6, name: 'Cherry & Blush', note: 'Cherry red, soft blush', c: '#a61e4d', sw: ['#390e1d', '#a61e4d', '#ffd6e3'], hl: '#ffd6e3' },
-  { id: 'midnight-cyan', g: 6, name: 'Midnight & Cyan', note: 'Midnight navy, bright cyan', c: '#1b2a49', sw: ['#131e34', '#1b2a49', '#86e4f2'], hl: '#86e4f2' },
-  { id: 'copper', g: 6, name: 'Copper', note: 'Metallic copper, sand', c: '#9c5628', sw: ['#391f0f', '#9c5628', '#f4d4a2'], hl: '#f4d4a2' },
-  { id: 'plum-peach', g: 6, name: 'Plum & Peach', note: 'Deep plum, peach accent', c: '#5a2a6e', sw: ['#2a1434', '#5a2a6e', '#ffd0b5'], hl: '#ffd0b5' }
+    { id: 'navy-a', g: 0, name: 'A · Mockup navy', note: 'Navy, light sky, cyan', c: '#24427f', sw: ['#24427f', '#DBEBF5', '#3FB4C6'],
+      x: { light: { '--brand': '#24427f', '--brand-d': '#24427f', '--brand-dd': '#16294f', '--brand-h': '#294b91', '--brand-rgb': '36, 66, 127', '--brand-d-rgb': '36, 66, 127', '--brand-dd-rgb': '22, 41, 79', '--brand-hi': '#DBEBF5', '--brand-hi2': '#ebf4fa', '--brand-soft': '#b6c9dd', '--slate': '#24427f', '--slate-d': '#24427f', '--slate-dd': '#16294f', '--slate-text': '#294b91', '--slate-tint': '#edf5fa', '--slate-tint-2': '#DBEBF5', '--accent': '#24427f', '--accent-tint': '#DBEBF5', '--pc-3': '#3FB4C6', '--pc-4': '#339bab', '--skai': '#6d47e0', '--skai-tint': '#efeafc', '--cyan': '#3FB4C6', '--bg': '#f6f8fb', '--surface-2': '#f6f8fb', '--line': '#dde4ec', '--line-2': '#cfd8e3', '--track': '#e6ecf3', '--card-border': '#dde4ec' },
+        dark: { '--brand': '#24427f', '--brand-d': '#2d529f', '--brand-dd': '#16294f', '--brand-h': '#325cb2', '--brand-hi': '#DBEBF5', '--brand-hi2': '#ebf4fa', '--slate': '#6b92dc', '--slate-d': '#486aae', '--slate-dd': '#DBEBF5', '--slate-tint': '#1d3057', '--slate-tint-2': '#223c72', '--accent': '#DBEBF5', '--accent-tint': '#223c72', '--pc-3': '#3FB4C6', '--pc-4': '#339bab', '--skai': '#9a7bf0', '--skai-tint': '#2a2347', '--cyan': '#3FB4C6' } } },
+    { id: 'navy-b', g: 0, name: 'B · Slightly darker', note: 'Navy, light sky, cyan', c: '#243d6e', sw: ['#243d6e', '#DBEBF5', '#3FB4C6'],
+      x: { light: { '--brand': '#243d6e', '--brand-d': '#243d6e', '--brand-dd': '#162644', '--brand-h': '#29467d', '--brand-rgb': '36, 61, 110', '--brand-d-rgb': '36, 61, 110', '--brand-dd-rgb': '22, 38, 68', '--brand-hi': '#DBEBF5', '--brand-hi2': '#ebf4fa', '--brand-soft': '#b6c8da', '--slate': '#243d6e', '--slate-d': '#243d6e', '--slate-dd': '#162644', '--slate-text': '#29467d', '--slate-tint': '#edf5fa', '--slate-tint-2': '#DBEBF5', '--accent': '#243d6e', '--accent-tint': '#DBEBF5', '--pc-3': '#3FB4C6', '--pc-4': '#339bab', '--skai': '#6d47e0', '--skai-tint': '#efeafc', '--cyan': '#3FB4C6', '--bg': '#f6f8fb', '--surface-2': '#f6f8fb', '--line': '#dde4ec', '--line-2': '#cfd8e3', '--track': '#e6ecf3', '--card-border': '#dde4ec' },
+        dark: { '--brand': '#243d6e', '--brand-d': '#2d4c8a', '--brand-dd': '#162644', '--brand-h': '#32559a', '--brand-hi': '#DBEBF5', '--brand-hi2': '#ebf4fa', '--slate': '#6b92dc', '--slate-d': '#4868a5', '--slate-dd': '#DBEBF5', '--slate-tint': '#1d2d4e', '--slate-tint-2': '#223863', '--accent': '#DBEBF5', '--accent-tint': '#223863', '--pc-3': '#3FB4C6', '--pc-4': '#339bab', '--skai': '#9a7bf0', '--skai-tint': '#2a2347', '--cyan': '#3FB4C6' } } },
+    { id: 'navy-c', g: 0, name: 'C · Darkest', note: 'Navy, light sky, cyan', c: '#24385e', sw: ['#24385e', '#DBEBF5', '#3FB4C6'],
+      x: { light: { '--brand': '#24385e', '--brand-d': '#24385e', '--brand-dd': '#16233a', '--brand-h': '#29406b', '--brand-rgb': '36, 56, 94', '--brand-d-rgb': '36, 56, 94', '--brand-dd-rgb': '22, 35, 58', '--brand-hi': '#DBEBF5', '--brand-hi2': '#ebf4fa', '--brand-soft': '#b6c7d7', '--slate': '#24385e', '--slate-d': '#24385e', '--slate-dd': '#16233a', '--slate-text': '#29406b', '--slate-tint': '#edf5fa', '--slate-tint-2': '#DBEBF5', '--accent': '#24385e', '--accent-tint': '#DBEBF5', '--pc-3': '#3FB4C6', '--pc-4': '#339bab', '--skai': '#6d47e0', '--skai-tint': '#efeafc', '--cyan': '#3FB4C6', '--bg': '#f6f8fb', '--surface-2': '#f6f8fb', '--line': '#dde4ec', '--line-2': '#cfd8e3', '--track': '#e6ecf3', '--card-border': '#dde4ec' },
+        dark: { '--brand': '#24385e', '--brand-d': '#2d4676', '--brand-dd': '#16233a', '--brand-h': '#324e84', '--brand-hi': '#DBEBF5', '--brand-hi2': '#ebf4fa', '--slate': '#6b92dc', '--slate-d': '#48659d', '--slate-dd': '#DBEBF5', '--slate-tint': '#1d2a45', '--slate-tint-2': '#223456', '--accent': '#DBEBF5', '--accent-tint': '#223456', '--pc-3': '#3FB4C6', '--pc-4': '#339bab', '--skai': '#9a7bf0', '--skai-tint': '#2a2347', '--cyan': '#3FB4C6' } } },
   ];
   var KEY = 'cc_palette', root = document.documentElement;
+
+  /* Navy A/B/C: violet is for Skai only */
+  (function () { var st = document.createElement('style'); st.id = 'cc-skai-css'; st.textContent = 'html[data-palette^=navy-] .g-chip,html[data-palette^=navy-] .aib .ic,html[data-palette^=navy-] .iskai-hint>span,html[data-palette^=navy-] .skstat-t,html[data-palette^=navy-] .mth-badge,html[data-palette^=navy-] .mth.rec .mth-ic{color:var(--skai)!important}html[data-palette^=navy-] .skai:not(.nv),html[data-palette^=navy-] .sk2-left,html[data-palette^=navy-] .sk2-chat,html[data-palette^=navy-] .sk2-launch,html[data-palette^=navy-] .sk2-host,html[data-palette^=navy-] .sk-ctx,html[data-palette^=navy-] .skai-chip:not(.nv .skai-chip){--slate:#6d47e0;--slate-d:#6d47e0;--slate-dd:#4a2fb0;--slate-tint:#f3effd;--slate-tint-2:#e6dffb;--accent:#6d47e0;--accent-tint:#e6dffb;--brand:#6d47e0;--brand-d:#6d47e0;--brand-dd:#4a2fb0;--brand-h:#5d39cf;--brand-rgb:109,71,224;--brand-d-rgb:109,71,224;--brand-dd-rgb:74,47,176}html[data-palette^=navy-][data-theme=dark] .skai:not(.nv),html[data-palette^=navy-][data-theme=dark] .sk2-left,html[data-palette^=navy-][data-theme=dark] .sk2-chat,html[data-palette^=navy-][data-theme=dark] .sk2-launch,html[data-palette^=navy-][data-theme=dark] .sk2-host,html[data-palette^=navy-][data-theme=dark] .sk-ctx,html[data-palette^=navy-][data-theme=dark] .skai-chip:not(.nv .skai-chip){--slate:#a68bf2;--slate-d:#6d47e0;--slate-dd:#e6dffb;--slate-tint:#221a40;--slate-tint-2:#2d2356;--accent:#a68bf2;--accent-tint:#2d2356}html[data-palette^=navy-][data-theme=dark] .sban:not(.mute),html[data-palette^=navy-][data-theme=dark] .mhead{background:linear-gradient(135deg,#3b2688,#5a3bc4)!important;box-shadow:0 14px 30px -16px rgba(109,71,224,.5)!important}html[data-palette^=navy-]:not([data-theme=dark]) .sban:not(.mute),html[data-palette^=navy-]:not([data-theme=dark]) .mhead{background:linear-gradient(135deg,#5436b8,#6d47e0)!important;box-shadow:0 14px 30px -16px rgba(109,71,224,.55)!important}html[data-palette^=navy-] .sqa.ok:not(.dl) .btn{background:#fff!important;color:#4a2fb0!important;border-color:#fff!important}html[data-palette^=navy-][data-theme=dark] .sk2-chat .msg:not(.user){background:#2a2152!important;color:#ece8fb!important}html[data-palette^=navy-] .sqa.ok:not(.dl){background:linear-gradient(135deg,#5436b8,#6d47e0)!important;box-shadow:0 10px 24px rgba(109,71,224,.28)!important}html[data-palette^=navy-] .btn[data-a=skai]{background:#6d47e0!important;border-color:#6d47e0!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(109,71,224,.6)!important}html[data-palette^=navy-] .btn[data-a=skai]:hover{background:#5d39cf!important}html[data-palette^=navy-] .g-chip,html[data-palette^=navy-] .mth-badge,html[data-palette^=navy-] .mth.rec .mth-ic,html[data-palette^=navy-] .aib .ic,html[data-palette^=navy-] .iskai-hint>span{background:var(--skai-tint)!important}'; (document.head || root).appendChild(st) })();
 
   /* ---------- colour maths ---------- */
   function hexToHsl(hex) {
@@ -162,7 +89,7 @@
   function initial() {
     var q = /[?&]palette=([\w-]+)/.exec(location.search), v = null;
     if (q) v = q[1]; else { try { v = localStorage.getItem(KEY) } catch (e) { } }
-    return PALETTES.some(function (x) { return x.id === v }) ? v : 'slate';
+    return PALETTES.some(function (x) { return x.id === v }) ? v : 'navy-a';
   }
   var current = initial();
   apply(current, !/[?&]palette=/.test(location.search) ? true : false);

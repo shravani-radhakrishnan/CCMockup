@@ -1,0 +1,4 @@
+/* Top metric cards: plain white with a small cyan dot, no coloured tint (shared by all three portals) */
+.stat, .invst .stat, .finv .fks .stat { background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: none !important }
+.finv .fks .stat::before { display: none !important }
+.stat small::before, .finv .fks .stat small::before { background: var(--cyan, var(--ac)) !important; box-shadow: none !important; width: 7px !important; height: 7px !important }
