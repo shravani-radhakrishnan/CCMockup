@@ -30,13 +30,13 @@ window.CCSearchCandidateCard = function(c, i, options = {}) {
     <div class="cand-skills">${c.skills.map(s => `<span class="skill-pill">${esc(s)}</span>`).join('')}</div>
     <div class="why-box"><div class="why-t">✦ Why they fit</div><ul>${c.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>
     ${ex ? `
-      <div class="rate-line">${c.rate}<span>Estimated bill rate</span></div>
-      <div class="why-t" style="margin:10px 0 6px">All certifications</div>
-      <div class="cand-skills">${c.certs.map(s => `<span class="skill-pill">${esc(s)}</span>`).join('')}</div>
-      <div class="why-t" style="margin:10px 0 6px">Industries</div>
-      <div class="cand-skills">${c.industries.map(s => `<span class="skill-pill">${esc(s)}</span>`).join('')}</div>
-      <div class="why-t" style="margin:10px 0 6px">Standout experience</div>
-      <ul style="margin:0 0 4px;padding-left:18px;font-size:12px;line-height:1.7">${c.standout.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+      <div class="rate-line">${c.rate}${/^Managed/.test(c.rate) ? '' : '<span>Estimated bill rate</span>'}</div>
+      ${c.certs.length ? `<div class="why-t" style="margin:10px 0 6px">All certifications</div>
+      <div class="cand-skills">${c.certs.map(s => `<span class="skill-pill">${esc(s)}</span>`).join('')}</div>` : ''}
+      ${c.industries.length ? `<div class="why-t" style="margin:10px 0 6px">Industries</div>
+      <div class="cand-skills">${c.industries.map(s => `<span class="skill-pill">${esc(s)}</span>`).join('')}</div>` : ''}
+      ${c.standout.length ? `<div class="why-t" style="margin:10px 0 6px">Standout experience</div>
+      <ul style="margin:0 0 4px;padding-left:18px;font-size:12px;line-height:1.7">${c.standout.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       ${options.expandedHtml || ''}
     `: ''}
     <div class="cand-foot">
