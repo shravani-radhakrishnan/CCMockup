@@ -1,2 +1,55 @@
 /* Shared sidebar glyphs only; portal layout and content styles stay unchanged. */
 .side svg.sidebar-icon { width: 18px; height: 18px; flex: 0 0 18px; stroke-width: 1.8 }
+
+/* Same sidebar look in all three portals: nav icons, badges and the signed-in footer */
+.side .ni { color: var(--muted); font-weight: 500 }
+.side .ni svg.sidebar-icon { color: inherit }
+.side .ni:hover:not(:disabled) { background: var(--slate-tint); color: var(--slate-dd) }
+.side .ni.on { background: var(--slate-tint-2); color: var(--slate-dd); font-weight: 600 }
+.side .ni .bd, .side .ni .bd::after { background: var(--slate) !important; color: #fff }
+.side .ni .bd::after { animation: none !important; display: none }
+
+.side .profrow { display: flex; align-items: center; gap: 8px; padding: 10px 0 0; border-top: 1px solid var(--line) }
+.side .profrow .prof { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 4px; border: 0; background: none; border-radius: 10px; width: auto }
+.side .profrow .av { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: var(--slate-d); color: #fff; font: 700 12.5px Manrope, sans-serif; display: grid; place-items: center }
+.side .profrow .who { min-width: 0; display: flex; flex-direction: column }
+.side .profrow .who b { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.side .profrow .who i { font-style: normal; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.side .profrow .so { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; color: var(--muted); cursor: pointer }
+.side .profrow .so:hover { color: var(--slate-dd); border-color: var(--line-2); background: var(--slate-tint) }
+.side .profrow .so svg { width: 18px; height: 18px }
+.side.c .profrow { flex-direction: column-reverse }
+.side.c .profrow .prof { flex: none; padding: 0; justify-content: center }
+
+/* Admin "Needs you" card in dark mode */
+html[data-theme=dark] .nyp { background: #2b2616; border-color: #5a4a1c }
+html[data-theme=dark] .nyh { border-bottom-color: #5a4a1c } html[data-theme=dark] .nyr { border-top-color: #5a4a1c }
+html[data-theme=dark] .nyh b { color: #f0d27a } html[data-theme=dark] .nyc { background: #f0d27a; color: #2b2616 }
+html[data-theme=dark] .nyr b { color: var(--ink) } html[data-theme=dark] .nyr small { color: var(--muted) }
+
+/* Line the footer avatar up with the nav icons above it */
+.side:not(.c) .ni { padding-left: 12px; padding-right: 12px; gap: 12px }
+.side:not(.c) .profrow .prof { padding: 4px 4px 4px 3px; gap: 12px }
+
+/* Light/Dark toggle and collapse button: same colours in every portal and in both themes */
+.side .seg { background: var(--slate-tint) !important; border: 0 }
+.side .seg button { color: var(--muted) !important; background: none }
+.side .seg button svg { color: inherit; stroke: currentColor }
+.side .seg button.on { background: var(--surface) !important; color: var(--slate-dd) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .12) }
+html[data-theme=dark] .side .seg button.on { background: var(--bg) !important; color: var(--brand-hi, #DBEBF5) !important }
+.side .tgl { background: var(--slate) !important; color: #fff !important }
+html[data-theme=dark] .side .ni.on svg, html[data-theme=dark] .side .ni:hover svg { color: var(--brand-hi, #DBEBF5); stroke: var(--brand-hi, #DBEBF5) }
+html[data-theme=dark] .side .ni.on, html[data-theme=dark] .side .ni:hover:not(:disabled) { color: var(--brand-hi, #DBEBF5) }
+
+/* One avatar colour everywhere: sidebar, tables, lists and cards (uploaded photos keep their own style) */
+.av:not([style]), .hav:not([style]), .cn .av:not([style]), .feed .av:not([style]), .lk .av:not([style]), .nc .av:not([style]), .nh .av:not([style]), .tm-cn .av:not([style]), .dcg .av:not([style]), .ivchip .av:not([style]) { background: var(--slate-d) !important; color: #fff !important }
+
+/* Collapsed sidebar: show only the cloud mark, not the start of the wordmark */
+.side.c .brandlogo { width: 38px; height: 28px; overflow: hidden; padding: 0 }
+.side.c .brandlogo img { height: 28px; max-width: none; clip-path: inset(0 calc(100% - 36px) 0 0) }
+
+/* Collapsed sidebar footer: avatar and sign-out only, centred */
+.side.c .profrow .who { display: none }
+.side.c .profrow { gap: 8px; align-items: center; padding-top: 10px }
+.side.c .profrow .prof { flex: none; width: auto; padding: 0; justify-content: center }
+.side.c .profrow .av { margin: 0 auto }
